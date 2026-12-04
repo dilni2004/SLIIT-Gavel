@@ -1,0 +1,26 @@
+# Secrets: never commit (plan §7.1)
+.env
+.env.*
+!.env.example
+
+# Go
+api/bin/
+api/tmp/
+*.exe
+*.test
+*.out
+coverage.*
+
+# Node (web/.gitignore covers the rest)
+node_modules/
+
+# Editors / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings
+.claude/settings.local.json
+

@@ -1,0 +1,386 @@
+"Issue Id","Issue Type","Summary","Description","Parent","Labels","Priority","Epic Name"
+"1","Epic","Phase 0: Foundations","Repo, CI/CD, auth, ExCo structure, permissions, settings, audit log, notifications, Control Center shell, import framework. Indicative: 8-21 Dec 2026.","","phase-0","Highest","Phase 0: Foundations"
+"101","Story","Set up repo, CI and local environment","As a developer, I want a monorepo with Go API, React web app, CI and Docker Compose, so that everyone can run and test the project the same way.
+
+Acceptance criteria:
+- Monorepo has api/ (Go) and web/ (React + TS + Vite) folders
+- docker compose up starts Postgres, API and web locally
+- CI runs lint, tests and build on every pull request
+- Pull requests need 1 approval and green CI to merge","1","phase-0","Highest",""
+"102","Story","Write CLAUDE.md, AGENT.md and CONTRIBUTING.md","As a developer new to Go using AI tools, I want clear written rules for humans and AI agents, so that generated code follows the same patterns and quality bar.
+
+Acceptance criteria:
+- CLAUDE.md and AGENT.md cover stack, commands, folder layout, conventions, Definition of Done and never-do rules
+- CONTRIBUTING.md covers setup, branching, commits, PR checklist and reviewing AI-generated code
+- Files link to the plan and decision log
+- Filename AGENT.md vs AGENTS.md decided and recorded","1","phase-0","Highest",""
+"103","Story","Deploy to free hosting","As a developer, I want automatic deployments to Cloudflare Pages, Render and Neon, so that the site is live without paying for hosting.
+
+Acceptance criteria:
+- Merging to main deploys the web app to Cloudflare Pages and the API to Render
+- API uses a Neon Postgres database
+- /api/* is proxied through Cloudflare so cookies are same-origin
+- Free-tier limits re-checked and recorded in the knowledge base
+- Keep-warm ping configured","1","phase-0","Highest",""
+"104","Story","Register and log in with student ID","As a prospect, I want to register and log in with my SLIIT student ID, email and password, so that I can use the members' areas.
+
+Acceptance criteria:
+- Registration needs student ID, name, email and password; student ID and email are unique
+- Email verification link must be clicked before first login
+- Login works with student ID or email + password
+- Forgot password sends a single-use reset link valid for 30 minutes
+- Login and registration are rate-limited","1","phase-0","Highest",""
+"105","Story","Set up ExCo teams, tiers and positions","As a Super Admin, I want to define terms, teams, tiers (VP, AVP, Standing Committee) and positions, so that the website matches each year's ExCo structure.
+
+Acceptance criteria:
+- Super Admin can create a term with start and end dates
+- Each team has one required lead tier; AVP and Standing Committee tiers are optional
+- Seat counts and titles are editable per tier
+- Super Admin and the President can assign members to positions
+- A person can hold only one position per term
+- A new term copies the previous term's structure","1","phase-0","Highest",""
+"106","Story","Roles and permissions editor","As a Super Admin, I want to set what each team, tier and position can do, so that access can change without code changes.
+
+Acceptance criteria:
+- Permissions can be granted at team, tier or position level
+- Effective permissions = Member + team + tier + position
+- Every API endpoint checks permissions on the server
+- Prospect, Member and ExCo defaults are seeded","1","phase-0","Highest",""
+"107","Story","One login with My Gavel and ExCo workspace","As a ExCo member, I want my member view and my ExCo view in the same login, so that I don't need two accounts.
+
+Acceptance criteria:
+- Sidebar shows My Gavel for every member
+- ExCo workspace appears only while holding a position in the current term
+- Control Center appears only for Super Admins
+- ExCo access ends automatically on the term end date
+- Works on desktop and mobile","1","phase-0","High",""
+"108","Story","Super Admin tied to a member account","As a Super Admin, I want Super Admin rights to be a setting on my member account, so that I use one login for everything.
+
+Acceptance criteria:
+- Super Admin is a flag on a user account, granted only by another Super Admin
+- Maximum number of Super Admins is configurable (default 4)
+- Super Admin can use View as to see the site as any role (read-only, logged)","1","phase-0","High",""
+"109","Story","Settings registry and lists manager","As a Super Admin, I want one place to change settings and editable lists, so that features are configurable without code changes.
+
+Acceptance criteria:
+- Each setting has a type, default and validation and appears as a form automatically
+- Lists (venues, award types, etc.) can be added, edited, reordered and deactivated
+- Changes take effect without a redeploy","1","phase-0","High",""
+"110","Story","Audit log","As a Super Admin, I want a record of every change, so that I can see who changed what and when.
+
+Acceptance criteria:
+- Every create, update and delete stores actor, time, before and after values
+- Audit log can be filtered by user, entity and date
+- Audit log can be exported to CSV","1","phase-0","High",""
+"111","Story","In-app and email notifications","As a member, I want to receive notifications in the site and by email, so that I don't miss notices and assignments.
+
+Acceptance criteria:
+- Bell icon shows unread notifications
+- Emails are sent through a job queue with retries
+- Notification texts use editable templates
+- Super Admin can see the send log and resend failed emails","1","phase-0","High",""
+"112","Story","Artifacts area for ExCo positions","As a ExCo position holder, I want a list of useful links and files for my position, so that the next person in my role has what they need.
+
+Acceptance criteria:
+- Position holders can add, edit and remove artifacts (link or file, title, note) in their own team view
+- Artifacts carry over to the next term's holders
+- Files are stored in object storage, not the database","1","phase-0","Medium",""
+"113","Story","Spreadsheet import wizard","As a Super Admin, I want to import existing spreadsheets, so that we keep our existing club data.
+
+Acceptance criteria:
+- Accepts .xlsx and .csv
+- Columns can be mapped to fields
+- Validation and a dry-run report run before anything is saved
+- Re-importing the same file creates no duplicates
+- Each import run is stored with its report","1","phase-0","High",""
+"2","Epic","Phase 1: Public landing page","Public website sections and their content manager. Indicative: 15 Dec 2026 - 10 Jan 2027 (in parallel).","","phase-1","High","Phase 1: Public landing page"
+"201","Story","Intro to SLIIT Gavel and current ExCo","As a visitor, I want to learn what SLIIT Gavel is, who the current ExCo is and what happens in a meeting, so that I know whether to join.
+
+Acceptance criteria:
+- Intro text and meeting explanation are editable
+- Current ExCo and org chart come from the current term
+- Page works on desktop and mobile","2","phase-1","Medium",""
+"202","Story","History page","As a visitor, I want to see the club's history, so that I understand its background.
+
+Acceptance criteria:
+- History shown as a timeline
+- Entries can be added, edited and reordered","2","phase-1","Medium",""
+"203","Story","Membership benefits page","As a visitor, I want to see why I should join, so that I'm encouraged to become a member.
+
+Acceptance criteria:
+- Benefits are editable
+- Page has a Join us button leading to registration","2","phase-1","Medium",""
+"204","Story","Success stories","As a visitor, I want to read members' success stories, so that I see what the club achieves.
+
+Acceptance criteria:
+- Each story has a photo, name, text and achievement
+- Stories can be drafted, published and reordered","2","phase-1","Medium",""
+"205","Story","Events (past and current)","As a visitor, I want to see past and upcoming events, so that I can take part.
+
+Acceptance criteria:
+- Events list split into upcoming and past
+- Each event has a detail page with date, location, description and images","2","phase-1","Medium",""
+"206","Story","Photo albums","As a visitor, I want to browse photo albums, so that I can see club activities.
+
+Acceptance criteria:
+- Albums have a cover, highlight photos and an optional link to the full album
+- Albums can be linked to an event","2","phase-1","Medium",""
+"207","Story","Public notices","As a visitor, I want to see upcoming meeting notices, agendas and role players, so that I know when and what the next meeting is.
+
+Acceptance criteria:
+- Notices are created from meetings automatically (Phase 3)
+- Notices show date, time, location, agenda and role players
+- Manual notices can also be posted","2","phase-1","Medium",""
+"208","Story","Wall of Glory (manual)","As a visitor, I want to see Gaveliers of the Month, competition results and current and past ExCos, so that achievements are celebrated.
+
+Acceptance criteria:
+- All entries are added manually; nothing updates the Wall automatically
+- Entries grouped by category (GotM, competitions, ExCo, other)
+- Who can edit it is a configurable permission (default Super Admin)","2","phase-1","Medium",""
+"209","Story","Landing page content manager","As a Super Admin, I want to edit every landing page section from the Control Center, so that content can be updated without a developer.
+
+Acceptance criteria:
+- Every section supports create, edit, delete, reorder, show/hide and draft/publish
+- SEO title and description per page
+- Changes are audit-logged","2","phase-1","High",""
+"3","Epic","Phase 2: Prospects and membership","Becoming a member, payments, periods, renewals and member import. Indicative: 4-17 Jan 2027.","","phase-2","Highest","Phase 2: Prospects and membership"
+"301","Story","Prospect profile","As a prospect, I want to manage my profile, so that the club has my correct details.
+
+Acceptance criteria:
+- Prospect can edit name, faculty, year, contact and photo
+- Privacy toggles control what other ExCo members can see","3","phase-2","Medium",""
+"302","Story","Become a member","As a prospect, I want to submit my member details and bank transfer receipt, so that I can become a member.
+
+Acceptance criteria:
+- Form shows the current fee set by the Treasurer
+- Prospect fills extra member details and uploads the receipt
+- No other prerequisites
+- Status becomes Pending verification and the Treasurer is notified","3","phase-2","Highest",""
+"303","Story","Treasurer defines membership fees","As a Treasurer, I want to set the membership fee amounts, so that members always see the correct fee.
+
+Acceptance criteria:
+- Treasurer can set fee amounts for joining and renewing with an effective date
+- Changes are audit-logged","3","phase-2","High",""
+"304","Story","Treasurer accepts or rejects receipts","As a Treasurer, I want to check receipts and accept or reject them, so that only paid members become active.
+
+Acceptance criteria:
+- Treasurer sees pending receipts on their dashboard
+- Accept creates a 12-month membership period, makes the person a Member and sends a welcome email
+- Reject needs a reason, notifies the person and lets them upload again
+- A Treasurer can't verify their own receipt","3","phase-2","Highest",""
+"305","Story","Membership periods and grace period","As a Membership team member, I want to track every member's period, grace and expiry, so that we know who is active.
+
+Acceptance criteria:
+- Period length (default 12 months) and grace period are set by the Membership team
+- Statuses: Active, Grace, Expired
+- Expired members drop to prospect access but keep their history
+- Period history is visible per member","3","phase-2","High",""
+"306","Story","Automatic renewal reminders","As a member, I want reminders before my membership expires, so that I renew on time.
+
+Acceptance criteria:
+- Reminders sent on offsets set by the Membership team (e.g. 30, 7, 0 days)
+- Reminders are in-app and email
+- Renewal uses the same receipt flow with details pre-filled","3","phase-2","High",""
+"307","Story","Import existing members","As a Super Admin, I want to import current members and their periods from spreadsheets, so that existing members don't have to re-register.
+
+Acceptance criteria:
+- Members and periods are imported with the import wizard
+- Imported members get a claim-your-account email to set a password","3","phase-2","High",""
+"4","Epic","Phase 3: Meetings and attendance","Role catalogue, CC projects, one-click meeting creation, attendance link, passcode and QR, team dashboards. Indicative: 18-31 Jan 2027.","","phase-3","Highest","Phase 3: Meetings and attendance"
+"401","Story","Meeting role catalogue with artifacts","As a Education team member, I want to create, edit and remove meeting roles and what they do, with useful artifacts, so that role players know what's expected.
+
+Acceptance criteria:
+- Education has full CRUD on meeting roles (name, description, responsibilities, time limits)
+- Each role has an artifacts area (links and files)
+- Deactivated roles are hidden from new meetings but kept in history","4","phase-3","Highest",""
+"402","Story","CC projects with artifacts","As a Education team member, I want to manage the CC projects and their artifacts, so that speakers have the right guidance.
+
+Acceptance criteria:
+- Seeded with the 10 classic CC projects
+- Education has full CRUD (title, objectives summary, time limits)
+- Each project has an artifacts area","4","phase-3","High",""
+"403","Story","Meeting templates","As a Super Admin, I want to configure meeting templates, so that creating a meeting is quick and consistent.
+
+Acceptance criteria:
+- A template defines roles, agenda order, timings, default venue and notice text
+- Templates can be created, edited and deactivated","4","phase-3","High",""
+"404","Story","Create a meeting from a template","As a Education team member, I want to fill a template and create a meeting in one step, so that notices and assignments go out automatically.
+
+Acceptance criteria:
+- New meeting opens the chosen template pre-filled
+- Education fills date, time, location, theme, role players, speakers (with CC project) and evaluators
+- On Create, the notice goes to everyone (in-app + email) and to the public notices page
+- Each role player and speaker gets an assignment notification with a link to the role and its artifacts
+- Assignment status is Assigned only
+- Later changes notify only the affected people; a time or location change re-sends the notice","4","phase-3","Highest",""
+"405","Story","Attendance link and passcode","As a Membership team member, I want an attendance link and passcode generated for every meeting, so that I can run attendance.
+
+Acceptance criteria:
+- Each new meeting gets a unique attendance link and passcode
+- The passcode is visible only to the Membership team and Super Admin
+- The Membership team can regenerate the passcode
+- The link is open only during the configured time window","4","phase-3","Highest",""
+"406","Story","Attendance QR code for ExCo","As a ExCo member, I want to receive a QR code of the attendance link for each meeting, so that I can show or share it at the venue.
+
+Acceptance criteria:
+- A QR code of the attendance link is generated with each meeting
+- All ExCo members get it in-app and by email
+- It can be downloaded as a PNG on desktop and mobile","4","phase-3","High",""
+"407","Story","Log attendance","As a member or prospect, I want to mark my attendance with my student ID and the passcode, so that my attendance is recorded.
+
+Acceptance criteria:
+- Form asks for student ID and passcode
+- Rejects a wrong passcode, a closed window or a duplicate entry
+- Unknown student IDs can enter name and email as a first-timer
+- Rate-limited against guessing
+- Works on mobile and desktop","4","phase-3","Highest",""
+"408","Story","Attendance tracking","As a Membership team member, I want to see and correct attendance, so that records stay accurate.
+
+Acceptance criteria:
+- Attendance per meeting and per person, with trends
+- Manual entries need a reason and are audit-logged
+- Members and prospects see their own attendance history","4","phase-3","High",""
+"409","Story","Role tracking per member per meeting","As a Education team member, I want to see who did which role in each meeting, so that roles are shared fairly.
+
+Acceptance criteria:
+- Per meeting: every role and who played it
+- Per member: list of meetings and roles taken
+- Filter by person, meeting, role and date range","4","phase-3","High",""
+"410","Story","Education and Membership team dashboards","As a team member, I want a dashboard showing my team's status, so that I can see what needs attention.
+
+Acceptance criteria:
+- Education: upcoming meetings with open roles, speeches scheduled, members without mentors
+- Membership: attendance trend, upcoming passcodes, member statuses, renewals due
+- Tiles can be shown, hidden and reordered by Super Admin
+- Works on desktop and mobile","4","phase-3","High",""
+"411","Story","Sergeant-at-Arms logistics checklist","As a Sergeant-at-Arms, I want a logistics checklist created for every meeting, so that nothing is forgotten.
+
+Acceptance criteria:
+- Checklist created from a configurable template with each meeting
+- Each item has an owner and done/not done status","4","phase-3","Medium",""
+"412","Story","Import past attendance and roles","As a Super Admin, I want to import past attendance and role history, so that history is complete from day one.
+
+Acceptance criteria:
+- Past meetings, attendance and roles imported through the import wizard","4","phase-3","Medium",""
+"5","Epic","Phase 4: Gavelier of the Month","Points, awards, private leaderboard and announcing the winner. Indicative: 1-14 Feb 2027.","","phase-4","Highest","Phase 4: Gavelier of the Month"
+"501","Story","Point rules","As a Super Admin, I want to define point rules and values, so that GotM scoring matches club rules.
+
+Acceptance criteria:
+- Rules for attendance, roles, competitions, awards, helping out etc.
+- Each rule has points, category and automatic/manual type
+- Eligibility configurable (default: members only)","5","phase-4","High",""
+"502","Story","Automatic points","As a member, I want points added automatically for attendance, roles and awards, so that my contributions count without paperwork.
+
+Acceptance criteria:
+- Points created automatically from attendance, roles played and awards
+- Each entry links to its source","5","phase-4","High",""
+"503","Story","Manual points","As a Membership team member, I want to add points manually with a reason, so that help that isn't tracked elsewhere is rewarded.
+
+Acceptance criteria:
+- Manual points need a category and reason
+- A Membership member can't give points to themselves
+- Audit-logged","5","phase-4","High",""
+"504","Story","Meeting awards","As a Membership team member, I want to record each meeting's awards, so that winners get their points.
+
+Acceptance criteria:
+- Award types configurable (Best Speaker, Best Evaluator, Best Table Topics, Best Role Player)
+- Recorded awards add points automatically","5","phase-4","High",""
+"505","Story","My marks","As a member, I want to see my own points and where they came from, so that I know how I'm doing.
+
+Acceptance criteria:
+- Member sees own points per month with a breakdown
+- Members can't see other people's points or the leaderboard","5","phase-4","High",""
+"506","Story","Decide and send out Gavelier of the Month","As a Membership team member, I want to decide the winner and send it out, so that the club learns the result at the right time.
+
+Acceptance criteria:
+- Leaderboard visible only to the Membership team and Super Admin
+- Only members are eligible; repeat winners allowed
+- If tied, the Membership lead picks the winner
+- Accept keeps the result hidden; Send out announces it to everyone (in-app + email) and locks the month
+- Nothing is added to the Wall of Glory automatically","5","phase-4","Highest",""
+"507","Story","Competitions register","As a Membership team member, I want to record internal and external competition participation and wins, so that those achievements earn points.
+
+Acceptance criteria:
+- Competition, participants and results can be recorded
+- Linked point rules award points automatically","5","phase-4","Medium",""
+"6","Epic","Phase 5: Education","CC tracker, speeches, evaluations and mentors. Indicative: 15-28 Feb 2027.","","phase-5","High","Phase 5: Education"
+"601","Story","CC tracker","As a member, I want to see my progress through the 10 CC projects, so that I know my next speech.
+
+Acceptance criteria:
+- Each project shows status, date, meeting and evaluation once released
+- Education sees progress for all members, members vs ExCo separately","6","phase-5","High",""
+"602","Story","Schedule speeches and assign evaluators","As a Education team member, I want to schedule a member's next CC speech and assign an evaluator, so that speeches are planned.
+
+Acceptance criteria:
+- Speech linked to member, CC project, meeting and evaluator
+- Speaker and evaluator are notified","6","phase-5","High",""
+"603","Story","Free-text evaluations","As a Education team member, I want to write evaluations and release them to the member, so that members get feedback.
+
+Acceptance criteria:
+- Evaluation is free text
+- Saved as draft until released
+- Member sees it in their CC tracker once released
+- Nobody can release an evaluation of their own speech","6","phase-5","High",""
+"604","Story","Mentor assignment","As a Education team member, I want to assign and change mentors, so that every member has support.
+
+Acceptance criteria:
+- Assign or reassign a mentor; history kept
+- Member sees their mentor's name and contact
+- Mentor and mentee are notified","6","phase-5","High",""
+"605","Story","Import CC progress","As a Super Admin, I want to import existing CC progress, so that members keep their progress.
+
+Acceptance criteria:
+- CC progress imported through the import wizard","6","phase-5","Medium",""
+"7","Epic","Phase 6: Secretary, Treasurer and PR","Minutes, recurring payments, ledger and marketing material. Indicative: March 2027.","","phase-6","Medium","Phase 6: Secretary, Treasurer and PR"
+"701","Story","Meeting minutes with templates","As a Secretary, I want to write minutes from a template per meeting type, so that minutes are consistent and quick.
+
+Acceptance criteria:
+- Templates per meeting type, configurable
+- Date, venue, attendance, role players and awards pre-filled from the meeting
+- Visibility setting: ExCo only or members","7","phase-6","Medium",""
+"702","Story","Action items","As a Secretary, I want to record action items with owners and due dates, so that decisions get followed up.
+
+Acceptance criteria:
+- Each action item has owner, due date and status
+- Owners are notified","7","phase-6","Medium",""
+"703","Story","Recurring payments","As a Treasurer, I want to track recurring payments like the domain renewal with due dates, so that we never miss a payment.
+
+Acceptance criteria:
+- Each recurring payment has name, payee, amount, frequency and next due date
+- Reminders before the due date (in-app + email) and on the Treasurer dashboard
+- Marking as paid records the expense with a receipt and moves the due date forward","7","phase-6","High",""
+"704","Story","Income and expense ledger","As a Treasurer, I want to record income and expenses with receipts, so that club finances are transparent.
+
+Acceptance criteria:
+- Entries have category, date, amount, description and receipt
+- Categories configurable
+- Totals and balance shown on the Treasurer dashboard
+- Export to CSV","7","phase-6","Medium",""
+"705","Story","Share marketing material","As a PR team member, I want to upload images or video links with captions for others to use, so that posts are consistent.
+
+Acceptance criteria:
+- Upload image or video link + caption
+- Others can view, copy the caption and download media
+- Status: Draft, Submitted, Approved","7","phase-6","Medium",""
+"8","Epic","Phase 7: President and ExCo tools","President dashboard, IPP view, task board and term handover. Indicative: March 2027.","","phase-7","Medium","Phase 7: President and ExCo tools"
+"801","Story","President dashboard","As a President, I want one view of the status of every area, so that I can lead the club effectively.
+
+Acceptance criteria:
+- Shows attendance, membership, CC levels (members vs ExCo separately), last announced GotM, finance and ExCo tasks
+- Links to every team dashboard
+- Works on desktop and mobile","8","phase-7","Medium",""
+"802","Story","IPP read-only view","As a Immediate Past President, I want read-only access to the President view, so that I can guide the new ExCo.
+
+Acceptance criteria:
+- IPP sees the President dashboard and all team dashboards
+- IPP can't edit or approve anything","8","phase-7","Medium",""
+"803","Story","ExCo task board","As a ExCo member, I want a shared task board with owners and due dates, so that work is visible and tracked.
+
+Acceptance criteria:
+- Tasks have owner, due date and status
+- Overdue tasks show on the President dashboard","8","phase-7","Medium",""
+"804","Story","Term handover","As a outgoing ExCo member, I want to write a handover note for my position, so that the next holder starts well.
+
+Acceptance criteria:
+- Each position has a handover note
+- Incoming holders see it when the new term starts","8","phase-7","Medium",""
