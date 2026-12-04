@@ -14,9 +14,20 @@ Reference point for all project information. Updated as work progresses.
 - Storage: Cloudinary free tier. Email: Brevo HTTP API (fallback Gmail SMTP)
 - Constraint: no paid services; free tiers / open source only
 
-## Free-tier facts (checked 2026-12-04, re-verify in Phase 0)
-- Render free web service: spins down after 15 min without traffic, ~1 min to wake; 750 free instance hours/month per workspace; ephemeral filesystem; free Postgres expires (don't use it)
-- Neon free: 1 GB storage/project, 100 CU-hours/project/month, scale-to-zero after 5 min idle, no credit card needed
+## Free-tier facts (re-checked 2026-12-05 for GV-11; re-check each term)
+- **Render** free web service: spins down after 15 min without inbound traffic, ~1 min to wake; 750 free instance hours/month per workspace (one service 24/7 = 744 h), reset monthly, no rollover; services are suspended (not billed) when hours run out; one instance only, no scaling; ephemeral filesystem; free Postgres expires (don't use it). [FAQ](https://render.com/docs/faq)
+- **Neon** free: 1 GB storage/project (20 GB across projects), 100 CU-hours/project/month (~400 h at 0.25 CU), scale-to-zero after 5 min idle (can't be disabled), 10 branches/project, 5 GB public transfer/month; compute suspends until next month when CU-hours run out (data kept); no card needed. Pooler is PgBouncer transaction mode: no LISTEN/NOTIFY, SET or session advisory locks, so we use the **direct** connection. [Free plan FAQ](https://neon.com/faqs/free-plan-limits-and-quotas), [pooling](https://neon.com/docs/connect/connection-pooling)
+- **Cloudflare Pages** free: static asset requests free and unlimited; Pages Functions count toward Workers Free: 100,000 requests/day (reset 00:00 UTC), 10 ms CPU per request; 500 deploys/month; 20,000 files/site. [Limits](https://developers.cloudflare.com/pages/platform/limits/), [Functions pricing](https://developers.cloudflare.com/pages/functions/pricing/)
+- **Cloudinary** free: 25 credits/month, where 1 credit = 1,000 transformations, 1 GB storage or 1 GB bandwidth; rolling 30-day window; derived images count as storage; 3 users. [Billing](https://cloudinary.com/documentation/billing_and_plans)
+- **Brevo** free: 300 emails/day, no rollover, no time limit. [Help center](https://help.brevo.com/hc/en-us/articles/208580669)
+- What this means for us: keep-warm and health checks use `/livez` (no DB) so Neon can sleep; images in Cloudinary stay small (cover + highlights, full albums linked elsewhere); email batches (notices to everyone) must stay under 300/day, so the job queue spreads them out.
+
+## Deployment (GV-11, see `Documentation/Deployment.md`)
+- Merge to `main` → Cloudflare Pages builds `web/`; Render deploys `api/` (Blueprint `render.yaml`) only after CI passes (`autoDeployTrigger: checksPass`)
+- Regions: Render Singapore + Neon AWS Singapore
+- `/api/*` and `/healthz` go through the Pages Function proxy; the API rejects `/api` calls without `X-Proxy-Secret` (`PROXY_SECRET` on both sides) and trusts `X-Client-IP` only from the proxy
+- Keep-warm: cron-job.org → `/livez` every 10 min, 06:00–22:00 Asia/Colombo
+- PR previews on Pages are frontend-only (no API variables), so they never touch production data
 
 ## Roles
 - Public, Prospect, Member, ExCo, Super Admin
@@ -63,7 +74,7 @@ See §12 of the plan.
 
 ## Team & timeline
 - Super Admins: project lead + Sawanya (max 4); Super Admin is a flag on a member account
-- Developers: 3-4, beginners in Go, AI-assisted; repo needs CLAUDE.md, AGENT.md, CONTRIBUTING.md
+- Developers: 3-4, beginners in Go, AI-assisted; rules in `AGENTS.md` (single source; `CLAUDE.md` imports it), human workflow in `CONTRIBUTING.md` (decision 52)
 - Target: core site around end of February 2027. Phase order: 0 Foundations, 1 Landing, 2 Membership, 3 Meetings, 4 GotM, 5 Education, 6 Secretary/Treasurer/PR, 7 President (6-7 may slip to March)
 
 ## Membership & finance

@@ -73,7 +73,7 @@ The full, dated history is in `SLIIT-Gavel-Website-Decision log.md`.
 
 **The condition:** a Gavel club's dev team turns over annually. If the people who will maintain this next year don't know Go, Node + TypeScript is the safer choice. Django's built-in admin would cover part of the Control Center, but your requirement for a feature-by-feature, custom Control Center means you'd be building custom UI anyway, so that advantage is smaller than it looks.
 
-Mitigations if you keep Go: generated SQL (sqlc) and a generated API spec (OpenAPI) cut boilerplate. `CLAUDE.md`, `AGENT.md` and `CONTRIBUTING.md` (§10.4) plus an onboarding guide are part of Phase 0. The team is new to Go but developing with AI assistance, which these files are written to support.
+Mitigations if you keep Go: generated SQL (sqlc) and a generated API spec (OpenAPI) cut boilerplate. `AGENTS.md`, `CLAUDE.md` and `CONTRIBUTING.md` (§10.4) plus an onboarding guide are part of Phase 0. The team is new to Go but developing with AI assistance, which these files are written to support.
 
 ### 2.2 Full stack (all free / open source)
 
@@ -106,7 +106,7 @@ Mitigations if you keep Go: generated SQL (sqlc) and a generated API spec (OpenA
 | **File/image storage** | Cloudinary free tier (public images); private/authenticated assets for payment slips | Render's disk is ephemeral, so uploads can't live on the server |
 | **Email** | Brevo free tier via **HTTP API** (fallback: club Gmail via SMTP) | Free daily quota; HTTP API avoids SMTP port restrictions on free hosts |
 | **Scheduled jobs trigger** | GitHub Actions cron calls a protected `/internal/jobs/tick` endpoint + `river` periodic jobs | A sleeping free server can't run its own cron reliably |
-| **Keep-warm ping** | cron-job.org (free) pings `/healthz` every 10 min during active hours | Reduces cold starts for members |
+| **Keep-warm ping** | cron-job.org (free) pings `/livez` (no DB, so Neon can still sleep) every 10 min, 06:00–22:00 | Reduces cold starts for members |
 | CI/CD | GitHub Actions | Free for public repos and has a free quota for private ones |
 | Error monitoring | Sentry free developer tier *(optional)* or logs only | Visibility on errors |
 | Analytics *(optional)* | Cloudflare Web Analytics (free, cookie-less) | Landing page traffic |
@@ -625,7 +625,7 @@ Browser ──► Cloudflare Pages (React SPA + pre-rendered public pages)
               ├─► Cloudinary (images, private slips)
               └─► Brevo HTTP API (email)
 GitHub Actions cron ──► /internal/jobs/tick (secret header)
-cron-job.org ──► /healthz (keep-warm)
+cron-job.org ──► /livez (keep-warm, no DB)
 ```
 
 ### 8.2 Repository layout (monorepo)
@@ -693,7 +693,7 @@ If time runs short, Phases 6–7 move after launch; Phases 0–4 are the minimum
 
 ### Phase 0: Foundations
 - Repo, CI (lint, test, build), environments (local via Docker Compose; production on free tiers), deploy pipelines.
-- **AI-development docs**: `CLAUDE.md`, `AGENT.md`, `CONTRIBUTING.md` (§10.4), onboarding guide.
+- **AI-development docs**: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` (§10.4), onboarding guide.
 - Re-verify free-tier limits and record them.
 - Auth (register, login, verify email, reset password), sessions.
 - Users (with the Super Admin flag on member accounts), terms, teams, tiers, positions, position holders (hierarchical ExCo, §3.2), position artifacts areas, single-login navigation with My Gavel + ExCo workspace (§3.6).
@@ -775,8 +775,8 @@ The team is new to Go and will build with AI coding assistants, so the repo carr
 
 | File | Audience | Contents |
 |---|---|---|
-| `CLAUDE.md` | Claude Code | Project summary; stack and versions; how to run, test, lint, migrate, generate (sqlc, OpenAPI types); module layout and where new code goes; the Definition of Done (§10.2); conventions (errors, logging, naming, SQL style); permission/settings/audit patterns with a worked example; "never do" rules (no secrets in code, no direct SQL string building, no skipping authorization checks, no new paid services); links to this plan and the decision log |
-| `AGENT.md` | Any other AI coding agent | Same rules as `CLAUDE.md`, tool-neutral. Note: many agents look for **`AGENTS.md`** (plural) by convention; decide the filename in Phase 0 (TODO) |
+| `CLAUDE.md` | Claude Code | Imports `AGENTS.md` (`@AGENTS.md`) and adds only Claude Code specifics. The rules themselves live in `AGENTS.md`: project summary; stack and versions; how to run, test, lint, migrate, generate (sqlc, OpenAPI types); module layout and where new code goes; the Definition of Done (§10.2); conventions (errors, logging, naming, SQL style); permission/settings/audit patterns with a worked example; "never do" rules (no secrets in code, no direct SQL string building, no skipping authorization checks, no new paid services); links to this plan and the decision log |
+| `AGENTS.md` | Every AI coding agent (and humans) | **Single source of truth** for the rules above, tool-neutral. `AGENTS.md` (plural) is the name most agents read by convention (decision 52) |
 | `CONTRIBUTING.md` | Human developers | Local setup (Docker Compose), branching and commit conventions, PR checklist, how to review AI-generated code (read every line, run tests, check authorization), how to add a module, a migration, a permission, a setting, a Control Center screen |
 
 Keep the rules in one place and have the others point to it to avoid drift. Update them whenever a convention changes (part of the Definition of Done).
@@ -801,7 +801,7 @@ Existing data (members, membership periods, attendance, roles, CC progress, poss
 | Free-tier limits/terms change | Outage or forced migration | Provider interfaces; documented alternatives (Koyeb/Fly/Oracle Free VM for API; Supabase for DB); usage on the System health page |
 | Neon 1 GB storage | DB fills with files | Never store files in DB; prune logs; monitor size |
 | Developer turnover each year | Codebase rots | Go + sqlc readable code, onboarding guide, ADRs, handover module, CI quality gates |
-| Team new to Go, relying on AI-generated code | Subtle bugs, inconsistent patterns, security gaps | `CLAUDE.md`/`AGENT.md` rules, one reference module built first as the pattern to copy, mandatory human review + tests in CI, authorization tests per endpoint |
+| Team new to Go, relying on AI-generated code | Subtle bugs, inconsistent patterns, security gaps | `AGENTS.md` rules, one reference module built first as the pattern to copy, mandatory human review + tests in CI, authorization tests per endpoint |
 | Messy spreadsheet data | Wrong or duplicate records after import | Validation + dry run + idempotent imports (§10.5) |
 | Attendance gaming (sharing the code) | Inflated GotM points | Time window + Membership-only passcode they can regenerate + manual audit by Membership team + IP/device anomaly flag |
 | Personal data leak | Reputational/legal | §7.1/§7.3; least-privilege defaults; audit log |
@@ -819,7 +819,6 @@ Answered items are now in §1 and the decision log. Still open (also tracked in 
 4. **Own GotM points during the month**: should members see their own running points (current plan), or only after the winner is announced?
 5. **Wall of Glory editors**: which positions besides Super Admin should be allowed to add entries?
 6. **Spreadsheets**: copies (or anonymised samples) of the current spreadsheets, to define the import mappings.
-7. **`AGENT.md` vs `AGENTS.md`** filename.
 
 ---
 
