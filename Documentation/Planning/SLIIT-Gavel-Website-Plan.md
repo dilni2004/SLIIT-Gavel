@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Version** | 0.3 (draft for review): hierarchical ExCo teams, single login, simplified join flow |
+| **Version** | 0.5 (draft for review): open questions answered, GotM announcement by Membership, manual Wall of Glory, recurring payments, data import, AI-dev docs, indicative timeline |
 | **Date** | 2026-12-04 |
-| **Status** | Planning. Open questions in §12 must be answered before Phase 1 starts |
+| **Status** | Planning. Remaining open items in §12 and in `SLIIT-Gavel-Website-TODO.md` |
 | **Stack** | React (frontend) · Go (backend) · PostgreSQL · free tiers / open source only |
 
 ---
@@ -36,6 +36,20 @@
 | D10 | "Member marks" tracked by the Membership Committee **= Gavelier of the Month (GotM) points** | Answered |
 | D11 | Super Admin controls for a feature ship **in the same phase** as the feature | Requirement |
 | D12 | Marketing Tracker (PR) deferred to a later version | Requirement |
+| D13 | Gavelier of the Month is **decided, accepted and sent out by the Membership team**; nobody else sees the result until then | Requirement |
+| D14 | **Wall of Glory is never updated automatically**; every entry is added manually | Requirement |
+| D15 | The site must work **equally well on desktop and mobile** (not mobile-first) | Requirement |
+| D16 | Super Admin is a capability **tied to a member's account** (currently the project lead and Sawanya; max 4) | Answered |
+| D17 | ExCo positions assigned by **Super Admin and the President** | Answered |
+| D18 | Membership period: **12 months from payment**, with a grace period; both configurable **by the Membership team** | Answered |
+| D19 | Fee amounts are **defined by the Treasurer** | Answered |
+| D20 | GotM: **only members** are eligible (ExCo included, prospects not); repeat wins allowed; **ties decided by the Membership lead** | Answered |
+| D21 | Role players are **shown on the public notices page** | Answered |
+| D22 | CC evaluations are **free text** | Answered |
+| D23 | **GotM (was Phase 5) is built before Education** | Answered |
+| D24 | ExCo access **continues** if an ExCo member's membership lapses, with no warning | Answered |
+
+The full, dated history is in `SLIIT-Gavel-Website-Decision log.md`.
 
 ---
 
@@ -59,7 +73,7 @@
 
 **The condition:** a Gavel club's dev team turns over annually. If the people who will maintain this next year don't know Go, Node + TypeScript is the safer choice. Django's built-in admin would cover part of the Control Center, but your requirement for a feature-by-feature, custom Control Center means you'd be building custom UI anyway, so that advantage is smaller than it looks.
 
-Mitigations if you keep Go: generated SQL (sqlc) and a generated API spec (OpenAPI) cut boilerplate. A `CONTRIBUTING.md` and an onboarding guide for the next term's developers are part of Phase 0.
+Mitigations if you keep Go: generated SQL (sqlc) and a generated API spec (OpenAPI) cut boilerplate. `CLAUDE.md`, `AGENT.md` and `CONTRIBUTING.md` (§10.4) plus an onboarding guide are part of Phase 0. The team is new to Go but developing with AI assistance, which these files are written to support.
 
 ### 2.2 Full stack (all free / open source)
 
@@ -110,8 +124,8 @@ Mitigations if you keep Go: generated SQL (sqlc) and a generated API spec (OpenA
 | **Public** | Anyone on the internet | No login |
 | **Prospect** | Registered, not (yet) a paid member | Self-registers with student ID + email |
 | **Member** | Paid, active membership period | Membership approved + payment verified |
-| **ExCo** | Member holding an ExCo **position** for the current term (always also a Member; see §3.6) | Assigned by Super Admin (or President, if allowed) |
-| **Super Admin** | System owner(s) | Assigned by another Super Admin only; separate from ExCo positions |
+| **ExCo** | Member holding an ExCo **position** for the current term (always also a Member; see §3.6) | Assigned by Super Admin or the President |
+| **Super Admin** | A **member** with Super Admin rights on the same account (not a separate login). Today: the project lead and Sawanya; maximum 4 (configurable cap) | Granted by another Super Admin only; independent of ExCo positions and terms |
 
 Membership status is a state machine: `Prospect → Pending verification → Active → Grace → Expired` (plus `Rejected → back to Prospect` if the Treasurer rejects the receipt). There are **no prerequisites** to become a member: a prospect only submits the extra member details, pays, and uploads the receipt. An expired member keeps the account and history but drops back to prospect-level access (configurable).
 
@@ -135,7 +149,7 @@ The ExCo is modelled as **teams**, each with an ordered **hierarchy of tiers**. 
 - Each tier has a **seat count** (e.g. VP = 1, AVP = 1–2, Standing Committee = N).
 - **One position per person per term** (D9) still applies across the whole ExCo.
 - **Reporting line**: each tier reports to the tier above it in the same team; team leads report to the President. This drives approvals, task assignment and the President dashboard.
-- The structure is **copied forward** when a new term is created, then edited. Past terms stay frozen for history and the Wall of Glory.
+- The structure is **copied forward** when a new term is created, then edited (Super Admin decides which optional tiers exist each term). Past terms stay frozen for history.
 
 **Default structure (seeded, editable)**
 
@@ -151,7 +165,7 @@ The ExCo is modelled as **teams**, each with an ordered **hierarchy of tiers**. 
 | Treasurer | Treasurer | Assistant Treasurer *(optional)* | – |
 | Additional Roles | Each additional role is its own lead position (see below) | – | – |
 
-Which optional tiers exist for 2026/27 is an open question (§12).
+Which optional tiers exist in a term is configured by the Super Admin in the org structure editor.
 
 **Permissions by tier** (defaults; all editable in the permissions editor)
 - **Lead (VP / role holder)**: full permissions for the team's module, including approvals, configuration the team owns (e.g. GotM month close for Membership), and assigning work to lower tiers.
@@ -167,7 +181,8 @@ Which optional tiers exist for 2026/27 is an open question (§12).
 
 **Teams in the UI**
 - Each team gets a **team workspace**: its members by tier, its task board, its module screens, and its handover notes.
-- An **org chart** (generated from the structure) is shown on the Intro / "Current ExCo" page and in the Wall of Glory for past terms.
+- An **org chart** (generated from the structure) is shown on the Intro / "Current ExCo" page. The Wall of Glory's ExCo lists are entered manually (D14).
+- **Artifacts area per ExCo position**: each position has its own useful artifacts list (links, files, templates), managed by the position holders **in their own team view**, and inherited by the next term's holders.
 
 ### 3.3 Permission design (RBAC + scopes)
 
@@ -176,7 +191,7 @@ Which optional tiers exist for 2026/27 is an open question (§12).
 - **Base role permission sets**: Prospect, Member.
 - **Tier and position permission sets**: permissions are attached at three levels, from general to specific: **team** (everyone in the team), **tier** (e.g. all VPs, all Standing Committee members of that team) and **individual position** (overrides). **Super Admin can edit these mappings** in the Control Center, so if the Secretary should also create meetings next year, nobody has to change code.
 - **Effective permissions** = base role (Member) ∪ team set ∪ tier set ∪ position overrides, for the current term. The frontend reads `/me/permissions` to build menus. **The backend enforces every permission**; the frontend only hides things.
-- **Super Admin** = wildcard `*` + Control Center + "View as" (read-only impersonation of any role, audit-logged) to check what each role sees.
+- **Super Admin** = a flag on a member's account giving wildcard `*` + Control Center + "View as" (read-only impersonation of any role, audit-logged). The Super Admin still has their normal My Gavel view and any ExCo position they hold, all in one login.
 
 ### 3.4 Access matrix (default for team leads, editable by Super Admin)
 
@@ -185,19 +200,22 @@ Columns are teams; AVP and Standing Committee rights inside each team follow the
 | Capability | Public | Prospect | Member | Edu | Mem. | PR | SaA | Treas. | Sec. | Pres. | IPP | SA |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Landing page, public notices | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Own notices, attendance history, role briefs | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Own notices, attendance history, role assignments & role artifacts | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Become a member / renew (details + receipt) | | ✅ | ✅ (renew) | ✅ (renew) | ✅ (renew) | ✅ (renew) | ✅ (renew) | ✅ (renew) | ✅ (renew) | ✅ (renew) | ✅ (renew) | ✅ |
 | Own CC tracker, mentor, GotM points | | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Create meetings, assign roles & speakers | | | | ✅ | | | (view) | | | (view) | (view) | ✅ |
+| Create meetings from template, assign role players & speakers | | | | ✅ | | | (view) | | | (view) | (view) | ✅ |
+| Manage meeting role catalogue, CC projects & their artifacts (CRUD) | | | | ✅ | | | | | | (view) | (view) | ✅ |
 | CC evaluations, mentor assignment | | | | ✅ | | | | | | (view) | (view) | ✅ |
-| Attendance admin, membership periods, GotM | | | | | ✅ | | (mark attendance) | | | (view) | (view) | ✅ |
+| Attendance admin, membership periods, GotM, meeting awards | | | | | ✅ | | | | | (view) | (view) | ✅ |
 | Accept membership (verify receipt) | | | | | (view) | | | ✅ | | (view) | (view) | ✅ |
-| Meeting logistics, show attendance code | | | | (code) | | | ✅ | | | (view) | (view) | ✅ |
+| See / regenerate the meeting attendance passcode | | | | | ✅ | | | | | | | ✅ |
+| Receive & download the meeting attendance QR code | | | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Meeting logistics checklist, inventory | | | | | | | ✅ | | | (view) | (view) | ✅ |
 | Verify payments, finance ledger | | | | | | | | ✅ | | (view) | (view) | ✅ |
 | Marketing material, public content | | | | | | ✅ | | | | (approve) | (view) | ✅ |
-| Meeting minutes | | | (published) | | | | | | ✅ | ✅ | (view) | ✅ |
-| President dashboard & reports | | | | | | | | | | ✅ | ✅ (read-only) | ✅ |
-| Approvals inbox | | | | | | | | | | ✅ | | ✅ |
+| Meeting minutes | | | (if shared) | | | | | | ✅ | ✅ | (view) | ✅ |
+| President dashboard | | | | | | | | | | ✅ | ✅ (read-only) | ✅ |
+| Team dashboard (own team) | | | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ (all teams) | ✅ (all teams, read-only) | ✅ |
 | Control Center (config, users, audit) | | | | | | | | | | | | ✅ |
 
 Every ExCo member is also a Member, so they also get all Member features in the same login (§3.6).
@@ -226,10 +244,26 @@ ExCo members are members. They have **one account and one login**, with no separ
   - **"My Gavel"** (personal): my notices, my roles and briefs, my attendance, my CC tracker and evaluations, my mentor, my GotM points, my membership and renewal. Identical to what any member sees.
   - **"ExCo workspace"** (only shown while holding a position): my team workspace (e.g. Membership), team task board, the module screens my tier allows, and, for the President/IPP, the President view.
   - Super Admins additionally see **"Control Center"**.
-- **Home dashboard** combines both: personal items (e.g. "You're Timer on Friday, brief not acknowledged") above team items (e.g. "3 payment slips waiting").
+- **Home dashboard** combines both: personal items (e.g. "You're Timer on Friday – see the role artifacts") above team items (e.g. "3 payment slips waiting").
 - **Conflict of interest**: an ExCo member can't approve or verify their own records, e.g. a Treasurer can't verify their own payment slip, an Education member can't release an evaluation of their own speech, a Membership member can't award themselves manual GotM points. These go to another member of the team or to the lead (and, for leads, to the President). Enforced in the backend.
 - **When the term ends**, ExCo permissions drop automatically on the term end date; the member view is untouched. Past positions stay on the profile ("VP Membership 2026/27").
-- **If an ExCo member's membership lapses**: behaviour is an open question (§12). The default is a warning on their dashboard and an alert to the President, without removing ExCo access.
+- **If an ExCo member's membership lapses**: ExCo access continues for the term, with no warning (D24).
+
+### 3.7 Team dashboards
+
+Every team has its own **dashboard** as the landing screen of its ExCo workspace. All tiers in the team see it (Standing Committee sees the same status, with actions limited by their permissions). The President sees every team's dashboard; the IPP sees them read-only. Tiles are configurable (show/hide/reorder) by Super Admin.
+
+| Team | Dashboard shows |
+|---|---|
+| **Education** | Upcoming meetings and their open (unassigned) roles; speeches scheduled; members' CC progress (members vs ExCo); members without a mentor; members who haven't taken a role recently; evaluations pending release |
+| **Membership** | Attendance per meeting and trend; **upcoming meeting passcodes**; active / grace / expired members; renewals due this month; new members this month (to welcome); inactive members (e.g. missed 3 in a row); GotM leaderboard for the current month (private to this team) and days left to announce; awards to record for the last meeting |
+| **PR** | Marketing items by status; upcoming events needing material; content calendar for the next 2 weeks |
+| **Sergeant-at-Arms** | Logistics checklist status for the next meeting; inventory items checked out |
+| **Secretary** | Meetings without minutes; open action items by owner |
+| **Treasurer** | Receipts pending verification; **recurring payments due soon**; income vs expense this term; balance; pending reimbursement claims |
+| **President** | Summary tile from each team above + overdue ExCo tasks (§4.10) |
+| **IPP** | Same as President, read-only |
+| **Additional Roles** | Their tasks and notes |
 
 **Rule (Definition of Done, §10.2):** no feature is "done" until its entities can be managed from the Control Center, its configurable values are in the settings registry, its actions write to the audit log, and its permissions appear in the permissions editor.
 
@@ -248,7 +282,7 @@ ExCo members are members. They have **one account and one login**, with no separ
 6. **Photo albums**: per event/meeting.
 7. **Public notices**: upcoming meetings, agenda, role players (pulled from the Meetings module once published).
 8. **Login and basics**: login, register (prospect), forgot password, email verification, contact form.
-9. **Wall of Glory**: Gavelier of the Month board (current + archive), competition participation and wins, current and previous ExCos.
+9. **Wall of Glory**: Gavelier of the Month board (current + archive), competition participation and wins, current and previous ExCos. **Updated manually only** (D14): nothing is pushed here automatically, including GotM winners, competition results and ExCo changes. Who may edit it is a permission (default: Super Admin), grantable to any position.
 
 **Super Admin controls**
 - CRUD for every section; draft/publish; ordering; show/hide each section; SEO title/description per page; images.
@@ -272,7 +306,7 @@ ExCo members are members. They have **one account and one login**, with no separ
 1. **Notices** for upcoming meetings.
 2. **Attendance**: own attendance history; log attendance via the meeting link.
 3. **Become a member**: one form with the extra member details + the bank receipt upload. No prerequisites (no minimum meetings or roles). The Treasurer acknowledges and accepts it (§6.3).
-4. **Role assignments**: if they're doing a role in a meeting, they see the role brief, the requirements from the Education team, deadlines, and their status. Communication is **tracked** (see 4.5.3).
+4. **Role assignments**: when assigned a role in a meeting they get a **notification** (in-app + email) and can open the role page: what the role is, what to do, and its **useful artifacts** (guides, scripts, templates, links; §4.5.3).
 
 **💡 Recommendations**
 - **Profile** (name, faculty, year, contact, photo; privacy toggles).
@@ -287,15 +321,13 @@ All Prospect features, plus:
 **Your requirements**
 1. **CC level tracker**: the 10 classic CC projects; each speech shows date, meeting, status, and the **evaluation once the Education Team releases it**.
 2. **Mentor**: see the assigned mentor and contact details.
-3. **My marks**: own GotM points for the month and history, with a breakdown of where each point came from (D10).
+3. **My marks**: own GotM points and history, with a breakdown of where each point came from (D10). Members never see other people's points or a leaderboard; the month's winner is visible only once the Membership team announces it (D13).
 
 **💡 Recommendations**
 - **Role history**: every role taken, with counts per role type ("You've been Timer 3×, never General Evaluator").
-- **Speech slot request**: request the next CC project slot; Education approves and schedules it.
+- **Speech slot request**: request the next CC project slot; Education schedules it.
 - **Mentor notes**: a shared log between mentor and mentee (meetings held, goals). The Education Committee can view it.
 - **Membership card / status**: active until X, with a renewal button and slip upload.
-- **Certificates**: auto-generated PDF/printable certificate when CC is completed or for awards (browser print-to-PDF, free).
-- **Leaderboard visibility**: monthly GotM leaderboard (top N only, configurable, to keep it motivating rather than shaming).
 - **Notification preferences** (which emails to receive; in-app always on).
 
 ### 4.4 ExCo (all positions)
@@ -311,56 +343,62 @@ All Prospect features, plus:
 **Your requirements**
 
 **4.5.1 Members: CC speech tracking + mentor assignment + role tracking**
-- Per-member CC progress (10 projects), schedule speeches, assign evaluators, **enter evaluations** (draft → released to member).
+- Per-member CC progress (10 projects), schedule speeches, assign evaluators, **enter evaluations as free text** (draft → released to member).
 - Assign/reassign mentors (history kept).
-- Role tracking per member: what roles each person has done, filterable by person and by **team** (open question §12: what is a "team"?).
+- **Role tracking per member per meeting**: for every meeting, who did which role; for every member, the list of meetings and the roles they took (filterable by person, meeting, role and date range).
 
 **4.5.2 Prospects**
 - Same role tracking for prospects; see which active prospects to encourage to become members.
 
-**4.5.3 Create a meeting**
-- Fields: title/theme, meeting number (auto), date, start/end time, **location** (venue list or online link), description.
-- **Agenda template**: choose a template (configurable), auto-fills the agenda with roles and timings; editable per meeting.
-- **Define roles**: pick role types from the list, assign people (members/prospects/ExCo), mark open roles.
-- **Speakers**: assign speaker → CC project → evaluator.
-- **Role requirements communication**: per assignment, Education writes requirements/brief (or uses the role type's default brief), sets a deadline (e.g. "send speech title by Wed"), and the system **tracks**: `Assigned → Notified → Seen → Acknowledged → Requirement submitted (e.g. speech title/intro) → Ready`, with reminders and a per-meeting readiness board.
-- **Publish**: sends the **notice** automatically (in-app + email) to members, prospects and ExCo, and posts it to the public notices page (configurable what's public).
-- **Attendance link** generated automatically (see §6.2). Members, prospects and ExCo enter **student ID + the per-meeting code**.
-- Changes after publishing notify only those affected (e.g. a role reassignment).
+**4.5.3 Meeting role catalogue & CC projects (Education owns these; full CRUD)**
+- Education does **not** define roles meeting by meeting. It owns the **general catalogue**: which meeting roles exist (Toastmaster of the Evening, Table Topics Master, General Evaluator, Timer, Ah-Counter, Grammarian, Speaker, Evaluator…) and **what each role does** (description, responsibilities, time limits, tips).
+- Same for the **10 CC projects** (title, objectives summary, time limits, notes). Seeded with the classic manual; Education can create, edit, reorder and deactivate.
+- **Useful artifacts area per role and per CC project**: a list of links and files (role guides, scripts, report sheets, sample speeches, videos, templates), each with a title and short note. Education manages them; anyone assigned to that role/project sees them on the role page and via the link in their assignment notification. Files go to object storage; videos are links.
+- Deactivating a role or project hides it from new meetings but keeps history.
 
-**Super Admin controls**: agenda templates, meeting role types (with default briefs and default GotM points), venues, CC project list (seeded with the 10 projects), reminder timings, which meeting fields are public.
+**4.5.4 Create a meeting (fully automatic)**
+1. Education presses **New meeting**. A **meeting template** opens (templates are configured by Super Admin: which roles the meeting has, the agenda order and timings, default location, default notice text).
+2. Education fills in only the variable parts: **date, start/end time, location** (venue list or online link), theme, **who** plays each role, **speakers** (with their CC project) and their evaluators. Unfilled roles are allowed and shown as "open".
+3. Education presses **Create**. The system then automatically, with no extra steps:
+   - publishes the **meeting notice** (agenda, roles, speakers, time, location) to everyone (members, prospects, ExCo) in-app + email, and to the public notices page (what's public is configurable);
+   - sends each **role player and speaker an assignment notification** (in-app + email) linking to their role page and its artifacts. Status is simply **Assigned**; no acknowledgement steps;
+   - generates the **attendance link** and a **per-meeting passcode**. The passcode is visible **only to the Membership team** (and Super Admin); running attendance is the Membership team's responsibility (§4.6);
+   - generates a **QR code of the attendance link** and sends it to **all ExCo members** (in-app + email), with a **Download** button (PNG, plus a print-friendly page) so it can be saved, projected or printed.
+4. Later edits (e.g. reassigning a role, changing the time) notify only the affected people; a time/location change re-sends the notice to everyone.
+
+**Super Admin controls**: meeting templates (roles, agenda, timings, default notice text), venues, notification texts, which meeting fields are public, attendance window and passcode format. Super Admin can also do everything Education can on the role catalogue and CC projects.
 
 **💡 Recommendations**
-- **Readiness board**: one screen per meeting showing every role and its status (red/amber/green) for the days before the meeting.
-- **Role rotation suggestions**: suggest people who haven't done a role yet, to spread opportunities.
-- **Live meeting reports**: Timer, Ah-Counter and Grammarian enter their reports on their phones during the meeting; these attach to the meeting record.
-- **Awards per meeting** (Best Speaker, Best Evaluator, Best Table Topics, Best Role Player): recorded here and fed **automatically** into GotM points.
-- **Table Topics bank**: reusable questions.
-- **Educational sessions / workshops** as a meeting type.
+- **Role rotation suggestions**: when filling roles, suggest people who haven't done that role yet, to spread opportunities.
+- **Educational sessions / workshops** as a meeting template.
 - **Printable agenda** (print-to-PDF) for the venue.
 
 ### 4.6 Membership Committee
 
 **Your requirements**
 1. **Attendance tracking**: per meeting, per person, trends; manual corrections (with reason, audit-logged) for people who couldn't use the link.
-2. **Membership period tracking**: start/end dates, status, history of renewals.
+2. **Membership period tracking**: start/end dates, status, history of renewals. Period = **12 months from the payment being accepted**, followed by a grace period. Period length, grace period and reminder offsets are **configured by the Membership team in their own view** (D18).
 3. **Gavelier of the Month point system**:
    - **Point rules** (configurable): attendance, taking roles (per role type), internal/external competitions and events (participation vs win), awards (best speaker/evaluator/role player), helping out, etc.
    - **Automatic points** from system events (attendance logged, role completed, award recorded).
    - **Manual points** with a reason and category (e.g. "helped at open house").
-   - **Month close**: committee reviews the leaderboard, applies the **tie-break rule** (configurable), confirms the Gavelier of the Month, and **locks the month**. The result goes to the Wall of Glory.
+   - **Eligibility**: members only (ExCo included, as they're members; prospects excluded). The same person can win any number of times. Configurable.
+   - **Leaderboard is private to the Membership team** (and Super Admin) all month.
+   - **Decide & announce**: the Membership team reviews the leaderboard; if there's a tie, **the Membership lead picks** the winner; they **accept** the result and press **Send out**, which announces it to everyone (in-app + email) and locks the month. **Until then, nobody else sees the result**, including the President.
+   - The result does **not** go to the Wall of Glory automatically (D14); it's added there manually.
    - Members see their own points and breakdown (4.3).
 4. **Automatic membership renewal notifications**: configurable reminders (e.g. 30 / 7 / 0 days before expiry, then during grace).
+5. **Running meeting attendance**: the Membership team is the only team that sees each meeting's **attendance passcode**. They announce/display it at the meeting, can **regenerate** it, and mark manual attendance with a reason.
+6. **Awards per meeting** (Best Speaker, Best Evaluator, Best Table Topics, Best Role Player): recorded by the Membership team after each meeting and fed **automatically** into GotM points. Award types are configurable.
 
-**Super Admin controls**: point rules and values, eligibility rules (e.g. ExCo excluded? prospects eligible? minimum attendance?), tie-break order, month lock/unlock (audit-logged), membership period lengths, grace period, reminder schedule, member details form fields.
+**Super Admin controls**: point rules and values, eligibility rules, month unlock (audit-logged), award types, member details form fields, plus everything the Membership team configures (period length, grace, reminders).
 
 **💡 Recommendations**
 - **New members feed**: see who became a member after the Treasurer accepted their receipt, to welcome them and assign a mentor (with Education). No approval step for this team.
 - **Inactive member alerts**: e.g. missed 3 meetings in a row, so the committee can reach out.
 - **Prospect conversion funnel**: registered → attended → submitted receipt → accepted.
 - **Member directory** (ExCo-only; contact info respects privacy toggles).
-- **Point disputes**: a member can flag a points entry; the committee resolves it before month close.
-- **Competition & event participation register** (internal/external): who participated, what they won. Feeds GotM and the Wall of Glory.
+- **Competition & event participation register** (internal/external): who participated, what they won. Feeds GotM points only (Wall of Glory entries are added manually).
 
 ### 4.7 PR Committee
 
@@ -379,6 +417,8 @@ All Prospect features, plus:
 
 **Your requirements**
 1. **Membership payment tracking**: list of payments (member, amount, period, bank slip), **verify/reject** with reason, totals, outstanding list.
+2. **Membership fees**: the Treasurer **defines the fee amounts** in their own view (D19); the "Become a member" and renewal forms show the current fee.
+3. **Recurring payments**: the club's repeating costs (e.g. **domain renewal**, hosting add-ons, subscriptions, venue hire). Each has a name, payee, amount, frequency (monthly / yearly / custom), **next due date** and reminder offsets. The Treasurer gets reminders before it's due (in-app + email, and on the Treasurer dashboard); marking one as paid records the expense (with receipt) and rolls the due date forward.
 
 **💡 Recommendations (answering "other budget tracking?")**
 - **Simple ledger**: income and expenses with category, date, description, receipt upload, and who recorded it. Categories configurable (membership fees, sponsorships, event costs, refreshments, printing, prizes…).
@@ -386,7 +426,6 @@ All Prospect features, plus:
 - **Reimbursement claims**: ExCo member submits a claim + receipt → Treasurer approves → marks paid.
 - **Sponsorship tracking**: sponsor, promised amount, received, what they get in return.
 - **Monthly / term financial report**: auto-generated summary for ExCo and the President, exportable to CSV.
-- **Fee settings** live in the Control Center (amount per period, early-bird or discounts if any).
 - No payment gateway (D8; gateways charge fees). The system records and verifies bank transfers only.
 
 ### 4.9 Secretary
@@ -397,7 +436,6 @@ All Prospect features, plus:
 **💡 Recommendations**
 - **Minutes pre-filled from the meeting record**: date, venue, attendance (from the attendance module), role players, awards, so the Secretary only writes the discussion.
 - **Action items**: owner and due date, linked to the ExCo task board.
-- **Draft → Approved → Published** (publish visibility: ExCo-only or members).
 - **Document archive**: constitution, letters, official correspondence log.
 - **Agenda for ExCo meetings** (separate from club meeting agendas).
 
@@ -409,31 +447,25 @@ All Prospect features, plus:
 **Dashboard tiles (proposal)**
 - Attendance trend per meeting; members vs prospects; average attendance.
 - Membership: active / grace / expired; renewals due this month; receipts pending verification.
-- Education: CC progress distribution (members vs ExCo); speeches this month; role coverage; meetings with unready roles.
-- GotM: current leaderboard; last winners.
+- Education: CC progress distribution (members vs ExCo); speeches this month; role coverage; upcoming meetings with open roles.
+- GotM: last **announced** winners only (D13).
 - Finance: balance, income vs expense this term, pending verifications and claims.
 - PR: content pending approval.
 - ExCo tasks: overdue items per position.
 
 **💡 Recommendations**
-- **Approvals inbox** (PR content, membership edge cases, budget items above a threshold).
 - **Read access to everything** by default, with write access only where configured.
-- **Term report export** for the annual general meeting.
 
 ### 4.11 Sergeant-at-Arms
 
-**Responsibilities in the system** (proposed, based on the usual Sergeant-at-Arms role; confirm in §12)
-- **Meeting logistics checklist** per meeting: venue booked, equipment (mic, projector, timer lights), refreshments, banners, setup/teardown, with an owner for each item.
-- **Venue management**: venue list, capacity, booking contact, booking status per meeting.
-- **Attendance desk**: show the per-meeting **attendance code and QR code** on their phone or the projector; mark walk-ins manually (reason logged, visible to the Membership team).
-- **Guest/first-timer welcome**: see first-timers who checked in, to greet them and hand them to the Membership team.
+**Responsibilities in the system**
+- **Meeting logistics checklist** per meeting: venue booked, equipment (mic, projector, timer lights), refreshments, banners, setup/teardown, with an owner for each item. Created automatically with each meeting.
 - **Inventory**: club property (banners, gavel, timer device, stationery), who holds it, its condition.
 
-**Super Admin controls**: logistics checklist template, venue list, inventory categories.
+**Super Admin controls**: logistics checklist template, inventory categories.
 
 ### 4.12 Immediate Past President (IPP)
-- Read-only President view: all dashboards and term reports (§4.10).
-- 💡 Can be assigned as an **advisor** on ExCo tasks (comment-only) and can read handover notes from all teams, since the IPP usually guides the new ExCo.
+- Read-only President view: the President dashboard and every team dashboard (§3.7, §4.10).
 
 ### 4.13 Additional Roles
 - Each additional role gets a lightweight workspace: its tasks, a notes page, and whatever permissions Super Admin assigns (e.g. a Webmaster could get content-editing rights).
@@ -445,7 +477,7 @@ All Prospect features, plus:
 > Naming: `snake_case`, UUID primary keys, `created_at/updated_at/created_by`, soft delete (`deleted_at`) on user-facing entities.
 
 **Identity & access**
-- `users` (student_id UNIQUE, email UNIQUE, name, phone, faculty, year, photo_url, status, email_verified_at, password_hash)
+- `users` (is_super_admin, student_id UNIQUE, email UNIQUE, name, phone, faculty, year, photo_url, status, email_verified_at, password_hash)
 - `sessions` (token hash, user_id, expires_at, ip, user_agent)
 - `terms` (name, start_date, end_date, is_current)
 - `teams` (key, name, description, is_special: president/ipp/additional, sort_order)
@@ -466,24 +498,25 @@ All Prospect features, plus:
 
 **Meetings & education**
 - `meetings` (number, title, theme, type, starts_at, ends_at, venue_id/online_url, status: draft/published/completed/cancelled, agenda JSONB)
-- `agenda_templates` (name, items JSONB)
-- `role_types` (name, default_brief, default_points, is_speaker_role)
-- `meeting_roles` (meeting_id, role_type_id, assignee_id, status, brief, deadline)
-- `role_assignment_events` (meeting_role_id, event: notified/seen/acknowledged/submitted/ready, payload, at) ← the tracked communication
-- `cc_projects` (number 1–10, title, objectives_summary, time_min, time_max)
+- `meeting_templates` (name, role_type_ids + order, agenda items JSONB, default venue, default notice text) — Super Admin
+- `role_types` (name, description, responsibilities, time_limits, default_points, is_speaker_role, active) — Education CRUD
+- `meeting_roles` (meeting_id, role_type_id, assignee_id NULLABLE, status: open/assigned, notified_at)
+- `cc_projects` (number, title, objectives_summary, time_min, time_max, active) — Education CRUD
+- `artifacts` (owner_type: role_type/cc_project/position, owner_id, title, note, url NULLABLE, file_id NULLABLE, sort_order) — the useful artifacts area
 - `speeches` (user_id, cc_project_id, meeting_id, title, evaluator_id, status)
 - `evaluations` (speech_id, evaluator_id, content, released_at)
 - `mentorships` (mentor_id, mentee_id, start, end); `mentor_notes`
 
 **Attendance**
-- `attendance_sessions` (meeting_id, link_token, code_hash, opens_at, closes_at)
+- `attendance_sessions` (meeting_id, link_token, passcode_encrypted (readable by Membership only), qr_file_id, opens_at, closes_at, regenerated_by)
 - `attendance` (meeting_id, user_id NULLABLE, student_id, guest_name, method: link/manual, marked_at, marked_by, ip) UNIQUE(meeting_id, student_id)
 
 **GotM**
 - `point_rules` (key, label, category, points, is_auto, active)
 - `point_entries` (user_id, rule_id, points, month, source_entity, reason, awarded_by, status)
-- `gotm_months` (month, status: open/closed, winner_id, closed_by, notes)
-- `awards` (meeting_id, award_type, user_id)
+- `gotm_months` (month, status: open/decided/announced, winner_id, tie_broken_by, announced_by, announced_at, notes)
+- `wall_of_glory_entries` (category: gotm/competition/exco/other, title, person/team, date, image, description, sort) — manual only
+- `awards` (meeting_id, award_type, user_id, recorded_by) — Membership team
 - `competitions` + `competition_participants` (result)
 
 **Content & PR**
@@ -491,27 +524,36 @@ All Prospect features, plus:
 - `marketing_items` (media_url, caption, status, approved_by)
 
 **Finance**
+- `fee_schedules` (amount, applies_to: join/renew, effective_from, set_by)
+- `recurring_payments` (name, payee, amount, frequency, next_due_date, reminder_offsets, active), `recurring_payment_runs` (recurring_payment_id, due_date, paid_at, ledger_entry_id)
 - `ledger_entries`, `budgets`, `budget_lines`, `reimbursement_claims`, `sponsors`
 
 **Secretary & ExCo**
-- `minutes` (meeting_id, template_id, content, status), `minute_templates`, `action_items`, `exco_tasks`, `handover_notes`
+- `minutes` (meeting_id, template_id, content, visibility), `minute_templates`, `action_items`, `exco_tasks`, `handover_notes`
+- `logistics_checklists` (meeting_id, items JSONB), `inventory_items` (name, category, holder_id, condition)
 
 **Platform**
 - `notifications` (user_id, type, title, body, link, read_at), `email_outbox` (river jobs), `files` (storage_key, mime, size, visibility, owner)
+- `import_jobs` (type, file_id, mapping JSONB, status: uploaded/validated/committed/failed, report JSONB, run_by)
 
 ---
 
 ## 6. Key flows
 
-### 6.1 Create & publish a meeting
-1. Education creates a draft → chooses agenda template → assigns roles/speakers/evaluators → writes requirements.
-2. **Publish** → status `published` → jobs queued: notice email + in-app to the configured audience; role-specific emails to each assignee; public notice page updated; attendance session created (link + code generated, closed until the opening window).
-3. Reminders run on schedule (e.g. 3 days and 1 day before) to anyone not yet `Acknowledged/Ready`.
-4. Edits after publish → diff → notify only affected people.
+### 6.1 Create a meeting (one click after filling the template)
+1. Education → **New meeting** → template (Super Admin-configured) pre-fills roles, agenda and defaults → Education fills date, time, location, theme, role players, speakers (+ CC project) and evaluators → **Create**.
+2. In one transaction the meeting is saved as `published`; then jobs are queued:
+   - meeting notice → everyone (in-app + email) + public notices page;
+   - assignment notification → each role player and speaker (status `Assigned`), linking to their role page and artifacts;
+   - attendance session → link token + passcode (passcode visible to Membership team only);
+   - QR code of the attendance link → generated (Go `skip2/go-qrcode`, MIT) and stored as a PNG → sent to all ExCo with a download button;
+   - Sergeant-at-Arms logistics checklist created from its template.
+3. One reminder to assignees before the meeting (offset configurable, e.g. 2 days).
+4. Edits → diff → notify only affected people (time/location change → everyone).
 
 ### 6.2 Attendance link
-1. Link: `/<site>/a/<random-token>` (also as a QR code to display at the venue).
-2. Opens from `starts_at − X min` to `ends_at + Y min` (configurable). The **code** is shown to the meeting chair/Sergeant-at-Arms on their phone and announced or displayed at the venue (optionally rotating every N minutes).
+1. Link: `/<site>/a/<random-token>`, also as a downloadable QR code sent to all ExCo (§4.5.4).
+2. Opens from `starts_at − X min` to `ends_at + Y min` (configurable). The **passcode** is visible only to the Membership team, who announce or display it at the venue; they can regenerate it at any time (e.g. if it leaks).
 3. Person enters **student ID + code**. Server checks: window open, code matches, student ID known (if unknown → asks for name + email and records a **guest/first-timer** entry, and invites them to register), not already marked.
 4. Rate-limited per IP and token to stop guessing.
 5. On success: attendance saved → GotM attendance points auto-created (if the rule applies) → Membership Committee dashboard updates.
@@ -525,11 +567,11 @@ All Prospect features, plus:
 
 No Membership Committee approval and no prerequisites.
 
-### 6.4 Renewal
+### 6.4 Renewal (12 months from payment)
 Daily scheduled job checks `membership_periods.end_date` → sends reminders on configured offsets → on expiry moves to `Grace` (configurable days) → then `Expired` (access drops to prospect level). Renewal follows 6.3 (details pre-filled; member just confirms, pays and uploads the receipt).
 
 ### 6.5 Gavelier of the Month
-Points accrue all month (auto + manual) → on the configured close day, the committee gets a "Review month" task → disputes resolved → apply eligibility + tie-break → confirm winner → month locked → Wall of Glory + announcement.
+Points accrue all month (auto + manual), visible per person only to themselves and to the Membership team → at month end the Membership team gets a "Decide GotM" task → apply eligibility → if tied, the Membership lead picks → **Accept** (status `decided`, still hidden) → **Send out** (status `announced`): announcement to everyone in-app + email, month locked. Nothing is written to the Wall of Glory.
 
 ---
 
@@ -557,7 +599,9 @@ Points accrue all month (auto + manual) → on the configured close day, the com
 - Retention policy for expired accounts and payment slips (configurable).
 
 ### 7.4 Performance & UX
-- Mobile-first (attendance and role briefs are used on phones).
+- **Desktop and mobile are equal targets** (D15): every screen is designed for both, including ExCo workspaces, team dashboards, meeting creation and the Control Center. Desktop layouts use the extra space (multi-column dashboards, full data tables); mobile layouts adapt (tables become cards, actions stay within thumb reach). Tested at 360 px, 768 px and 1280 px+ widths, on Chrome/Edge/Firefox desktop and on Android Chrome and iOS Safari.
+- The attendance QR is downloadable on mobile (save to photos) as well as desktop.
+- 💡 Installable as a **PWA** ("Add to home screen"), free, no app store needed.
 - Target: public pages < 2 s on 4G once warm; API p95 < 300 ms once warm.
 - Accessibility: WCAG 2.1 AA basics (Radix components help).
 
@@ -630,52 +674,73 @@ Each backend module owns its tables, SQL, handlers, permissions, settings regist
 
 Every phase ships its **Super Admin controls**, **permissions**, **audit events**, **settings**, and **tests**. Each phase ends with a demo to the ExCo.
 
+### Indicative timeline
+
+Target: core site live **by around the end of February 2027**, with 2–4 developers new to Go, working with AI assistance. These dates are a guide, not a commitment. Phase 1 runs in parallel with Phases 0 and 2 because it is mostly frontend work.
+
+| Phase | Scope | Indicative window |
+|---|---|---|
+| 0 | Foundations + AI-dev docs | 8 – 21 Dec 2026 |
+| 1 | Public landing page (parallel) | 15 Dec 2026 – 10 Jan 2027 |
+| 2 | Prospects & membership + spreadsheet import | 4 – 17 Jan 2027 |
+| 3 | Meetings & attendance | 18 – 31 Jan 2027 |
+| 4 | Gavelier of the Month (moved ahead, D23) | 1 – 14 Feb 2027 |
+| 5 | Education | 15 – 28 Feb 2027 |
+| 6 | Secretary, Treasurer, PR | March 2027 |
+| 7 | President & ExCo tools | March 2027 |
+
+If time runs short, Phases 6–7 move after launch; Phases 0–4 are the minimum for launch. The December holidays and exam periods will affect this; adjust after Phase 0.
+
 ### Phase 0: Foundations
 - Repo, CI (lint, test, build), environments (local via Docker Compose; production on free tiers), deploy pipelines.
+- **AI-development docs**: `CLAUDE.md`, `AGENT.md`, `CONTRIBUTING.md` (§10.4), onboarding guide.
 - Re-verify free-tier limits and record them.
 - Auth (register, login, verify email, reset password), sessions.
-- Users, terms, teams, tiers, positions, position holders (hierarchical ExCo, §3.2), single-login navigation with My Gavel + ExCo workspace (§3.6).
+- Users (with the Super Admin flag on member accounts), terms, teams, tiers, positions, position holders (hierarchical ExCo, §3.2), position artifacts areas, single-login navigation with My Gavel + ExCo workspace (§3.6).
 - RBAC engine + permissions editor.
 - Settings registry + lists manager.
 - Audit log.
 - Notifications (in-app + email via job queue) + templates.
 - File storage abstraction.
-- **Control Center shell**: Users & roles, Org structure editor, Permissions, Settings, Lists, Audit log, Notifications, System health, View-as.
-- Onboarding docs for future developers.
+- **Import framework** (§10.5): upload → map columns → validate → dry run → commit.
+- **Control Center shell**: Users & roles, Org structure editor, Permissions, Settings, Lists, Audit log, Notifications, Import, System health, View-as.
 
 ### Phase 1: Public landing page
-- All 9 landing sections (Wall of Glory shows ExCos + manually entered competitions at first; GotM board fills from Phase 5).
-- **Control Center**: content manager for every section.
+- All 9 landing sections; Wall of Glory managed manually (D14); public notices show role players.
+- **Control Center**: content manager for every section, Wall of Glory editor.
 
 ### Phase 2: Prospects & membership
-- Prospect profile, "Become a member" form (details + receipt upload), Treasurer accept/reject, membership periods, renewal reminders, grace/expiry.
-- **Control Center**: member details form fields, fee settings, period/grace lengths, reminder offsets, manual status overrides.
+- Prospect profile, "Become a member" form (details + receipt upload), Treasurer fee definition + accept/reject, 12-month membership periods, renewal reminders, grace/expiry, Membership team's period/grace/reminder settings.
+- **Spreadsheet import**: existing members and membership periods (accounts get a "claim your account" email to set a password).
+- **Control Center**: member details form fields, manual status overrides, Super Admin cap.
 
 ### Phase 3: Meetings & attendance
-- Create meeting, agenda templates, role types, role/speaker assignment, role requirement communication + tracking, readiness board, publishing notices, public notices, attendance link + code + QR, manual attendance, attendance history for users.
-- Sergeant-at-Arms: logistics checklist, venues, attendance desk (code/QR display, walk-ins), first-timer list. Inventory can slip to Phase 6.
-- **Control Center**: agenda templates, role types, venues, reminder timings, attendance window/code settings, logistics checklist template.
+- Meeting role catalogue + CC projects (Education CRUD) with artifacts areas; meeting templates; one-click meeting creation; automatic notice, assignment notifications, attendance link + Membership-only passcode, QR sent to ExCo; public notices (with role players); manual attendance; attendance history for users; role tracking per member per meeting.
+- **Spreadsheet import**: past attendance and role history.
+- Team dashboards framework (§3.7) with Education and Membership dashboards first; other teams' dashboards ship with their phase.
+- Sergeant-at-Arms logistics checklist (inventory can slip to Phase 6).
+- **Control Center**: meeting templates, venues, notification texts, attendance window/passcode settings, logistics checklist template, dashboard tile configuration.
 
-### Phase 4: Education
-- CC tracker (10 projects), speech scheduling, evaluations (draft/release), mentor assignment + notes, role history per person/team, meeting awards.
-- **Control Center**: CC project list, evaluation form fields, award types.
+### Phase 4: Gavelier of the Month
+- Meeting awards (Membership team), point rules, automatic points from events, manual points, member "My marks" view, private leaderboard, decide → accept → send out flow, competitions register.
+- **Spreadsheet import**: past GotM winners/points if they exist.
+- **Control Center**: award types, point rules, eligibility, month unlock.
 
-### Phase 5: Gavelier of the Month & Wall of Glory
-- Point rules, automatic points from events, manual points, member "My marks" view, disputes, month close, leaderboard, Wall of Glory GotM board, competitions register.
-- **Control Center**: point rules, eligibility, tie-break order, month lock/unlock.
+### Phase 5: Education
+- CC tracker, speech scheduling, free-text evaluations (draft/release), mentor assignment + notes.
+- **Spreadsheet import**: existing CC progress.
+- **Control Center**: evaluation settings.
 
 ### Phase 6: Secretary, Treasurer, PR
-- Minutes templates + pre-filled minutes + action items; finance ledger, budgets, reimbursement claims, sponsors, reports; PR material sharing + approval.
-- **Control Center**: minute templates, finance categories, approval thresholds, PR workflow settings.
+- Minutes templates + pre-filled minutes + action items; recurring payments with due-date reminders; finance ledger, budgets, reimbursement claims, sponsors, reports; PR material sharing + approval.
+- **Control Center**: minute templates, finance categories, PR workflow settings.
 
 ### Phase 7: President & ExCo tools
-- President dashboard, approvals inbox, ExCo task board, term handover, term report export.
-- **Control Center**: dashboard tile configuration, handover templates.
+- President dashboard (all teams), IPP read-only view, ExCo task board, term handover.
+- **Control Center**: handover templates.
 
 ### Later (backlog)
-- PR Marketing Tracker. Speech slot requests. Live meeting reports (Timer/Ah-Counter/Grammarian). Table Topics bank. Certificates. Telegram/WhatsApp share links. Point disputes v2. Analytics.
-
-> Phases 4–5 could swap order if GotM is more urgent for the committee. See §12.
+- PR Marketing Tracker. Speech slot requests. Telegram/WhatsApp share links. Analytics.
 
 ---
 
@@ -696,13 +761,35 @@ Every phase ships its **Super Admin controls**, **permissions**, **audit events*
 - [ ] Audit log events for every write
 - [ ] Notifications (if any) via templates
 - [ ] Unit tests (domain logic) + integration tests (DB via Testcontainers or Compose) + key UI flows (Playwright)
-- [ ] Mobile layout checked
+- [ ] Desktop and mobile layouts both checked
 - [ ] Docs updated (knowledge base + decision log)
 
 ### 10.3 Testing
 - Go: `testing` + table tests; integration tests against a real Postgres.
-- Frontend: Vitest + React Testing Library; Playwright for critical paths (register, attendance, publish meeting, month close).
+- Frontend: Vitest + React Testing Library; Playwright for critical paths (register, attendance, create meeting (notice + assignments + QR), month close).
 - Authorization tests: for each endpoint, assert who is allowed and who is denied.
+
+### 10.4 AI-assisted development docs (Phase 0)
+
+The team is new to Go and will build with AI coding assistants, so the repo carries explicit instructions for both humans and agents.
+
+| File | Audience | Contents |
+|---|---|---|
+| `CLAUDE.md` | Claude Code | Project summary; stack and versions; how to run, test, lint, migrate, generate (sqlc, OpenAPI types); module layout and where new code goes; the Definition of Done (§10.2); conventions (errors, logging, naming, SQL style); permission/settings/audit patterns with a worked example; "never do" rules (no secrets in code, no direct SQL string building, no skipping authorization checks, no new paid services); links to this plan and the decision log |
+| `AGENT.md` | Any other AI coding agent | Same rules as `CLAUDE.md`, tool-neutral. Note: many agents look for **`AGENTS.md`** (plural) by convention; decide the filename in Phase 0 (TODO) |
+| `CONTRIBUTING.md` | Human developers | Local setup (Docker Compose), branching and commit conventions, PR checklist, how to review AI-generated code (read every line, run tests, check authorization), how to add a module, a migration, a permission, a setting, a Control Center screen |
+
+Keep the rules in one place and have the others point to it to avoid drift. Update them whenever a convention changes (part of the Definition of Done).
+
+### 10.5 Importing existing spreadsheets
+
+Existing data (members, membership periods, attendance, roles, CC progress, possibly GotM history) is in spreadsheets and must be imported.
+
+- **Import wizard in the Control Center**: upload `.xlsx` or `.csv` (read with `excelize`, BSD-licensed) → choose the import type → **map columns** to fields → **validate** (student ID format, duplicates, unknown meetings/roles, dates) → **dry run** report (rows to create/update/skip, with reasons) → **commit**. Each run is stored with its report and can be audited.
+- **Idempotent**: re-running the same file doesn't create duplicates (matched on student ID, meeting date, etc.).
+- **Imported members** get a "claim your account" email to set their password.
+- **Order**: members → membership periods → meetings → attendance → role history → CC progress → GotM history.
+- **Before Phase 2**: share the current spreadsheets (or anonymised copies) so the mappings and cleaning rules can be defined (TODO).
 
 ---
 
@@ -714,31 +801,25 @@ Every phase ships its **Super Admin controls**, **permissions**, **audit events*
 | Free-tier limits/terms change | Outage or forced migration | Provider interfaces; documented alternatives (Koyeb/Fly/Oracle Free VM for API; Supabase for DB); usage on the System health page |
 | Neon 1 GB storage | DB fills with files | Never store files in DB; prune logs; monitor size |
 | Developer turnover each year | Codebase rots | Go + sqlc readable code, onboarding guide, ADRs, handover module, CI quality gates |
-| Attendance gaming (sharing the code) | Inflated GotM points | Time window + optional rotating code + manual audit by Membership Committee + IP/device anomaly flag |
+| Team new to Go, relying on AI-generated code | Subtle bugs, inconsistent patterns, security gaps | `CLAUDE.md`/`AGENT.md` rules, one reference module built first as the pattern to copy, mandatory human review + tests in CI, authorization tests per endpoint |
+| Messy spreadsheet data | Wrong or duplicate records after import | Validation + dry run + idempotent imports (§10.5) |
+| Attendance gaming (sharing the code) | Inflated GotM points | Time window + Membership-only passcode they can regenerate + manual audit by Membership team + IP/device anomaly flag |
 | Personal data leak | Reputational/legal | §7.1/§7.3; least-privilege defaults; audit log |
 | Scope creep | Never ships | Phased delivery; backlog for recommendations not accepted |
 
 ---
 
-## 12. Open questions (please answer before Phase 1)
+## 12. Open questions
 
-1. **"Team"** in "Role tracking per member per team": is this the ExCo team (Membership, Education…), or something else (e.g. groups members are split into)?
-2. **Optional tiers for 2026/27**: which teams currently have an Assistant VP and/or a Standing Committee, and how many seats each?
-3. **Who can assign ExCo positions**: Super Admin only, or the President too?
-3a. **Additional Roles**: which additional roles exist today, and what does each one do?
-3b. **Sergeant-at-Arms duties**: confirm the responsibilities in §4.11 (logistics, venue, attendance desk, inventory).
-3c. **Lapsed ExCo membership**: if an ExCo member's membership expires mid-term, should ExCo access continue (with a warning), be suspended, or is ExCo exempt from fees?
-4. **Membership period**: fixed academic year (all expire on the same date) or rolling (12 months from payment)? Is there a grace period?
-5. **Fee**: single amount, or different rates (e.g. new vs renewing, mid-year joiners)?
-6. **GotM eligibility**: are ExCo members eligible? Prospects? Can someone win twice in a row?
-7. **GotM tie-break rule**: e.g. more meetings attended → more roles → committee vote?
-9. **What is public**: should role players' names appear on the public notices page, or only to logged-in users?
-10. **Evaluation format**: free text, or a structured form (scores per criterion + comments)? Who can write them (only assigned evaluator, or Education Committee)?
-11. **Domain**: is there a club/SLIIT domain or subdomain we can use for free, or do we stay on `*.pages.dev`?
-12. **Team & timeline**: how many developers, their experience with Go/React, and any target launch date (e.g. before the next intake)? This decides phase sizes.
-13. **Existing data**: is there current member/attendance data (spreadsheets) to import?
-14. **Super Admins**: who are they (people), and how many?
-15. **Phase priority**: is GotM (Phase 5) more urgent than Education (Phase 4)?
+Answered items are now in §1 and the decision log. Still open (also tracked in `SLIIT-Gavel-Website-TODO.md`):
+
+1. **Additional Roles**: which additional roles exist and what each one does (not decided yet).
+2. **Domain**: you have one; its details (name, registrar, renewal date) are to be defined later. Needed for Phase 0 deployment and as the first recurring payment.
+3. **Evaluations**: who can write them: only the assigned evaluator, or the Education team on their behalf?
+4. **Own GotM points during the month**: should members see their own running points (current plan), or only after the winner is announced?
+5. **Wall of Glory editors**: which positions besides Super Admin should be allowed to add entries?
+6. **Spreadsheets**: copies (or anonymised samples) of the current spreadsheets, to define the import mappings.
+7. **`AGENT.md` vs `AGENTS.md`** filename.
 
 ---
 
@@ -751,10 +832,13 @@ Every phase ships its **Super Admin controls**, **permissions**, **audit events*
 | Tier | Level inside a team: Lead (VP) → Assistant VP → Standing Committee |
 | IPP | Immediate Past President |
 | AVP | Assistant Vice President |
+| Recurring payment | A repeating club cost (e.g. domain renewal) with a due date the Treasurer is reminded about |
 | CC | Competent Communicator: the 10-project speech manual |
 | GotM | Gavelier of the Month |
 | Term | One ExCo year (e.g. 2026/27) |
 | Position | An ExCo seat held by one person in a term |
 | Control Center | Super Admin area for configuring everything |
 | Settings registry | Central, typed store of all configurable values |
-| Readiness board | Per-meeting view of whether each role player is prepared |
+| Meeting template | Super Admin-defined starting point for a meeting: roles, agenda, timings, defaults |
+| Artifacts area | List of useful links and files attached to a meeting role or CC project |
+| Team dashboard | Status landing screen of each ExCo team's workspace |
