@@ -1,0 +1,23 @@
+# Render Blueprint for the Go API (free web service). Setup: Documentation/Deployment.md
+# Reference: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: sliit-gavel-api
+    runtime: docker
+    plan: free
+    region: singapore # closest Render region to Sri Lanka; create the Neon project in AWS Singapore too
+    branch: main
+    rootDir: api # only changes under api/ trigger a deploy
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    # Deploy only after GitHub CI checks pass on the merge commit to main.
+    autoDeployTrigger: checksPass
+    # /livez does not touch the database, so health checks don't keep Neon awake.
+    healthCheckPath: /livez
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false # entered in the Render dashboard: Neon *direct* connection string
+      - key: PROXY_SECRET
+        generateValue: true # random secret; copy it into Cloudflare Pages (PROXY_SECRET)

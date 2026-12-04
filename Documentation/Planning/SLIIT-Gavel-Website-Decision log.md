@@ -54,3 +54,10 @@
 | 50 | 2026-12-05 | GotM is built before Education (phase order swapped) | User | |
 | 51 | 2026-12-05 | Treasurer tracks recurring payments (e.g. domain) with due dates | User | |
 | 52 | 2026-12-05 | AI-agent rules file is named `AGENTS.md` (plural), not `AGENT.md`. It is the single source of truth; `CLAUDE.md` imports it with `@AGENTS.md`; `CONTRIBUTING.md` is the human guide | User | `AGENTS.md` is the name most AI coding tools read by default; one file avoids drift (GV-10) |
+| 53 | 2026-12-05 | Deploys use the platforms' Git integrations: Cloudflare Pages builds `web/` on push to `main`; Render Blueprint (`render.yaml`) deploys `api/` on push to `main` only after CI checks pass | GV-11 | No deploy secrets in GitHub; red CI never deploys |
+| 54 | 2026-12-05 | Render and Neon both in Singapore | GV-11 | Closest region to Sri Lanka; API and DB in the same region |
+| 55 | 2026-12-05 | API uses Neon's direct (non-pooled) connection string | GV-11 | Pooler (PgBouncer transaction mode) lacks LISTEN/NOTIFY and session advisory locks needed by river and goose |
+| 56 | 2026-12-05 | `/livez` (no DB) for Render health checks and keep-warm; `/healthz` (with DB) only for humans/status display | GV-11 | Frequent DB pings would keep Neon awake 24/7 and exhaust 100 CU-hours/month |
+| 57 | 2026-12-05 | Cloudflare proxy sends a shared `PROXY_SECRET`; the API rejects `/api` requests without it and trusts the forwarded client IP only then | GV-11 | Stops direct calls to Render bypassing the proxy and IP spoofing (rate limits, audit) |
+| 58 | 2026-12-05 | Keep-warm: cron-job.org pings `/livez` every 10 min, 06:00–22:00 Asia/Colombo | GV-11 | ~500 of 750 free Render hours/month |
+| 59 | 2026-12-05 | Pages PR previews are frontend-only until preview databases (Neon branches) are set up | GV-11 | Previews must never touch production data |

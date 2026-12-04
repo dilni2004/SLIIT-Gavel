@@ -18,19 +18,21 @@ type Pinger interface {
 }
 
 // NewRouter builds the HTTP handler with shared middleware and all routes.
-func NewRouter(db Pinger, logger *slog.Logger) http.Handler {
+// proxySecret is shared with the Cloudflare proxy; empty disables the check (local dev).
+func NewRouter(db Pinger, logger *slog.Logger, proxySecret string) http.Handler {
 	r := chi.NewRouter()
 	r.Use(middleware.RequestID)
-	// No middleware.RealIP: it trusts spoofable headers. Client IPs (needed for
-	// rate limiting, plan §6.2) must come only from the trusted Cloudflare proxy;
-	// add that middleware with the deployment story.
+	// No middleware.RealIP: it trusts spoofable headers. The client IP comes
+	// from requireProxy below, only for requests proven to come via Cloudflare.
 	r.Use(requestLogger(logger))
 	r.Use(middleware.Recoverer)
 	r.Use(middleware.Timeout(30 * time.Second))
 
+	r.Get("/livez", livez)
 	r.Get("/healthz", healthz(db))
 
 	r.Route("/api/v1", func(r chi.Router) {
+		r.Use(requireProxy(proxySecret))
 		r.Get("/ping", func(w http.ResponseWriter, _ *http.Request) {
 			writeJSON(w, http.StatusOK, map[string]string{"message": "pong"})
 		})
@@ -39,7 +41,16 @@ func NewRouter(db Pinger, logger *slog.Logger) http.Handler {
 	return r
 }
 
-// healthz is used by Render health checks and the cron-job.org keep-warm ping.
+// livez says the process is running, without touching the database. Render's
+// health check and the cron-job.org keep-warm ping use it: if they hit /healthz
+// instead, the Neon database would never scale to zero and the free 100
+// CU-hours/month would run out.
+func livez(w http.ResponseWriter, _ *http.Request) {
+	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
+}
+
+// healthz also checks the database. Use it for humans and the web app's status
+// display, not for frequent automated pings (see livez).
 func healthz(db Pinger) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		ctx, cancel := context.WithTimeout(r.Context(), 3*time.Second)

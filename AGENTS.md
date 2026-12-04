@@ -35,7 +35,7 @@ Website for the SLIIT Gavel club: a public landing page plus logged-in areas for
 | Lint | `golangci-lint` v2 (config `api/.golangci.yml`), `oxlint` (config `web/.oxlintrc.json`) |
 | Hosting | Cloudflare Pages (web + `/api` proxy), Render (API, Docker), Neon (DB), Cloudinary (files), Brevo (email) |
 
-**Status (update as things land):** the API skeleton (`/healthz`, `/api/v1/ping`), web placeholder, Docker Compose and CI exist. sqlc, goose, river, OpenAPI codegen, Tailwind/shadcn, auth, RBAC, settings and audit are **not set up yet**. Do not invent their APIs. If your task needs one of them and it doesn't exist, say so and propose adding it as its own change.
+**Status (update as things land):** the API skeleton (`/livez`, `/healthz`, `/api/v1/ping`), web placeholder, Docker Compose, CI, and deployment (Cloudflare Pages + proxy, Render, Neon: see [Documentation/Deployment.md](Documentation/Deployment.md)) exist. sqlc, goose, river, OpenAPI codegen, Tailwind/shadcn, auth, RBAC, settings and audit are **not set up yet**. Do not invent their APIs. If your task needs one of them and it doesn't exist, say so and propose adding it as its own change.
 
 ## Commands
 
@@ -112,6 +112,12 @@ Rules:
 - Errors use RFC 9457 `application/problem+json`. Don't leak internal error text to clients.
 - Lists are cursor-paginated; filters are query parameters.
 - Every endpoint that is not public checks the session **and** the permission (with scope) in the backend.
+
+### Deployment and runtime
+- Merge to `main` deploys: Cloudflare Pages builds `web/`; Render deploys `api/` from [render.yaml](render.yaml) after CI passes. Details: [Documentation/Deployment.md](Documentation/Deployment.md).
+- API environment variables: `APP_ENV` (`local`/`production`), `PORT`, `DATABASE_URL` (Neon **direct** connection), `PROXY_SECRET` (required in production, 32+ chars). New ones go in `internal/platform/config`, `.env.example`, `render.yaml` and Deployment.md.
+- The browser reaches the API only through the Pages Function proxy (`web/functions`, `web/proxy/forward.ts`), so cookies are same-origin. Every `/api` route sits behind `requireProxy`; get the caller's IP with `httpserver.ClientIP(ctx)`, never from headers.
+- `/livez` must stay database-free (health checks, keep-warm). Anything frequent or automated must not wake the database.
 
 ### Frontend
 - TypeScript strictly typed; no `any` unless unavoidable (comment why).
