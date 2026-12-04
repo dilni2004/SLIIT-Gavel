@@ -45,3 +45,44 @@ Reference point for all project information. Updated as work progresses.
 
 ## Open questions
 See §12 of the plan.
+
+## Meetings (plan §4.5, §6.1)
+- Education owns the meeting role catalogue and CC projects (full CRUD); each role and CC project has a useful artifacts area (links + files)
+- Meeting creation: Education presses New meeting → Super Admin-configured template → fills date/time/location/theme/role players/speakers → Create
+- On create: notice to everyone (in-app + email + public page); role players/speakers notified (status = Assigned only); attendance link + passcode generated; QR of the link sent to all ExCo (downloadable)
+- Attendance passcode visible only to Membership team (+ Super Admin); Membership runs attendance and records meeting awards
+
+## Dashboards
+- Every ExCo team has a team dashboard (plan §3.7); President sees all, IPP read-only
+
+## UX
+- Desktop and mobile are equal targets
+
+## Not in scope (decided 2026-12-05)
+- Certificates, readiness board / acknowledgement tracking, live meeting reports, Table Topics bank, point disputes, minutes approval workflow, President approvals inbox, term report export, SaA venue management / attendance desk / first-timer welcome, IPP advisor role
+
+## Team & timeline
+- Super Admins: project lead + Sawanya (max 4); Super Admin is a flag on a member account
+- Developers: 3-4, beginners in Go, AI-assisted; repo needs CLAUDE.md, AGENT.md, CONTRIBUTING.md
+- Target: core site around end of February 2027. Phase order: 0 Foundations, 1 Landing, 2 Membership, 3 Meetings, 4 GotM, 5 Education, 6 Secretary/Treasurer/PR, 7 President (6-7 may slip to March)
+
+## Membership & finance
+- Membership period: 12 months from payment + grace period; Membership team configures both
+- Fees defined by the Treasurer
+- Treasurer tracks recurring payments (e.g. domain renewal) with due dates and reminders
+- ExCo access continues if their membership lapses (no warning)
+
+## GotM & Wall of Glory
+- Members only (prospects excluded); repeat wins allowed
+- Leaderboard private to Membership team; ties decided by Membership lead; Membership team accepts and sends out; hidden from everyone else until then
+- Wall of Glory is manual only; nothing is pushed there automatically
+
+## Other answers
+- ExCo positions assigned by Super Admin + President; optional tiers configured by Super Admin
+- Each ExCo position has an artifacts area managed in its own view
+- Role tracking is per member per meeting
+- Public notices show role players
+- Evaluations are free text
+- Existing data in spreadsheets; import wizard planned (plan §10.5)
+- Club has a domain; details pending (see TODO file)
+- Open items: `SLIIT-Gavel-Website-TODO.md`

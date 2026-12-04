@@ -19,3 +19,37 @@
 | 15 | 2026-12-04 | IPP has read-only access to the President view | User | |
 | 16 | 2026-12-04 | ExCo members are members: one login showing both the member view and the ExCo view | User | Plan §3.6 |
 | 17 | 2026-12-04 | Prospect becomes a member by submitting extra member details + bank receipt; Treasurer acknowledges and accepts. No prerequisites, no path-to-membership checklist, no Membership Committee approval | User | Plan §6.3 |
+| 18 | 2026-12-05 | Member auto-generated certificates not required | User | |
+| 19 | 2026-12-05 | Education does not define roles per meeting; it owns the general meeting role catalogue (which roles exist, what they do) with full CRUD, plus CRUD for CC projects | User | |
+| 20 | 2026-12-05 | Role assignment status is just Assigned + notification to the assignee (no acknowledge/ready tracking, no readiness board) | User | |
+| 21 | 2026-12-05 | Meeting creation is fully automatic: Education fills a Super Admin-configured template; on create the notice goes to everyone, role players/speakers are notified, an attendance link + passcode are generated | User | |
+| 22 | 2026-12-05 | Attendance passcode visible only to the Membership team; running attendance is the Membership team's responsibility | User | |
+| 23 | 2026-12-05 | Each meeting role (and CC project) has a useful artifacts area listing links and files | User | |
+| 24 | 2026-12-05 | Every ExCo team has its own dashboard | User | |
+| 25 | 2026-12-05 | A QR code of each meeting's attendance link is generated and sent to all ExCo members, downloadable/savable | User | |
+| 26 | 2026-12-05 | Whole site must work on mobile | User | |
+| 27 | 2026-12-05 | Dropped: Education recommendations readiness board, live meeting reports, Table Topics bank; meeting awards moved to the Membership team | User | |
+| 28 | 2026-12-05 | Dropped: point disputes (Membership), minutes approval workflow (Secretary), President approvals inbox and term report export | User | |
+| 29 | 2026-12-05 | Sergeant-at-Arms scope reduced to logistics checklist + inventory (venue management, attendance desk, first-timer welcome dropped); IPP advisor recommendation dropped | User | |
+| 30 | 2026-12-05 | Gavelier of the Month is decided, accepted and sent out by the Membership team; nobody else sees the result until it is sent out | User | |
+| 31 | 2026-12-05 | Wall of Glory is never updated automatically; all entries are added manually | User | |
+| 32 | 2026-12-05 | Site targets desktop and mobile equally (not mobile-first) | User | |
+| 33 | 2026-12-05 | Role tracking is per member per meeting (not per team) | User | |
+| 34 | 2026-12-05 | Optional ExCo tiers (AVP, Standing Committee) configurable by Super Admin | User | |
+| 35 | 2026-12-05 | ExCo positions assigned by Super Admin and President | User | |
+| 36 | 2026-12-05 | Additional Roles: not decided yet | User | |
+| 37 | 2026-12-05 | Each ExCo position gets an artifacts area, managed by the holders in their own view | User | |
+| 38 | 2026-12-05 | ExCo access continues if an ExCo member's membership lapses; no warning | User | |
+| 39 | 2026-12-05 | Membership period is 12 months from payment, with a grace period; configurable by the Membership team | User | |
+| 40 | 2026-12-05 | Fee amounts defined by the Treasurer | User | |
+| 41 | 2026-12-05 | GotM eligibility: members only (prospects excluded); a person can win any number of times | User | |
+| 42 | 2026-12-05 | GotM tie-break: Membership lead picks | User | |
+| 43 | 2026-12-05 | Role players shown on the public notices page | User | |
+| 44 | 2026-12-05 | CC evaluations are free text | User | |
+| 45 | 2026-12-05 | Club has a domain; details to be defined later (on the TODO list) | User | |
+| 46 | 2026-12-05 | Team: 3-4 developers, beginners in Go, AI-assisted development; need CLAUDE.md, CONTRIBUTING.md and AGENT.md | User | |
+| 47 | 2026-12-05 | Target: roughly end of February 2027; indicative phase windows only | User | |
+| 48 | 2026-12-05 | Existing data is in spreadsheets and must be imported | User | |
+| 49 | 2026-12-05 | Super Admins: the project lead and Sawanya, possibly up to 4; Super Admin is tied to a member account | User | |
+| 50 | 2026-12-05 | GotM is built before Education (phase order swapped) | User | |
+| 51 | 2026-12-05 | Treasurer tracks recurring payments (e.g. domain) with due dates | User | |
