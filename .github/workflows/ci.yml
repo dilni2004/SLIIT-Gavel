@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Job names below are the required status checks in branch protection.
+  api:
+    name: API (lint, test, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: gavel
+          POSTGRES_PASSWORD: gavel
+          POSTGRES_DB: gavel
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U gavel -d gavel"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      # Available for integration tests against a real Postgres (plan §10.3).
+      DATABASE_URL: postgres://gavel:gavel@localhost:5432/gavel?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: api/go.mod
+          cache-dependency-path: api/go.sum
+      - name: Check go.mod is tidy
+        run: go mod tidy -diff
+      - name: Lint
+        uses: golangci/golangci-lint-action@v8
+        with:
+          version: latest
+          working-directory: api
+      - name: Test
+        run: go test -race -count=1 ./...
+      - name: Build
+        run: go build ./...
+
+  web:
+    name: Web (lint, typecheck, test, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  docker:
+    name: Docker images build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build API image
+        run: docker build -t sliit-gavel-api ./api
+      - name: Build web dev image
+        run: docker build -f web/Dockerfile.dev -t sliit-gavel-web ./web

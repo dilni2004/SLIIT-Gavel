@@ -1,0 +1,17 @@
+/* Placeholder styles. Tailwind + shadcn/ui arrive with the UI kit story (plan §2.2). */
+:root {
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: #1f1d24;
+  background: #fff;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 40rem;
+  margin: 4rem auto;
+  padding: 0 1rem;
+}

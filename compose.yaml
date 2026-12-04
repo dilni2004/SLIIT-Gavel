@@ -1,0 +1,56 @@
+# Local development stack: Postgres + Go API + React web (plan §10.1).
+#   docker compose up --build
+# Web:  http://localhost:5173
+# API:  http://localhost:8080/healthz
+# DB:   postgres://gavel:gavel@localhost:5432/gavel
+#
+# Local-only credentials. Real secrets live in the host's environment variables.
+
+name: sliit-gavel
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: gavel
+      POSTGRES_PASSWORD: gavel
+      POSTGRES_DB: gavel
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gavel -d gavel"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./api
+    environment:
+      APP_ENV: local
+      PORT: "8080"
+      DATABASE_URL: postgres://gavel:gavel@db:5432/gavel?sslmode=disable
+    ports:
+      - "${API_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile.dev
+    environment:
+      API_PROXY_TARGET: http://api:8080
+      VITE_USE_POLLING: "true"
+    ports:
+      - "${WEB_PORT:-5173}:5173"
+    volumes:
+      - ./web:/app
+      - /app/node_modules # keep the container's node_modules, not the host's
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
