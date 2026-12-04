@@ -63,7 +63,7 @@ See §12 of the plan.
 
 ## Team & timeline
 - Super Admins: project lead + Sawanya (max 4); Super Admin is a flag on a member account
-- Developers: 3-4, beginners in Go, AI-assisted; repo needs CLAUDE.md, AGENT.md, CONTRIBUTING.md
+- Developers: 3-4, beginners in Go, AI-assisted; rules in `AGENTS.md` (single source; `CLAUDE.md` imports it), human workflow in `CONTRIBUTING.md` (decision 52)
 - Target: core site around end of February 2027. Phase order: 0 Foundations, 1 Landing, 2 Membership, 3 Meetings, 4 GotM, 5 Education, 6 Secretary/Treasurer/PR, 7 President (6-7 may slip to March)
 
 ## Membership & finance

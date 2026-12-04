@@ -11,9 +11,9 @@ Open items to resolve. Tick them off and move the answer into the plan and the d
 - [ ] Evaluations: written only by the assigned evaluator, or by the Education team on their behalf?
 - [ ] Should members see their own running GotM points during the month, or only after the winner is announced?
 - [ ] Which positions besides Super Admin can add Wall of Glory entries?
-- [ ] AI-docs filename: `AGENT.md` or the more common `AGENTS.md`?
+- [x] AI-docs filename: `AGENTS.md` (decision 52)
 
 ## Phase 0 setup
-- [ ] Write `CLAUDE.md`, `AGENT.md`/`AGENTS.md`, `CONTRIBUTING.md` (plan §10.4)
+- [x] Write `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md` (plan §10.4, GV-10)
 - [ ] Re-verify free-tier limits (Render, Neon, Cloudflare Pages, Cloudinary, Brevo)
 - [ ] Create accounts for the free services under a club email, not a personal one
