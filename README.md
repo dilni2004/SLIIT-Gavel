@@ -5,6 +5,7 @@ Website for SLIIT Gavel: a public landing page plus logged-in areas for prospect
 - Plan: [Documentation/Planning/SLIIT-Gavel-Website-Plan.md](Documentation/Planning/SLIIT-Gavel-Website-Plan.md)
 - Decision log: [Documentation/Planning/SLIIT-Gavel-Website-Decision log.md](<Documentation/Planning/SLIIT-Gavel-Website-Decision log.md>)
 - Knowledge base: [Documentation/Planning/SLIIT-Gavel-Website-knowledgebase.md](Documentation/Planning/SLIIT-Gavel-Website-knowledgebase.md)
+- **New here?** Read [CONTRIBUTING.md](CONTRIBUTING.md) (workflow) and [AGENTS.md](AGENTS.md) (coding rules, also read by AI tools)
 
 ## Repository layout
 
@@ -108,4 +109,4 @@ To meet "PRs need 1 approval and green CI to merge", in GitHub go to **Settings 
 
 ## Workflow
 
-Short-lived feature branches off `dev` (e.g. `feature/GV-9-Set-up-repo-CI-and-local-environment`), conventional commit messages (`feat:`, `fix:`, `chore:` …), PR into `dev`, at least one review. See the plan §10 for the Definition of Done.
+Short-lived branches `feature/<your-name>/GV-<number>` off `dev`, conventional commit messages, PR into `dev` with one approval and green CI. Full details in [CONTRIBUTING.md](CONTRIBUTING.md); Definition of Done in [AGENTS.md](AGENTS.md#definition-of-done).

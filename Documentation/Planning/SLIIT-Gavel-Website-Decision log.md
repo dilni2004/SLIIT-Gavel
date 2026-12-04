@@ -53,3 +53,4 @@
 | 49 | 2026-12-05 | Super Admins: the project lead and Sawanya, possibly up to 4; Super Admin is tied to a member account | User | |
 | 50 | 2026-12-05 | GotM is built before Education (phase order swapped) | User | |
 | 51 | 2026-12-05 | Treasurer tracks recurring payments (e.g. domain) with due dates | User | |
+| 52 | 2026-12-05 | AI-agent rules file is named `AGENTS.md` (plural), not `AGENT.md`. It is the single source of truth; `CLAUDE.md` imports it with `@AGENTS.md`; `CONTRIBUTING.md` is the human guide | User | `AGENTS.md` is the name most AI coding tools read by default; one file avoids drift (GV-10) |
