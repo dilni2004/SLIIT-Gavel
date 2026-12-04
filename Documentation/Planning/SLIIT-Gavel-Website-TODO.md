@@ -15,5 +15,6 @@ Open items to resolve. Tick them off and move the answer into the plan and the d
 
 ## Phase 0 setup
 - [x] Write `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md` (plan §10.4, GV-10)
-- [ ] Re-verify free-tier limits (Render, Neon, Cloudflare Pages, Cloudinary, Brevo)
+- [x] Re-verify free-tier limits (Render, Neon, Cloudflare Pages, Cloudinary, Brevo): recorded in the knowledge base (GV-11)
+- [ ] Do the one-time hosting setup in `Documentation/Deployment.md` (Neon, Render, Cloudflare Pages, cron-job.org)
 - [ ] Create accounts for the free services under a club email, not a personal one

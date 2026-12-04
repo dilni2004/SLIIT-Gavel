@@ -38,7 +38,7 @@ docker compose up --build
 | Service | URL |
 |---|---|
 | Web app | http://localhost:5173 |
-| API health | http://localhost:8080/healthz |
+| API health | http://localhost:8080/healthz (with DB check), http://localhost:8080/livez (process only) |
 | Postgres | `postgres://gavel:gavel@localhost:5432/gavel` |
 
 The web page shows "API and database are up" when all three are connected. Edits under `web/src` reload live. After changing Go code, run `docker compose up --build api`.
@@ -97,6 +97,10 @@ npm run build
 - **Docker**: both images build
 
 Dependabot ([.github/dependabot.yml](.github/dependabot.yml)) opens weekly dependency update PRs.
+
+## Deployment
+
+Merging to `main` deploys automatically: the web app to **Cloudflare Pages** (which also proxies `/api/*` to the API), the API to **Render** (after CI passes), using a **Neon** Postgres database. All free tiers. One-time setup, rollback and troubleshooting: [Documentation/Deployment.md](Documentation/Deployment.md).
 
 ## Branch protection (one-time GitHub setup, repo admin)
 

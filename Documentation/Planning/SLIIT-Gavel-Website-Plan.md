@@ -106,7 +106,7 @@ Mitigations if you keep Go: generated SQL (sqlc) and a generated API spec (OpenA
 | **File/image storage** | Cloudinary free tier (public images); private/authenticated assets for payment slips | Render's disk is ephemeral, so uploads can't live on the server |
 | **Email** | Brevo free tier via **HTTP API** (fallback: club Gmail via SMTP) | Free daily quota; HTTP API avoids SMTP port restrictions on free hosts |
 | **Scheduled jobs trigger** | GitHub Actions cron calls a protected `/internal/jobs/tick` endpoint + `river` periodic jobs | A sleeping free server can't run its own cron reliably |
-| **Keep-warm ping** | cron-job.org (free) pings `/healthz` every 10 min during active hours | Reduces cold starts for members |
+| **Keep-warm ping** | cron-job.org (free) pings `/livez` (no DB, so Neon can still sleep) every 10 min, 06:00–22:00 | Reduces cold starts for members |
 | CI/CD | GitHub Actions | Free for public repos and has a free quota for private ones |
 | Error monitoring | Sentry free developer tier *(optional)* or logs only | Visibility on errors |
 | Analytics *(optional)* | Cloudflare Web Analytics (free, cookie-less) | Landing page traffic |
@@ -625,7 +625,7 @@ Browser ──► Cloudflare Pages (React SPA + pre-rendered public pages)
               ├─► Cloudinary (images, private slips)
               └─► Brevo HTTP API (email)
 GitHub Actions cron ──► /internal/jobs/tick (secret header)
-cron-job.org ──► /healthz (keep-warm)
+cron-job.org ──► /livez (keep-warm, no DB)
 ```
 
 ### 8.2 Repository layout (monorepo)

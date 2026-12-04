@@ -41,7 +41,7 @@ func run(logger *slog.Logger) error {
 
 	srv := &http.Server{
 		Addr:              ":" + cfg.Port,
-		Handler:           httpserver.NewRouter(pool, logger),
+		Handler:           httpserver.NewRouter(pool, logger, cfg.ProxySecret),
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 
