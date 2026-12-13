@@ -14,5 +14,5 @@ These add to AGENTS.md; they never override it.
 - **Git.** Don't commit, push or open PRs unless asked. Never commit to `main` or `dev`; work on the `feature/<name>/GV-<number>` branch for the Jira task. Use conventional commit messages (see CONTRIBUTING.md).
 - **Verify, then report.** Run the checks from AGENTS.md for whatever you changed. Say exactly which passed, which failed and which you didn't run.
 - **Keep docs in step.** If you change a convention, command or folder, update AGENTS.md (not this file) in the same change. If you make a product decision with the user, add it to the decision log.
-- **Explain for beginners.** The team is new to Go. When you write non-obvious Go, add a short comment on *why*, and mention the idea in your summary so the reviewer learns it.
+- **Explain for beginners.** Most of the team is new to backend development. When you write non-obvious TypeScript or Node code, add a short comment on *why*, and mention the idea in your summary so the reviewer learns it.
 - Personal, machine-specific settings go in `.claude/settings.local.json` (git-ignored), not in this file.

@@ -2,16 +2,16 @@
 
 | | |
 |---|---|
-| **Version** | 0.5 (draft for review): open questions answered, GotM announcement by Membership, manual Wall of Glory, recurring payments, data import, AI-dev docs, indicative timeline |
+| **Version** | 0.6 (draft for review): backend switched from Go to Node.js + TypeScript (decision 60) |
 | **Date** | 2026-12-04 |
 | **Status** | Planning. Remaining open items in §12 and in `SLIIT-Gavel-Website-TODO.md` |
-| **Stack** | React (frontend) · Go (backend) · PostgreSQL · free tiers / open source only |
+| **Stack** | React (frontend) · Node.js + TypeScript (backend) · PostgreSQL · free tiers / open source only |
 
 ---
 
 ## 0. How to read this document
 
-- **§1–2**: Decisions already made and the tech stack (including the Go vs Node vs Python verdict).
+- **§1–2**: Decisions already made and the tech stack (including why the backend is Node.js).
 - **§3**: Access model. Who can see and do what, and how the Super Admin "Control Center" works.
 - **§4**: Features, module by module. Each module lists **Your requirements**, **Super Admin controls** (built in the same phase) and **Recommendations** (items I've added for you to accept or reject; marked 💡).
 - **§5–8**: Data model, key flows, non-functional requirements, architecture.
@@ -24,7 +24,7 @@
 
 | # | Decision | Source |
 |---|---|---|
-| D1 | Backend: Go. Frontend: React. DB: PostgreSQL | Requirement |
+| D1 | Backend: Node.js + TypeScript (originally Go; switched on 2026-12-07, decision 60). Frontend: React. DB: PostgreSQL | Requirement |
 | D2 | No paid services. Free tiers or open source only | Requirement |
 | D3 | Hosting on **free cloud tiers** | Answered |
 | D4 | Notifications via **in-app + email** (no WhatsApp/Telegram in v1) | Answered |
@@ -55,25 +55,21 @@ The full, dated history is in `SLIIT-Gavel-Website-Decision log.md`.
 
 ## 2. Tech stack
 
-### 2.1 Backend language: is Go the right call?
+### 2.1 Backend language: Node.js + TypeScript
 
-**Verdict: yes, keep Go**, with one condition (team continuity, below).
+The plan originally chose Go. On 2026-12-07 the backend was switched to **Node.js + TypeScript** (decision 60), while the Go code was still only a skeleton.
 
-| Criterion | Go | Node (TypeScript) | Python (Django/FastAPI) |
-|---|---|---|---|
-| Fits free-tier RAM (~512 MB) | ✅ Excellent (~20–40 MB) | ⚠️ OK (~100–200 MB) | ⚠️ OK (~100–250 MB) |
-| Cold start after free-tier sleep | ✅ Very fast (single static binary) | ⚠️ Slower | ⚠️ Slower |
-| Deployment | ✅ One binary in a tiny Docker image | npm deps | pip deps |
-| Type safety / refactor safety | ✅ Strong | ✅ Strong (TS) | ⚠️ Weaker |
-| Shared types with React | ⚠️ Needs codegen (solved via OpenAPI, §8) | ✅ Native | ⚠️ Needs codegen |
-| Speed of building CRUD/admin | ⚠️ More boilerplate | ✅ Good | ✅ Best (Django Admin is free out of the box) |
-| Student-club maintainability | ⚠️ Fewer SLIIT students know Go | ✅ Most know JS | ✅ Many know Python |
+| Criterion | Go (original choice) | Node + TypeScript (current) |
+|---|---|---|
+| Team familiarity | ⚠️ New to everyone | ✅ Same language as the React app |
+| Shared types with React | ⚠️ Needs code generation | ✅ Shared Zod schemas and types |
+| Fits free-tier RAM (~512 MB) | ✅ ~20–40 MB | ✅ ~60–120 MB, comfortably inside the limit |
+| Cold start after free-tier sleep | ✅ Instant | ⚠️ A few seconds slower, small next to Render's ~1 min wake-up |
+| Type safety | ✅ Strong | ✅ Strong with `strict` TypeScript |
 
-**Why Go wins here:** free tiers are memory-constrained and sleep when idle, and Go's small footprint and instant startup suit that well. Go is also strict and explicit, which keeps a codebase readable as ExCo developers change every year.
+**Why Node now:** one language across the whole repo, types and validation shared between the API and the web app, and a team that already knows JavaScript. The memory and cold-start costs are small on the free tiers we use.
 
-**The condition:** a Gavel club's dev team turns over annually. If the people who will maintain this next year don't know Go, Node + TypeScript is the safer choice. Django's built-in admin would cover part of the Control Center, but your requirement for a feature-by-feature, custom Control Center means you'd be building custom UI anyway, so that advantage is smaller than it looks.
-
-Mitigations if you keep Go: generated SQL (sqlc) and a generated API spec (OpenAPI) cut boilerplate. `AGENTS.md`, `CLAUDE.md` and `CONTRIBUTING.md` (§10.4) plus an onboarding guide are part of Phase 0. The team is new to Go but developing with AI assistance, which these files are written to support.
+**Keeping it maintainable:** strict TypeScript, Node running the `.ts` files directly (no build step to understand), a small set of well-known libraries (§2.2), and `AGENTS.md`, `CLAUDE.md` and `CONTRIBUTING.md` (§10.4) plus an onboarding guide as Phase 0 deliverables. The team develops with AI assistance, which these files are written to support.
 
 ### 2.2 Full stack (all free / open source)
 
@@ -87,16 +83,17 @@ Mitigations if you keep Go: generated SQL (sqlc) and a generated API spec (OpenA
 | Tables | TanStack Table | Sorting/filtering for admin lists |
 | Charts | Recharts | President/committee dashboards |
 | Rich text (minutes, notices) | TipTap (MIT core) | Templates for meeting minutes |
-| API types | `openapi-typescript` generated from the backend spec | Shared types without sharing a language |
-| **Backend** | Go 1.2x | §2.1 |
-| HTTP router | `chi` | Small, idiomatic, middleware-friendly |
-| DB driver | `pgx/v5` | Best Postgres driver for Go |
-| SQL | `sqlc` (type-safe Go generated from SQL) | No ORM magic; real SQL; type safety |
-| Migrations | `goose` | Versioned SQL migrations |
-| Background jobs | `river` (Postgres-backed job queue, OSS) | Email retries, scheduled jobs, no Redis needed |
-| API contract | OpenAPI 3 spec + `oapi-codegen` | Single source of truth for FE/BE |
-| Validation | `go-playground/validator` | Request validation |
-| Logging | `log/slog` (std lib) | Structured logs |
+| API types | Shared Zod schemas (`packages/shared`, added with the first shared schema) | One definition for validation and types on both sides |
+| **Backend** | Node.js 26 LTS + TypeScript | §2.1. Node runs the `.ts` files directly (type stripping), so there is no build step |
+| HTTP framework | Fastify 5 | Fast, light on memory, built-in JSON logging and request IDs, per-route schemas |
+| DB driver | `pg` (node-postgres) | The standard Postgres driver for Node |
+| SQL | Drizzle ORM | Type-safe, SQL-like queries; parameters always escaped |
+| Migrations | drizzle-kit | Generates versioned SQL migrations from the schema; SQL is reviewed and committed |
+| Background jobs | pg-boss (Postgres-backed job queue, OSS) | Email retries, scheduled jobs, no Redis needed |
+| API contract | Zod schemas per route (request, params, response) | Single source of truth for FE/BE validation and types |
+| Validation | Zod | Same library as the web app's forms |
+| Logging | pino (Fastify's built-in logger) | Structured JSON logs |
+| Tests / lint | Vitest, oxlint, `tsc --noEmit` | Same tools as the web app |
 | Password hashing | Argon2id | Current best practice |
 | **Database** | PostgreSQL 16+ | Required |
 | **Hosting: frontend** | Cloudflare Pages (free) | Static hosting with a global CDN, generous free tier, always on |
@@ -105,7 +102,7 @@ Mitigations if you keep Go: generated SQL (sqlc) and a generated API spec (OpenA
 | Same-origin API proxy | Cloudflare Pages Function proxying `/api/*` to Render | Keeps auth cookies first-party (no paid custom domain needed) |
 | **File/image storage** | Cloudinary free tier (public images); private/authenticated assets for payment slips | Render's disk is ephemeral, so uploads can't live on the server |
 | **Email** | Brevo free tier via **HTTP API** (fallback: club Gmail via SMTP) | Free daily quota; HTTP API avoids SMTP port restrictions on free hosts |
-| **Scheduled jobs trigger** | GitHub Actions cron calls a protected `/internal/jobs/tick` endpoint + `river` periodic jobs | A sleeping free server can't run its own cron reliably |
+| **Scheduled jobs trigger** | GitHub Actions cron calls a protected `/internal/jobs/tick` endpoint + pg-boss scheduled jobs | A sleeping free server can't run its own cron reliably |
 | **Keep-warm ping** | cron-job.org (free) pings `/livez` (no DB, so Neon can still sleep) every 10 min, 06:00–22:00 | Reduces cold starts for members |
 | CI/CD | GitHub Actions | Free for public repos and has a free quota for private ones |
 | Error monitoring | Sentry free developer tier *(optional)* or logs only | Visibility on errors |
@@ -533,7 +530,7 @@ All Prospect features, plus:
 - `logistics_checklists` (meeting_id, items JSONB), `inventory_items` (name, category, holder_id, condition)
 
 **Platform**
-- `notifications` (user_id, type, title, body, link, read_at), `email_outbox` (river jobs), `files` (storage_key, mime, size, visibility, owner)
+- `notifications` (user_id, type, title, body, link, read_at), `email_outbox` (pg-boss jobs), `files` (storage_key, mime, size, visibility, owner)
 - `import_jobs` (type, file_id, mapping JSONB, status: uploaded/validated/committed/failed, report JSONB, run_by)
 
 ---
@@ -546,7 +543,7 @@ All Prospect features, plus:
    - meeting notice → everyone (in-app + email) + public notices page;
    - assignment notification → each role player and speaker (status `Assigned`), linking to their role page and artifacts;
    - attendance session → link token + passcode (passcode visible to Membership team only);
-   - QR code of the attendance link → generated (Go `skip2/go-qrcode`, MIT) and stored as a PNG → sent to all ExCo with a download button;
+   - QR code of the attendance link → generated (`qrcode` npm package, MIT) and stored as a PNG → sent to all ExCo with a download button;
    - Sergeant-at-Arms logistics checklist created from its template.
 3. One reminder to assignees before the meeting (offset configurable, e.g. 2 days).
 4. Edits → diff → notify only affected people (time/location change → everyone).
@@ -613,15 +610,15 @@ Points accrue all month (auto + manual), visible per person only to themselves a
 ## 8. Architecture
 
 ### 8.1 Shape: modular monolith
-One Go service, split internally into modules with clear boundaries. Microservices would add cost and ops burden for no benefit at this scale.
+One Node.js service, split internally into modules with clear boundaries. Microservices would add cost and ops burden for no benefit at this scale.
 
 ```
 Browser ──► Cloudflare Pages (React SPA + pre-rendered public pages)
               │  /api/*  (Pages Function proxy, same origin)
               ▼
-           Render (Go API, Docker) ──► Neon Postgres
+           Render (Node API, Docker) ──► Neon Postgres
               │            │
-              │            └─► river job queue (in Postgres)
+              │            └─► pg-boss job queue (in Postgres)
               ├─► Cloudinary (images, private slips)
               └─► Brevo HTTP API (email)
 GitHub Actions cron ──► /internal/jobs/tick (secret header)
@@ -631,10 +628,10 @@ cron-job.org ──► /livez (keep-warm, no DB)
 ### 8.2 Repository layout (monorepo)
 ```
 sliit-gavel/
-├── api/                      # Go backend
-│   ├── cmd/server/           # main.go
-│   ├── internal/
-│   │   ├── platform/         # db, auth, rbac, audit, settings, storage, mailer, jobs, http
+├── api/                      # Node.js + TypeScript backend (Fastify)
+│   ├── src/server.ts         # entry point: wiring only
+│   ├── src/
+│   │   ├── platform/         # config, db, http, later auth, rbac, audit, settings, storage, mailer, jobs
 │   │   ├── identity/         # users, sessions, terms, positions
 │   │   ├── content/          # landing page CMS
 │   │   ├── membership/       # join/renew requests, periods, renewals
@@ -647,23 +644,22 @@ sliit-gavel/
 │   │   ├── secretary/        # minutes, action items
 │   │   ├── pr/               # marketing items
 │   │   └── dashboard/        # president/committee aggregates
-│   ├── db/migrations/        # goose SQL
-│   ├── db/queries/           # sqlc SQL
-│   └── openapi.yaml          # API contract (source of truth)
+│   └── db/migrations/        # drizzle-kit SQL migrations
+├── packages/shared/          # Zod schemas + types shared by api and web (added when first needed)
 ├── web/                      # React app
 │   ├── src/app/              # routes, layouts
 │   ├── src/features/<module>/  # mirrors backend modules
 │   ├── src/features/control/   # Super Admin Control Center
-│   ├── src/lib/api/          # generated types + client
+│   ├── src/lib/api/          # API client (uses the shared schemas)
 │   └── functions/api/[[path]].ts  # Cloudflare Pages proxy
 ├── docs/                     # this plan, ADRs, onboarding
 └── .github/workflows/        # CI, deploy, cron jobs, backups
 ```
 
-Each backend module owns its tables, SQL, handlers, permissions, settings registrations, and audit events. Modules talk to each other through Go interfaces or **domain events** (e.g. `attendance.marked` → GotM listens and awards points), which keeps GotM rules decoupled.
+Each backend module owns its tables, SQL, handlers, permissions, settings registrations, and audit events. Modules talk to each other through TypeScript interfaces or **domain events** (e.g. `attendance.marked` → GotM listens and awards points), which keeps GotM rules decoupled.
 
 ### 8.3 API conventions
-- REST, JSON, `/api/v1/...`; OpenAPI spec first → generate server stubs and TS types.
+- REST, JSON, `/api/v1/...`; Zod schemas for each route first (validation + types shared with the web app), then the handler.
 - Pagination: cursor-based for lists; filtering via query params.
 - Errors: RFC 9457 problem+json.
 - All timestamps UTC in the DB; displayed in Asia/Colombo.
@@ -676,7 +672,7 @@ Every phase ships its **Super Admin controls**, **permissions**, **audit events*
 
 ### Indicative timeline
 
-Target: core site live **by around the end of February 2027**, with 2–4 developers new to Go, working with AI assistance. These dates are a guide, not a commitment. Phase 1 runs in parallel with Phases 0 and 2 because it is mostly frontend work.
+Target: core site live **by around the end of February 2027**, with 2–4 developers, working with AI assistance. These dates are a guide, not a commitment. Phase 1 runs in parallel with Phases 0 and 2 because it is mostly frontend work.
 
 | Phase | Scope | Indicative window |
 |---|---|---|
@@ -754,7 +750,7 @@ If time runs short, Phases 6–7 move after launch; Phases 0–4 are the minimum
 - Seed script with realistic fake data (no real student data in non-prod).
 
 ### 10.2 Definition of Done (per feature)
-- [ ] Backend endpoints + OpenAPI spec updated + generated types
+- [ ] Backend endpoints with Zod request/response schemas (shared with the web app)
 - [ ] Permissions registered and enforced (with scope)
 - [ ] Settings registered in the settings registry (no hard-coded config)
 - [ ] Super Admin Control Center screens for its entities/config
@@ -765,17 +761,17 @@ If time runs short, Phases 6–7 move after launch; Phases 0–4 are the minimum
 - [ ] Docs updated (knowledge base + decision log)
 
 ### 10.3 Testing
-- Go: `testing` + table tests; integration tests against a real Postgres.
+- API: Vitest (`it.each` tables) and Fastify's `app.inject()` for HTTP tests; integration tests against a real Postgres.
 - Frontend: Vitest + React Testing Library; Playwright for critical paths (register, attendance, create meeting (notice + assignments + QR), month close).
 - Authorization tests: for each endpoint, assert who is allowed and who is denied.
 
 ### 10.4 AI-assisted development docs (Phase 0)
 
-The team is new to Go and will build with AI coding assistants, so the repo carries explicit instructions for both humans and agents.
+The team is new to backend development and will build with AI coding assistants, so the repo carries explicit instructions for both humans and agents.
 
 | File | Audience | Contents |
 |---|---|---|
-| `CLAUDE.md` | Claude Code | Imports `AGENTS.md` (`@AGENTS.md`) and adds only Claude Code specifics. The rules themselves live in `AGENTS.md`: project summary; stack and versions; how to run, test, lint, migrate, generate (sqlc, OpenAPI types); module layout and where new code goes; the Definition of Done (§10.2); conventions (errors, logging, naming, SQL style); permission/settings/audit patterns with a worked example; "never do" rules (no secrets in code, no direct SQL string building, no skipping authorization checks, no new paid services); links to this plan and the decision log |
+| `CLAUDE.md` | Claude Code | Imports `AGENTS.md` (`@AGENTS.md`) and adds only Claude Code specifics. The rules themselves live in `AGENTS.md`: project summary; stack and versions; how to run, test, lint, migrate, generate migrations (drizzle-kit); module layout and where new code goes; the Definition of Done (§10.2); conventions (errors, logging, naming, SQL style); permission/settings/audit patterns with a worked example; "never do" rules (no secrets in code, no direct SQL string building, no skipping authorization checks, no new paid services); links to this plan and the decision log |
 | `AGENTS.md` | Every AI coding agent (and humans) | **Single source of truth** for the rules above, tool-neutral. `AGENTS.md` (plural) is the name most agents read by convention (decision 52) |
 | `CONTRIBUTING.md` | Human developers | Local setup (Docker Compose), branching and commit conventions, PR checklist, how to review AI-generated code (read every line, run tests, check authorization), how to add a module, a migration, a permission, a setting, a Control Center screen |
 
@@ -785,7 +781,7 @@ Keep the rules in one place and have the others point to it to avoid drift. Upda
 
 Existing data (members, membership periods, attendance, roles, CC progress, possibly GotM history) is in spreadsheets and must be imported.
 
-- **Import wizard in the Control Center**: upload `.xlsx` or `.csv` (read with `excelize`, BSD-licensed) → choose the import type → **map columns** to fields → **validate** (student ID format, duplicates, unknown meetings/roles, dates) → **dry run** report (rows to create/update/skip, with reasons) → **commit**. Each run is stored with its report and can be audited.
+- **Import wizard in the Control Center**: upload `.xlsx` or `.csv` (read with `exceljs`, MIT-licensed) → choose the import type → **map columns** to fields → **validate** (student ID format, duplicates, unknown meetings/roles, dates) → **dry run** report (rows to create/update/skip, with reasons) → **commit**. Each run is stored with its report and can be audited.
 - **Idempotent**: re-running the same file doesn't create duplicates (matched on student ID, meeting date, etc.).
 - **Imported members** get a "claim your account" email to set their password.
 - **Order**: members → membership periods → meetings → attendance → role history → CC progress → GotM history.
@@ -800,8 +796,8 @@ Existing data (members, membership periods, attendance, roles, CC progress, poss
 | Render free service sleeps (~1 min wake-up) | First visitor waits; attendance at meeting start could be slow | Keep-warm ping during active hours; pre-warm 30 min before each meeting via scheduled job; friendly loading state |
 | Free-tier limits/terms change | Outage or forced migration | Provider interfaces; documented alternatives (Koyeb/Fly/Oracle Free VM for API; Supabase for DB); usage on the System health page |
 | Neon 1 GB storage | DB fills with files | Never store files in DB; prune logs; monitor size |
-| Developer turnover each year | Codebase rots | Go + sqlc readable code, onboarding guide, ADRs, handover module, CI quality gates |
-| Team new to Go, relying on AI-generated code | Subtle bugs, inconsistent patterns, security gaps | `AGENTS.md` rules, one reference module built first as the pattern to copy, mandatory human review + tests in CI, authorization tests per endpoint |
+| Developer turnover each year | Codebase rots | Strict TypeScript and readable code, onboarding guide, ADRs, handover module, CI quality gates |
+| Team new to backend work, relying on AI-generated code | Subtle bugs, inconsistent patterns, security gaps | `AGENTS.md` rules, one reference module built first as the pattern to copy, mandatory human review + tests in CI, authorization tests per endpoint |
 | Messy spreadsheet data | Wrong or duplicate records after import | Validation + dry run + idempotent imports (§10.5) |
 | Attendance gaming (sharing the code) | Inflated GotM points | Time window + Membership-only passcode they can regenerate + manual audit by Membership team + IP/device anomaly flag |
 | Personal data leak | Reputational/legal | §7.1/§7.3; least-privilege defaults; audit log |

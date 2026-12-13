@@ -3,16 +3,10 @@
 .env.*
 !.env.example
 
-# Go
-api/bin/
-api/tmp/
-*.exe
-*.test
-*.out
-coverage.*
-
-# Node (web/.gitignore covers the rest)
+# Node (web/.gitignore covers the rest of the web app)
 node_modules/
+coverage/
+*.log
 
 # Editors / OS
 .idea/

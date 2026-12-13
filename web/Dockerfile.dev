@@ -1,5 +1,5 @@
 # Local development only. Production web is built by Cloudflare Pages.
-FROM node:22-alpine
+FROM node:26-alpine
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci

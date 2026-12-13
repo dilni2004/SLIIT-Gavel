@@ -10,10 +10,9 @@ Website for SLIIT Gavel: a public landing page plus logged-in areas for prospect
 ## Repository layout
 
 ```
-api/                 Go backend (chi, pgx). Entry point: api/cmd/server
-  internal/platform/ Shared plumbing: config, db, HTTP server
-  db/migrations/     goose SQL migrations (from the auth story onwards)
-  db/queries/        sqlc SQL queries
+api/                 Node.js + TypeScript backend (Fastify, pg). Entry point: api/src/server.ts
+  src/platform/      Shared plumbing: config, db, HTTP app
+  db/migrations/     drizzle-kit SQL migrations (from the auth story onwards)
 web/                 React + TypeScript + Vite frontend
 compose.yaml         Local stack: Postgres + API + web
 .github/workflows/   CI
@@ -25,9 +24,7 @@ Documentation/       Plan, decision log, knowledge base
 | Tool | Version | Needed for |
 |---|---|---|
 | [Docker Desktop](https://www.docker.com/products/docker-desktop/) | recent | Running the whole stack |
-| [Go](https://go.dev/dl/) | 1.26+ | Working on the API outside Docker |
-| [Node.js](https://nodejs.org/) | 22 LTS | Working on the web app outside Docker |
-| [golangci-lint](https://golangci-lint.run/welcome/install/) | v2 | Linting Go locally (optional; CI runs it) |
+| [Node.js](https://nodejs.org/) | 26 LTS | Working on the API or web app outside Docker |
 
 ## Run everything with Docker
 
@@ -41,7 +38,7 @@ docker compose up --build
 | API health | http://localhost:8080/healthz (with DB check), http://localhost:8080/livez (process only) |
 | Postgres | `postgres://gavel:gavel@localhost:5432/gavel` |
 
-The web page shows "API and database are up" when all three are connected. Edits under `web/src` reload live. After changing Go code, run `docker compose up --build api`.
+The web page shows "API and database are up" when all three are connected. Edits under `web/src` reload live. After changing API code, run `docker compose up --build api` (or run the API directly, below, for instant restarts).
 
 If a port is taken, copy `.env.example` to `.env` and change it.
 
@@ -55,12 +52,13 @@ Start only Postgres in Docker, then run the app you are working on natively:
 docker compose up -d db
 ```
 
-**API** (PowerShell):
+**API**:
 
-```powershell
+```sh
+copy .env.example .env     # once (PowerShell/cmd; on macOS/Linux: cp). Holds DATABASE_URL.
 cd api
-$env:DATABASE_URL = "postgres://gavel:gavel@localhost:5432/gavel?sslmode=disable"
-go run ./cmd/server
+npm install
+npm run dev                # http://localhost:8080, restarts when you save a file
 ```
 
 **Web**:
@@ -76,9 +74,9 @@ npm run dev        # proxies /api and /healthz to http://localhost:8080
 ```sh
 # API
 cd api
-go test ./...
-golangci-lint run
-go build ./...
+npm run lint
+npm run typecheck
+npm test
 
 # Web
 cd web
@@ -92,7 +90,7 @@ npm run build
 
 [.github/workflows/ci.yml](.github/workflows/ci.yml) runs on every pull request and on pushes to `main` and `dev`:
 
-- **API**: `go mod tidy` check, golangci-lint, tests (with a Postgres service available), build
+- **API**: oxlint, TypeScript typecheck, Vitest (with a Postgres service available)
 - **Web**: oxlint, TypeScript typecheck, Vitest, production build
 - **Docker**: both images build
 

@@ -8,7 +8,7 @@
 
 ## Definition of Done (plan §10.2): tick what applies
 
-- [ ] Backend endpoints + OpenAPI spec updated + generated types
+- [ ] Backend endpoints with Zod request/response schemas (shared with the web app)
 - [ ] Permissions registered and enforced (with scope)
 - [ ] Settings registered in the settings registry (no hard-coded config)
 - [ ] Super Admin Control Center screens for its entities/config

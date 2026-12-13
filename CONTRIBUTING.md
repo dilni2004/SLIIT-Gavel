@@ -1,6 +1,6 @@
 # Contributing to the SLIIT Gavel website
 
-Welcome! This guide is for the developers building the site. Most of us are new to Go and use AI assistants, so this guide focuses on doing that **safely**: the AI writes code fast, and you are responsible for every line that gets merged.
+Welcome! This guide is for the developers building the site. Most of us are new to backend development and use AI assistants, so this guide focuses on doing that **safely**: the AI writes code fast, and you are responsible for every line that gets merged.
 
 - Coding rules (stack, layout, conventions, Definition of Done, never-do list): **[AGENTS.md](AGENTS.md)**. Read it once fully; your AI tool reads it too.
 - Product plan: [SLIIT-Gavel-Website-Plan.md](Documentation/Planning/SLIIT-Gavel-Website-Plan.md)
@@ -9,7 +9,7 @@ Welcome! This guide is for the developers building the site. Most of us are new 
 
 ## 1. Setup
 
-Install Docker Desktop, Go 1.26+, Node.js 22 and Git, then follow the [README](README.md):
+Install Docker Desktop, Node.js 26 LTS and Git, then follow the [README](README.md):
 
 ```powershell
 git clone https://github.com/dilni2004/SLIIT-Gavel.git
@@ -20,7 +20,7 @@ docker compose up --build
 
 Open http://localhost:5173. You should see **"API and database are up"**. If you don't, check `docker compose logs api` and the README (a port clash can be fixed by copying `.env.example` to `.env` and changing the port).
 
-Recommended editor: VS Code with the **Go** and **oxc** (oxlint) extensions. Turn on format-on-save.
+Recommended editor: VS Code with the **oxc** (oxlint) extension. TypeScript support is built in. Turn on format-on-save.
 
 ## 2. Picking up work
 
@@ -79,7 +79,7 @@ Small commits that each build are better than one giant commit. Never commit `.e
 Run the same checks CI runs, for the part you changed:
 
 ```powershell
-cd api; go test ./...; golangci-lint run; go build ./...; cd ..
+cd api; npm run lint; npm run typecheck; npm test; cd ..
 cd web; npm run lint; npm run typecheck; npm test; npm run build; cd ..
 ```
 
@@ -95,7 +95,7 @@ cd web; npm run lint; npm run typecheck; npm test; npm run build; cd ..
 - [ ] Configurable values are in the settings registry, not constants
 - [ ] Every write records an audit log entry
 - [ ] Super Admin can manage the new entities/settings in the Control Center
-- [ ] OpenAPI spec and generated types updated
+- [ ] Zod request/response schemas written for every new endpoint
 - [ ] New migration (not an edited old one), with a working `Down`
 - [ ] Works at 360 px, 768 px and 1280 px
 - [ ] Knowledge base / decision log / AGENTS.md updated if anything changed
@@ -116,30 +116,30 @@ AI tools produce code that *looks* right. These are the checks that catch what i
 2. **Run it.** Run the tests and click through the feature locally. Don't trust "this should work".
 3. **Authorization.** Does every new endpoint check the session *and* the permission in the backend? Is there a test proving a user *without* the permission gets 403? Can someone approve their own record?
 4. **SQL.** Only parameters, never string-built queries. Does a new query filter out soft-deleted rows? Could it return another user's data?
-5. **Errors.** No ignored errors (`_ = ...`), no `panic`, errors wrapped with context, no internal details sent to the client.
+5. **Errors.** No swallowed errors (empty `catch {}`, promises that aren't awaited), errors thrown with context, no internal details sent to the client.
 6. **Hard-coded values.** Fees, periods, limits, email text belong in settings or templates.
 7. **Invented things.** AI often invents functions, packages, config options or product rules. Check that imported packages are real and free, that called functions exist, and that the behaviour matches the plan/decision log.
 8. **Tests that test nothing.** Check that tests actually assert the behaviour, and that they'd fail if the code were wrong (break it on purpose once).
 9. **Scope creep.** Reject unrelated rewrites, renamed files, or "improvements" nobody asked for. Smaller diffs get better reviews.
 10. **Secrets and personal data.** Nothing sensitive in code, logs, test fixtures or screenshots.
 
-Tips for prompting: point the AI at the Jira issue, the plan section and an existing file to copy ("follow the pattern in `internal/membership`"). Ask it to write the tests first or alongside. Ask "what could go wrong with this?" before accepting.
+Tips for prompting: point the AI at the Jira issue, the plan section and an existing file to copy ("follow the pattern in `src/modules/membership`"). Ask it to write the tests first or alongside. Ask "what could go wrong with this?" before accepting.
 
 ## 7. How to…
 
 Some of the platform pieces below arrive during Phase 0. Until then, the steps show the intended pattern. **The first person to build each piece updates this section and AGENTS.md with the real commands.**
 
 ### …add a backend module
-1. Create `api/internal/<module>/` with `handler.go`, `service.go`, the store (sqlc output) and tests, copying the layout of the reference module.
-2. Add its SQL in `api/db/queries/<module>.sql` and its tables in a new migration.
-3. Wire it in `api/cmd/server/main.go` and mount its routes under `/api/v1/<module>`.
+1. Create `api/src/modules/<module>/` with `routes.ts`, `service.ts`, `store.ts`, `schema.ts` and tests, copying the layout of the reference module.
+2. Define its tables in `schema.ts` and generate a migration (below).
+3. Register its routes in `api/src/platform/http/app.ts` under `/api/v1/<module>`.
 4. Add a matching `web/src/features/<module>/` folder.
 5. Other modules talk to it through an interface or domain event, never its tables.
 
 ### …add a database migration
-1. Create a new file (goose): `goose -dir api/db/migrations create <what_changes> sql`.
-2. Write both `-- +goose Up` and `-- +goose Down`. Follow the table conventions in AGENTS.md (UUID `id`, `created_at`, `updated_at`, `created_by`, `deleted_at`).
-3. Apply locally: `goose -dir api/db/migrations postgres "$env:DATABASE_URL" up`. Test `down` too.
+1. Change the module's Drizzle schema (`schema.ts`). Follow the table conventions in AGENTS.md (UUID `id`, `created_at`, `updated_at`, `created_by`, `deleted_at`).
+2. In `api/`, run `npx drizzle-kit generate --name <what_changes>`. **Read the generated SQL** in `api/db/migrations/` before committing it.
+3. Apply locally: `npx drizzle-kit migrate` (uses `DATABASE_URL`). drizzle-kit doesn't write "down" migrations; to undo a change, write a new migration.
 4. Never edit a migration after it's merged; write a new one.
 
 ### …add a permission

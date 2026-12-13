@@ -1,13 +1,13 @@
 "Issue Id","Issue Type","Summary","Description","Parent","Labels","Priority","Epic Name"
 "1","Epic","Phase 0: Foundations","Repo, CI/CD, auth, ExCo structure, permissions, settings, audit log, notifications, Control Center shell, import framework. Indicative: 8-21 Dec 2026.","","phase-0","Highest","Phase 0: Foundations"
-"101","Story","Set up repo, CI and local environment","As a developer, I want a monorepo with Go API, React web app, CI and Docker Compose, so that everyone can run and test the project the same way.
+"101","Story","Set up repo, CI and local environment","As a developer, I want a monorepo with a Node.js (TypeScript) API, React web app, CI and Docker Compose, so that everyone can run and test the project the same way.
 
 Acceptance criteria:
-- Monorepo has api/ (Go) and web/ (React + TS + Vite) folders
+- Monorepo has api/ (Node + TypeScript) and web/ (React + TS + Vite) folders
 - docker compose up starts Postgres, API and web locally
 - CI runs lint, tests and build on every pull request
 - Pull requests need 1 approval and green CI to merge","1","phase-0","Highest",""
-"102","Story","Write CLAUDE.md, AGENT.md and CONTRIBUTING.md","As a developer new to Go using AI tools, I want clear written rules for humans and AI agents, so that generated code follows the same patterns and quality bar.
+"102","Story","Write CLAUDE.md, AGENT.md and CONTRIBUTING.md","As a developer new to backend work using AI tools, I want clear written rules for humans and AI agents, so that generated code follows the same patterns and quality bar.
 
 Acceptance criteria:
 - CLAUDE.md and AGENT.md cover stack, commands, folder layout, conventions, Definition of Done and never-do rules
