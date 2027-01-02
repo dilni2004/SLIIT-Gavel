@@ -207,6 +207,9 @@ Columns are teams; AVP and Standing Committee rights inside each team follow the
 | Accept membership (verify receipt) | | | | | (view) | | | ✅ | | (view) | (view) | ✅ |
 | See / regenerate the meeting attendance passcode | | | | | ✅ | | | | | | | ✅ |
 | Receive & download the meeting attendance QR code | | | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| See every meeting and its details (view only) | | | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Look up a member: summary (team leader and assistant only) | | | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Look up a member: personal details | | | | | ✅ | | | | | | | ✅ |
 | Meeting logistics checklist, inventory | | | | | | | ✅ | | | (view) | (view) | ✅ |
 | Verify payments, finance ledger | | | | | | | | ✅ | | (view) | (view) | ✅ |
 | Marketing material, public content | | | | | | ✅ | | | | (approve) | (view) | ✅ |
@@ -214,6 +217,10 @@ Columns are teams; AVP and Standing Committee rights inside each team follow the
 | President dashboard | | | | | | | | | | ✅ | ✅ (read-only) | ✅ |
 | Team dashboard (own team) | | | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ (all teams) | ✅ (all teams, read-only) | ✅ |
 | Control Center (config, users, audit) | | | | | | | | | | | | ✅ |
+
+**Looking up a member (decisions 88 and 89).** The summary shows name, phone number, faculty, year, membership status, member since, position, mentor, attendance, meeting parts taken, number of speeches done, awards, past Gavelier of the Month wins and competitions. It leaves out all other personal details (university ID, email, date of birth, address, Instagram, sign-up answers), and also speech feedback, payment slips and running Gavelier points. Those stay with the team that works with them.
+
+**Looking at meetings (decision 90).** The view shows date, time, place, theme, parts, speakers, agenda, the check-in QR code, and for past meetings the number of people and the awards. The attendance passcode stays with Membership.
 
 Every ExCo member is also a Member, so they also get all Member features by switching to their Member user (§3.6).
 
@@ -310,7 +317,7 @@ Every team has its own **dashboard** as the landing screen of its ExCo workspace
 4. **Role assignments**: when assigned a role in a meeting they get a **notification** (in-app + email) and can open the role page: what the role is, what to do, and its **useful artifacts** (guides, scripts, templates, links; §4.5.3).
 
 **💡 Recommendations**
-- **Profile** (name, faculty, year, contact, photo; privacy toggles).
+- **Profile** (name, faculty, year, contact, photo; privacy toggles, except that team leaders and assistants always see the phone number).
 - **Role sign-up requests**: a prospect can volunteer for an open role; Education approves.
 - **Post-meeting feedback** (1-minute form: rating + comment), visible to the Education Committee.
 - **Resource hub**: role guides and how-tos. For CC manual content, store project names, objectives and links only, not copied manual text (Toastmasters copyright).
@@ -398,7 +405,7 @@ All Prospect features, plus:
 - **New members feed**: see who became a member after the Treasurer accepted their receipt, to welcome them and assign a mentor (with Education). No approval step for this team.
 - **Inactive member alerts**: e.g. missed 3 meetings in a row, so the committee can reach out.
 - **Prospect conversion funnel**: registered → attended → submitted receipt → accepted.
-- **Member directory** (ExCo-only; contact info respects privacy toggles).
+- **Member directory** (ExCo-only; what each team sees is in §3.4).
 - **Competition & event participation register** (internal/external): who participated, what they won. Feeds GotM points only (Wall of Glory entries are added manually).
 
 ### 4.7 PR Committee
@@ -596,7 +603,7 @@ Points accrue all month (auto + manual), visible per person only to themselves a
 
 ### 7.3 Privacy (Sri Lanka PDPA, Act No. 9 of 2022)
 - Collect only what's needed; privacy notice on registration; consent checkbox.
-- Members control visibility of phone/email in the directory.
+- Each team's leader and assistant can see a member's phone number; email and other personal details are for Membership only (§3.4).
 - Data export and account deletion requests handled through the Control Center.
 - Retention policy for expired accounts and payment slips (configurable).
 

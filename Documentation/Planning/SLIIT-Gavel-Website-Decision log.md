@@ -89,3 +89,6 @@
 | 85 | 2027-01-02 | In Figma, the design system and the screens are kept apart, and each set of screens has its own labelled frame | User | Same file, separate pages, so screens stay linked to the components |
 | 86 | 2027-01-02 | The faculty list is Faculty of Computing, Faculty of Engineering, Faculty of Humanities & Sciences and SLIIT Business School | User | Used in the sign-up questions; the Membership team can change it later (decision 78) |
 | 87 | 2027-01-02 | In Figma, the committee screens sit under their own "EXCO SCREENS" heading, with one page for each team | User | Adds to decision 85 |
+| 88 | 2027-01-02 | Every team's leader and assistant can look up a member. Only Membership sees personal details, except name, phone number, faculty and year, which they all see | User | Replaces the member's own switch for hiding their phone number |
+| 89 | 2027-01-02 | The rest of what they see is club activity: membership status, position, mentor, attendance, parts, speech count, awards, past Gavelier wins and competitions | Design | User asked us to define it; waiting for review. Feedback, slips and running points are left out |
+| 90 | 2027-01-02 | Every team can see all meetings and their details, as a view | User | Education still makes and changes them; the passcode stays with Membership |
