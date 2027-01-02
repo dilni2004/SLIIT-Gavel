@@ -82,3 +82,8 @@
 | 78 | 2027-01-02 | The Membership team can create, read, update and delete the fields of the member form. The form starts with sample fields | User | Before this only Super Admin could configure it (plan §6.3). Super Admin keeps that access |
 | 79 | 2027-01-02 | Registration asks the club's own questions in six parts, after a notice that says questions are coming. Order: basic information, membership fee, personal information, Gavel journey, skills and growth, fun facts. Gavel journey and fun facts can be skipped | User | Questions: `SLIIT-Gavel-Website-Sign-up questions.md`. Replaces the sample fields in decision 78; the Membership team can still edit them |
 | 80 | 2027-01-02 | The annual membership fee is Rs. 1,200 | User | Starting value. The Treasurer can change it (D19) |
+| 81 | 2027-01-02 | The Treasurer sets and changes the club's bank details. The joining and renewal forms show them | User | Extends D19. Jira GV-33 |
+| 82 | 2027-01-02 | People who answer "Not yet" skip the membership fee part. The "Yes" answer shows the price | User | Adds to decision 79 |
+| 83 | 2027-01-02 | The Instagram question has an "I do not have Instagram" tick box | User | Adds to decision 79 |
+| 84 | 2027-01-02 | The consent at registration also covers photos and quotes in club posts and flyers | User | Before this it covered running meetings and the membership |
+| 85 | 2027-01-02 | In Figma, the design system and the screens are kept apart, and each set of screens has its own labelled frame | User | Same file, separate pages, so screens stay linked to the components |

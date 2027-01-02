@@ -4,6 +4,10 @@ What a person is asked after making an account (university ID, email, password).
 
 `*` means required. Parts 4 and 6 can be skipped; inside them, `*` applies only if the person fills in the part.
 
+## Consent when making the account
+
+"I agree that SLIIT Gavel can use my details to run meetings and my membership, and can use my photos and quotes in club posts and flyers." (decision 84)
+
 ## Notice before the questions
 
 "A few questions first. Next we will ask you a few questions. Please fill them in so we can set up your place."
@@ -15,15 +19,15 @@ What a person is asked after making an account (university ID, email, password).
 3. Email * (filled in from the account)
 4. WhatsApp number *
 5. Would you like to become an official member of the SLIIT Gavel Club? *
-   - Yes! I want to become an official member and access CC speeches, personal mentoring and member-exclusive opportunities.
+   - Yes! I want to become an official member and access CC speeches, personal mentoring and member-exclusive opportunities. The fee is Rs. 1,200 a year. (Shows the fee the Treasurer has set.)
    - Not yet, I'm exploring for now and may decide to become a member later.
 
 ## 2. Membership fee
 
-Shown only to people who answer "Yes" to question 5.
+Shown only to people who answer "Yes" to question 5. "Not yet" skips this part (decision 82).
 
 - Annual membership fee: Rs. 1,200
-- Payment details and instructions (bank details to come from the club)
+- Payment details and instructions (the Treasurer sets the bank details, decision 81)
 - Upload your payment slip or receipt here *
 
 ## 3. Personal information
