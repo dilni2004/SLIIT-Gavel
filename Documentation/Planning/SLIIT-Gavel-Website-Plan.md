@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.6 (draft for review): backend switched from Go to Node.js + TypeScript (decision 60) |
+| **Version** | 0.6 (draft for review): backend is Node.js + TypeScript (decision 60) |
 | **Date** | 2026-12-04 |
 | **Status** | Planning. Remaining open items in §12 and in `SLIIT-Gavel-Website-TODO.md` |
 | **Stack** | React (frontend) · Node.js + TypeScript (backend) · PostgreSQL · free tiers / open source only |
@@ -24,7 +24,7 @@
 
 | # | Decision | Source |
 |---|---|---|
-| D1 | Backend: Node.js + TypeScript (originally Go; switched on 2026-12-07, decision 60). Frontend: React. DB: PostgreSQL | Requirement |
+| D1 | Backend: Node.js + TypeScript (decision 60). Frontend: React. DB: PostgreSQL | Requirement |
 | D2 | No paid services. Free tiers or open source only | Requirement |
 | D3 | Hosting on **free cloud tiers** | Answered |
 | D4 | Notifications via **in-app + email** (no WhatsApp/Telegram in v1) | Answered |
@@ -57,17 +57,17 @@ The full, dated history is in `SLIIT-Gavel-Website-Decision log.md`.
 
 ### 2.1 Backend language: Node.js + TypeScript
 
-The plan originally chose Go. On 2026-12-07 the backend was switched to **Node.js + TypeScript** (decision 60), while the Go code was still only a skeleton.
+The backend is **Node.js + TypeScript** (decision 60).
 
-| Criterion | Go (original choice) | Node + TypeScript (current) |
-|---|---|---|
-| Team familiarity | ⚠️ New to everyone | ✅ Same language as the React app |
-| Shared types with React | ⚠️ Needs code generation | ✅ Shared Zod schemas and types |
-| Fits free-tier RAM (~512 MB) | ✅ ~20–40 MB | ✅ ~60–120 MB, comfortably inside the limit |
-| Cold start after free-tier sleep | ✅ Instant | ⚠️ A few seconds slower, small next to Render's ~1 min wake-up |
-| Type safety | ✅ Strong | ✅ Strong with `strict` TypeScript |
+| Criterion | Node + TypeScript |
+|---|---|
+| Team familiarity | ✅ Same language as the React app |
+| Shared types with React | ✅ Shared Zod schemas and types |
+| Fits free-tier RAM (~512 MB) | ✅ ~60–120 MB, comfortably inside the limit |
+| Cold start after free-tier sleep | ⚠️ A few seconds, small next to Render's ~1 min wake-up |
+| Type safety | ✅ Strong with `strict` TypeScript |
 
-**Why Node now:** one language across the whole repo, types and validation shared between the API and the web app, and a team that already knows JavaScript. The memory and cold-start costs are small on the free tiers we use.
+**Why Node:** one language across the whole repo, types and validation shared between the API and the web app, and a team that already knows JavaScript. The memory and cold-start costs are small on the free tiers we use.
 
 **Keeping it maintainable:** strict TypeScript, Node running the `.ts` files directly (no build step to understand), a small set of well-known libraries (§2.2), and `AGENTS.md`, `CLAUDE.md` and `CONTRIBUTING.md` (§10.4) plus an onboarding guide as Phase 0 deliverables. The team develops with AI assistance, which these files are written to support.
 
