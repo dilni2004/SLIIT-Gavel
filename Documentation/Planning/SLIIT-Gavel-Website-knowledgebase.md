@@ -8,7 +8,7 @@ Reference point for all project information. Updated as work progresses.
 
 ## Stack
 - Frontend: React + TypeScript + Vite, Tailwind + shadcn/ui, TanStack Query/Table, React Hook Form + Zod, Recharts, TipTap
-- Backend: **Node.js 26 LTS + TypeScript** (switched from Go on 2026-12-07, decision 60). Fastify 5, `pg`, pino logs; Node runs the `.ts` files directly (no build step). Planned: Drizzle ORM + drizzle-kit migrations, pg-boss jobs, Zod route schemas (decision 61)
+- Backend: **Node.js 26 LTS + TypeScript** (decision 60). Fastify 5, `pg`, pino logs; Node runs the `.ts` files directly (no build step). Planned: Drizzle ORM + drizzle-kit migrations, pg-boss jobs, Zod route schemas (decision 61)
 - api/ and web/ are separate npm projects for now; `packages/shared` (npm workspaces) comes with the first shared Zod schema (decision 62)
 - Whole repo on Node 26: API, web, CI, Docker images, Cloudflare Pages `NODE_VERSION` (decision 63)
 - Database: PostgreSQL (Neon free plan)
