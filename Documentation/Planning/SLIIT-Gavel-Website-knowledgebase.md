@@ -41,14 +41,16 @@ Reference point for all project information. Updated as work progresses.
 - IPP: read-only access to the President view
 - One ExCo position per person per term
 - Permissions attach at team, tier and position level; Super Admin edits them
+- Super Admin also creates roles, assigns them to users, and builds permission sets down to create/read/update/delete (decision 68)
 
 ## Login model (plan §3.6)
-- ExCo are members: one account, one login
-- Sidebar: "My Gavel" (member view) + "ExCo workspace" (while holding a position) + "Control Center" (Super Admin)
-- No approving/verifying your own records (conflict-of-interest rule)
+- A person (identified by university ID, member or not) has one password and one or more users: Member, an ExCo position, an extra role, Super Admin (decisions 65–67)
+- After the password is checked, they pick which user to log in as; with one user they go straight in
+- Only the active user's area shows: "My Gavel", "ExCo workspace", extra role screens or "Control Center". Switching needs no password
+- No approving/verifying your own records (conflict-of-interest rule, checked per person, not per user)
 
 ## Key domain rules
-- Everyone identifies with their SLIIT student ID
+- Everyone identifies with their university ID (SLIIT student ID for students)
 - Attendance: meeting link + student ID + per-meeting code shown at the venue
 - Becoming a member: prospect submits extra member details + bank receipt; Treasurer acknowledges and accepts. No prerequisites, no Membership Committee approval
 - Renewals use the same receipt + Treasurer acceptance flow

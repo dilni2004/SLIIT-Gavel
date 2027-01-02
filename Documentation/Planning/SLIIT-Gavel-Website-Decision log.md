@@ -66,3 +66,11 @@
 | 62 | 2026-12-13 | `api/` and `web/` stay separate npm projects (each with its own `package-lock.json`); a shared `packages/shared` with npm workspaces is added together with the first shared Zod schema | Node migration | Avoids changing the Cloudflare Pages and Render build setup before there is anything to share |
 | 63 | 2026-12-13 | The whole repo uses Node 26: API, web app, CI, Docker images and Cloudflare Pages (`NODE_VERSION=26`) | Node migration | One Node version for developers to install |
 | 64 | 2026-12-13 | CI job names, including `API (lint, test, build)`, are kept unchanged | Node migration | They are required status checks in branch protection; renaming them would block every PR |
+| 65 | 2027-01-02 | A person is identified by their university ID (the SLIIT student ID for students) and can be a member or not. One person can have one or more users, such as Member, an ExCo position or an extra role | User | Replaces the single-account part of decision 16; extends decision 6 |
+| 66 | 2027-01-02 | Login: university ID (or email) and password, then pick which user to log in as. Only the active user's screens are shown; switching needs no password | User | Replaces the combined member + ExCo view in decision 16. The list of users appears only after the password is checked. GV-12, GV-15 |
+| 67 | 2027-01-02 | Someone with an ExCo position can also hold extra roles. Still one ExCo position per person per term | User | Decision 9 unchanged |
+| 68 | 2027-01-02 | Super Admin creates roles, assigns them to users, and builds permission sets that are configurable down to create, read, update and delete | User | Covers the undecided Additional Roles (decision 36) |
+| 69 | 2027-01-02 | Members can see their own running GotM points during the month | User | Plan §12 question |
+| 70 | 2027-01-02 | Evaluations are written by the assigned evaluator, or by the Education team if the evaluator does not | User | Plan §12 question |
+| 71 | 2027-01-02 | The PR team can edit the Wall of Glory, as well as Super Admin | User | Plan §12 question |
+| 72 | 2027-01-02 | Look: black and white with accent colours, fun but professional | User | Accent colours and fonts still to be confirmed |
