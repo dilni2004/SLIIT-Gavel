@@ -83,7 +83,7 @@ See §12 of the plan.
 
 ## Membership & finance
 - Membership period: 12 months from payment + grace period; Membership team configures both
-- Fees defined by the Treasurer
+- Fees and the club's bank details set by the Treasurer (decision 81); the joining and renewal forms show them
 - Treasurer tracks recurring payments (e.g. domain renewal) with due dates and reminders
 - ExCo access continues if their membership lapses (no warning)
 

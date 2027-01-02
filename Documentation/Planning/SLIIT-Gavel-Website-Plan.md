@@ -42,7 +42,7 @@
 | D16 | Super Admin is a capability **tied to a member's account** (currently the project lead and Sawanya; max 4) | Answered |
 | D17 | ExCo positions assigned by **Super Admin and the President** | Answered |
 | D18 | Membership period: **12 months from payment**, with a grace period; both configurable **by the Membership team** | Answered |
-| D19 | Fee amounts are **defined by the Treasurer** | Answered |
+| D19 | Fee amounts and the club's **bank details** are **set by the Treasurer** (decision 81) | Answered |
 | D20 | GotM: **only members** are eligible (ExCo included, prospects not); repeat wins allowed; **ties decided by the Membership lead** | Answered |
 | D21 | Role players are **shown on the public notices page** | Answered |
 | D22 | CC evaluations are **free text** | Answered |
@@ -418,7 +418,7 @@ All Prospect features, plus:
 
 **Your requirements**
 1. **Membership payment tracking**: list of payments (member, amount, period, bank slip), **verify/reject** with reason, totals, outstanding list.
-2. **Membership fees**: the Treasurer **defines the fee amounts** in their own view (D19); the "Become a member" and renewal forms show the current fee.
+2. **Membership fees and bank details**: the Treasurer **sets the fee amounts and the club's bank details** (bank, branch, account name, account number, payment reference) in their own view (D19, decision 81); the "Become a member" and renewal forms show the current ones. If no bank details are set, the forms say so and do not ask for payment. Every change is audit-logged.
 3. **Recurring payments**: the club's repeating costs (e.g. **domain renewal**, hosting add-ons, subscriptions, venue hire). Each has a name, payee, amount, frequency (monthly / yearly / custom), **next due date** and reminder offsets. The Treasurer gets reminders before it's due (in-app + email, and on the Treasurer dashboard); marking one as paid records the expense (with receipt) and rolls the due date forward.
 
 **💡 Recommendations (answering "other budget tracking?")**
@@ -526,6 +526,7 @@ All Prospect features, plus:
 
 **Finance**
 - `fee_schedules` (amount, applies_to: join/renew, effective_from, set_by)
+- `bank_details` (bank, branch, account_name, account_number, payment_reference, effective_from, set_by)
 - `recurring_payments` (name, payee, amount, frequency, next_due_date, reminder_offsets, active), `recurring_payment_runs` (recurring_payment_id, due_date, paid_at, ledger_entry_id)
 - `ledger_entries`, `budgets`, `budget_lines`, `reimbursement_claims`, `sponsors`
 
@@ -561,7 +562,7 @@ All Prospect features, plus:
 6. Manual corrections by the Membership Committee require a reason (audit-logged).
 
 ### 6.3 Prospect → member
-1. At registration the person answers the sign-up questions (decision 79; fields configurable by the Membership team and Super Admin). If they pick "official member", they pay by bank transfer and upload the receipt in part 2 → status `Pending verification`. If they pick "not yet", they stay a Prospect and can click **Become a member** later to pay and upload the receipt.
+1. At registration the person answers the sign-up questions (decision 79; fields configurable by the Membership team and Super Admin). If they pick "official member", they pay by bank transfer and upload the receipt in part 2 → status `Pending verification`. The "official member" answer shows the fee. If they pick "not yet", they skip part 2, stay a Prospect and can click **Become a member** later to pay and upload the receipt.
 2. Treasurer gets a task (in-app + email) → checks the receipt against the bank statement → **accepts** or **rejects with a reason**.
 3. **Accepted** → system creates a `membership_period` (dates from settings) → status `Active` → welcome email → Member features unlock → Membership and Education teams are notified (welcome + mentor assignment).
 4. **Rejected** → prospect sees the reason and can upload a corrected receipt.
@@ -710,7 +711,7 @@ If time runs short, Phases 6–7 move after launch; Phases 0–4 are the minimum
 - **Control Center**: content manager for every section, Wall of Glory editor.
 
 ### Phase 2: Prospects & membership
-- Prospect profile, "Become a member" form (details + receipt upload), Treasurer fee definition + accept/reject, 12-month membership periods, renewal reminders, grace/expiry, Membership team's period/grace/reminder settings and member form editor (add, change, remove fields).
+- Prospect profile, "Become a member" form (details + receipt upload), Treasurer fee and bank details + accept/reject, 12-month membership periods, renewal reminders, grace/expiry, Membership team's period/grace/reminder settings and member form editor (add, change, remove fields).
 - **Spreadsheet import**: existing members and membership periods (accounts get a "claim your account" email to set a password).
 - **Control Center**: member details form fields, manual status overrides, Super Admin cap.
 
