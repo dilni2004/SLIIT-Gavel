@@ -34,7 +34,11 @@ Shown only to people who answer "Yes" to question 5. "Not yet" skips this part (
 
 1. Date of birth *
 2. Address *
-3. Faculty * (list to come from the club)
+3. Faculty *: pick one (decision 86)
+   - Faculty of Computing
+   - Faculty of Engineering
+   - Faculty of Humanities & Sciences
+   - SLIIT Business School
 4. Year and semester *: Y1S1, Y1S2, Y2S1, Y2S2, Y3S1, Y3S2, Y4S1, Y4S2
 5. Student registration number * (filled in from the account; the same as the university ID)
 6. Personal Instagram account name *, or tick "I do not have Instagram". Used to tag people on IG stories.

@@ -87,3 +87,5 @@
 | 83 | 2027-01-02 | The Instagram question has an "I do not have Instagram" tick box | User | Adds to decision 79 |
 | 84 | 2027-01-02 | The consent at registration also covers photos and quotes in club posts and flyers | User | Before this it covered running meetings and the membership |
 | 85 | 2027-01-02 | In Figma, the design system and the screens are kept apart, and each set of screens has its own labelled frame | User | Same file, separate pages, so screens stay linked to the components |
+| 86 | 2027-01-02 | The faculty list is Faculty of Computing, Faculty of Engineering, Faculty of Humanities & Sciences and SLIIT Business School | User | Used in the sign-up questions; the Membership team can change it later (decision 78) |
+| 87 | 2027-01-02 | In Figma, the committee screens sit under their own "EXCO SCREENS" heading, with one page for each team | User | Adds to decision 85 |
