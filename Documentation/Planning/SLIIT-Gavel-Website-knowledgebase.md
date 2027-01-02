@@ -8,7 +8,9 @@ Reference point for all project information. Updated as work progresses.
 
 ## Stack
 - Frontend: React + TypeScript + Vite, Tailwind + shadcn/ui, TanStack Query/Table, React Hook Form + Zod, Recharts, TipTap
-- Backend: Go (chi, pgx, sqlc, goose, river job queue, OpenAPI + oapi-codegen)
+- Backend: **Node.js 26 LTS + TypeScript** (switched from Go on 2026-12-07, decision 60). Fastify 5, `pg`, pino logs; Node runs the `.ts` files directly (no build step). Planned: Drizzle ORM + drizzle-kit migrations, pg-boss jobs, Zod route schemas (decision 61)
+- api/ and web/ are separate npm projects for now; `packages/shared` (npm workspaces) comes with the first shared Zod schema (decision 62)
+- Whole repo on Node 26: API, web, CI, Docker images, Cloudflare Pages `NODE_VERSION` (decision 63)
 - Database: PostgreSQL (Neon free plan)
 - Hosting: Cloudflare Pages (web + /api proxy), Render free web service (API), Neon (DB)
 - Storage: Cloudinary free tier. Email: Brevo HTTP API (fallback Gmail SMTP)
@@ -74,7 +76,7 @@ See §12 of the plan.
 
 ## Team & timeline
 - Super Admins: project lead + Sawanya (max 4); Super Admin is a flag on a member account
-- Developers: 3-4, beginners in Go, AI-assisted; rules in `AGENTS.md` (single source; `CLAUDE.md` imports it), human workflow in `CONTRIBUTING.md` (decision 52)
+- Developers: 3-4, AI-assisted (backend now Node/TypeScript); rules in `AGENTS.md` (single source; `CLAUDE.md` imports it), human workflow in `CONTRIBUTING.md` (decision 52)
 - Target: core site around end of February 2027. Phase order: 0 Foundations, 1 Landing, 2 Membership, 3 Meetings, 4 GotM, 5 Education, 6 Secretary/Treasurer/PR, 7 President (6-7 may slip to March)
 
 ## Membership & finance

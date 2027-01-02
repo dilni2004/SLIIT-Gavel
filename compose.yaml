@@ -1,4 +1,4 @@
-# Local development stack: Postgres + Go API + React web (plan §10.1).
+# Local development stack: Postgres + Node API + React web (plan §10.1).
 #   docker compose up --build
 # Web:  http://localhost:5173
 # API:  http://localhost:8080/healthz

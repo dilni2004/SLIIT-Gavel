@@ -8,7 +8,7 @@ Browser ──► Cloudflare Pages: https://<project>.pages.dev
               │  /api/* and /healthz ──► Pages Function proxy (web/functions, web/proxy)
               │        adds X-Proxy-Secret + X-Client-IP
               ▼
-           Render free web service (Go API, Docker, Singapore) ──► Neon Postgres (Singapore)
+           Render free web service (Node API, Docker, Singapore) ──► Neon Postgres (Singapore)
 cron-job.org ──► https://<service>.onrender.com/livez (keep-warm, active hours)
 ```
 
@@ -33,7 +33,7 @@ Do the steps in this order; each one needs a value from the previous one.
 1. Sign up at https://neon.com (free plan, no card).
 2. Create a project `sliit-gavel`, Postgres 17, region **AWS Asia Pacific (Singapore)**.
 3. Dashboard → **Connect** → turn **Connection pooling off** and copy the **direct** connection string. It looks like `postgresql://<user>:<password>@ep-xxxx.ap-southeast-1.aws.neon.tech/neondb?sslmode=require`.
-   *Why direct, not pooled:* the pooled endpoint doesn't support LISTEN/NOTIFY or session advisory locks, which the planned `river` job queue and `goose` migrations need. With a single small API instance (max 5 connections) we don't need the pooler.
+   *Why direct, not pooled:* the pooled endpoint runs PgBouncer in transaction mode, which drops session features (LISTEN/NOTIFY, session advisory locks, session settings) that job queues and migration tools can rely on. With a single small API instance (max 5 connections) we don't need the pooler, so we avoid those limits entirely (decisions 55 and 61).
 4. Keep the string somewhere safe (a password manager). **Never commit it.**
 
 ### 2. Render (API)
@@ -63,7 +63,7 @@ Do the steps in this order; each one needs a value from the previous one.
 
    | Name | Value | Type |
    |---|---|---|
-   | `NODE_VERSION` | `22` | Text |
+   | `NODE_VERSION` | `26` | Text |
    | `API_ORIGIN` | `https://<service>.onrender.com` | Text |
    | `PROXY_SECRET` | the value copied from Render | **Secret (encrypt)** |
 

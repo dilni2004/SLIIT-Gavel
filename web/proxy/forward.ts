@@ -1,4 +1,4 @@
-// Forwards a request from the Cloudflare Pages site to the Go API on Render.
+// Forwards a request from the Cloudflare Pages site to the Node.js API on Render.
 //
 // Why a proxy: the browser only ever talks to the Pages domain, so the API's
 // session cookies are first-party (same origin) and no CORS is needed (plan §2.2).

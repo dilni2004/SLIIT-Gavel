@@ -1,14 +1,19 @@
-# Build stage
-FROM golang:1.26-alpine AS build
-WORKDIR /src
-COPY go.mod go.sum ./
-RUN go mod download
-COPY . .
-RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
+# API image for Render's free 512 MB instance (and Docker Compose locally).
+# Node 26 runs the TypeScript files directly (type stripping), so there is no build step.
 
-# Runtime stage: tiny static image, suits Render's free 512 MB instance
-FROM gcr.io/distroless/static-debian12:nonroot
-COPY --from=build /out/server /server
+# Install production dependencies only (no TypeScript, Vitest or oxlint in the image).
+FROM node:26-alpine AS deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+
+FROM node:26-alpine
+ENV NODE_ENV=production
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY package.json ./
+COPY src ./src
 EXPOSE 8080
-USER nonroot:nonroot
-ENTRYPOINT ["/server"]
+# The official image's unprivileged user; never run as root.
+USER node
+CMD ["node", "src/server.ts"]
