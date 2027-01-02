@@ -80,3 +80,5 @@
 | 76 | 2027-01-02 | The website keeps its own colours, fonts and logo | User | The Toastmasters Brand Manual asks Gavel Clubs to use its fonts and colours and no custom logo (p. 40). Known, and chosen anyway |
 | 77 | 2027-01-02 | ExCo and Super Admin screens look professional, like an admin tool. Public pages stay playful | User | Extends decision 73 |
 | 78 | 2027-01-02 | The Membership team can create, read, update and delete the fields of the member form. The form starts with sample fields | User | Before this only Super Admin could configure it (plan §6.3). Super Admin keeps that access |
+| 79 | 2027-01-02 | Registration asks the club's own questions in six parts, after a notice that says questions are coming. Order: basic information, membership fee, personal information, Gavel journey, skills and growth, fun facts. Gavel journey and fun facts can be skipped | User | Questions: `SLIIT-Gavel-Website-Sign-up questions.md`. Replaces the sample fields in decision 78; the Membership team can still edit them |
+| 80 | 2027-01-02 | The annual membership fee is Rs. 1,200 | User | Starting value. The Treasurer can change it (D19) |

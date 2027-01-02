@@ -306,7 +306,7 @@ Every team has its own **dashboard** as the landing screen of its ExCo workspace
 **Your requirements**
 1. **Notices** for upcoming meetings.
 2. **Attendance**: own attendance history; log attendance via the meeting link.
-3. **Become a member**: one form with the extra member details + the bank receipt upload. No prerequisites (no minimum meetings or roles). The Treasurer acknowledges and accepts it (§6.3).
+3. **Become a member**: pay and upload the bank receipt. The member details come from the sign-up questions (decision 79), so a prospect is not asked twice. No prerequisites (no minimum meetings or roles). The Treasurer acknowledges and accepts it (§6.3).
 4. **Role assignments**: when assigned a role in a meeting they get a **notification** (in-app + email) and can open the role page: what the role is, what to do, and its **useful artifacts** (guides, scripts, templates, links; §4.5.3).
 
 **💡 Recommendations**
@@ -561,7 +561,7 @@ All Prospect features, plus:
 6. Manual corrections by the Membership Committee require a reason (audit-logged).
 
 ### 6.3 Prospect → member
-1. Prospect clicks **Become a member** → fills in the extra member details (fields configurable by the Membership team and Super Admin) → pays by bank transfer → uploads the receipt → status `Pending verification`.
+1. At registration the person answers the sign-up questions (decision 79; fields configurable by the Membership team and Super Admin). If they pick "official member", they pay by bank transfer and upload the receipt in part 2 → status `Pending verification`. If they pick "not yet", they stay a Prospect and can click **Become a member** later to pay and upload the receipt.
 2. Treasurer gets a task (in-app + email) → checks the receipt against the bank statement → **accepts** or **rejects with a reason**.
 3. **Accepted** → system creates a `membership_period` (dates from settings) → status `Active` → welcome email → Member features unlock → Membership and Education teams are notified (welcome + mentor assignment).
 4. **Rejected** → prospect sees the reason and can upload a corrected receipt.

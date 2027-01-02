@@ -7,7 +7,7 @@ How the SLIIT Gavel website looks and behaves. The style is "minimal playful": b
 | [design-tokens.json](design-tokens.json) | Colours (light and dark), text, space, corners, shadows and motion, in the W3C design token format |
 | [tokens.css](tokens.css) | The same tokens as CSS variables |
 | [component-descriptions.md](component-descriptions.md) | 46 components: parts, variants, states, accessibility, screen sizes, do and don't |
-| [Figma file](https://www.figma.com/design/ejBnf2rayRfhBBkUEqPTq5/SLIIT-Gavel-Website) | A small copy for trying out screens: the tokens, the main components, the public pages, and log in and register |
+| [Figma file](https://www.figma.com/design/ejBnf2rayRfhBBkUEqPTq5/SLIIT-Gavel-Website) | A small copy for trying out screens: the tokens, the main components, the public pages, log in and register, and the sign-up questions |
 
 **These files win.** If Figma and this folder differ, change it here first, then update Figma.
 
