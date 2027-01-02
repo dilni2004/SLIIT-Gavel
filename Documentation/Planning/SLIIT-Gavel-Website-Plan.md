@@ -392,7 +392,7 @@ All Prospect features, plus:
 5. **Running meeting attendance**: the Membership team is the only team that sees each meeting's **attendance passcode**. They announce/display it at the meeting, can **regenerate** it, and mark manual attendance with a reason.
 6. **Awards per meeting** (Best Speaker, Best Evaluator, Best Table Topics, Best Role Player): recorded by the Membership team after each meeting and fed **automatically** into GotM points. Award types are configurable.
 
-**Super Admin controls**: point rules and values, eligibility rules, month unlock (audit-logged), award types, member details form fields, plus everything the Membership team configures (period length, grace, reminders).
+**Super Admin controls**: point rules and values, eligibility rules, month unlock (audit-logged), award types, plus everything the Membership team configures (member details form fields, period length, grace, reminders).
 
 **💡 Recommendations**
 - **New members feed**: see who became a member after the Treasurer accepted their receipt, to welcome them and assign a mentor (with Education). No approval step for this team.
@@ -561,7 +561,7 @@ All Prospect features, plus:
 6. Manual corrections by the Membership Committee require a reason (audit-logged).
 
 ### 6.3 Prospect → member
-1. Prospect clicks **Become a member** → fills in the extra member details (fields configurable by Super Admin) → pays by bank transfer → uploads the receipt → status `Pending verification`.
+1. Prospect clicks **Become a member** → fills in the extra member details (fields configurable by the Membership team and Super Admin) → pays by bank transfer → uploads the receipt → status `Pending verification`.
 2. Treasurer gets a task (in-app + email) → checks the receipt against the bank statement → **accepts** or **rejects with a reason**.
 3. **Accepted** → system creates a `membership_period` (dates from settings) → status `Active` → welcome email → Member features unlock → Membership and Education teams are notified (welcome + mentor assignment).
 4. **Rejected** → prospect sees the reason and can upload a corrected receipt.
@@ -710,7 +710,7 @@ If time runs short, Phases 6–7 move after launch; Phases 0–4 are the minimum
 - **Control Center**: content manager for every section, Wall of Glory editor.
 
 ### Phase 2: Prospects & membership
-- Prospect profile, "Become a member" form (details + receipt upload), Treasurer fee definition + accept/reject, 12-month membership periods, renewal reminders, grace/expiry, Membership team's period/grace/reminder settings.
+- Prospect profile, "Become a member" form (details + receipt upload), Treasurer fee definition + accept/reject, 12-month membership periods, renewal reminders, grace/expiry, Membership team's period/grace/reminder settings and member form editor (add, change, remove fields).
 - **Spreadsheet import**: existing members and membership periods (accounts get a "claim your account" email to set a password).
 - **Control Center**: member details form fields, manual status overrides, Super Admin cap.
 
