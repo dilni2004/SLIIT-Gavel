@@ -73,4 +73,7 @@
 | 69 | 2027-01-02 | Members can see their own running GotM points during the month | User | Plan §12 question |
 | 70 | 2027-01-02 | Evaluations are written by the assigned evaluator, or by the Education team if the evaluator does not | User | Plan §12 question |
 | 71 | 2027-01-02 | The PR team can edit the Wall of Glory, as well as Super Admin | User | Plan §12 question |
-| 72 | 2027-01-02 | Look: black and white with accent colours, fun but professional | User | Accent colours and fonts still to be confirmed |
+| 72 | 2027-01-02 | Look: black and white with accent colours, fun but professional | User | Accent colours and fonts: decision 73 |
+| 73 | 2027-01-02 | Design style is "minimal playful": black primary, violet `#5B3DF5` secondary, marigold `#FFC53D` and coral `#F2545B` accents; Bricolage Grotesque headings and Inter text; rounded and soft; dark mode follows the device plus a switch; English only. Playful on public pages, calm on forms and money | User | Completes decision 72 |
+| 74 | 2027-01-02 | Front page opens with a curtain onto a stage with a spotlight, works on phones, and uses free Streamline Pixel icons with a visible credit link | User | The icons are CC BY 4.0, so the credit is required |
+| 75 | 2027-01-02 | The design system lives in the repo (`Documentation/Design/`). Figma holds a small copy: tokens, main components and the front page. If they differ, the repo wins | User | One place to trust; Figma is for trying out screens |
