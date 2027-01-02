@@ -1,13 +1,13 @@
 # Design system
 
-How the SLIIT Gavel website looks and behaves. The style is "minimal playful": black and white first, with violet, marigold and coral as accents. Public pages can be playful. Forms, money and attendance stay calm.
+How the SLIIT Gavel website looks and behaves. The style is "minimal playful": black and white first, with violet, marigold and coral as accents. Public pages can be playful. Forms, money and attendance stay calm. ExCo and Super Admin screens look professional, like an admin tool: no characters, no curtain, accents only for status.
 
 | File | What it is |
 |---|---|
 | [design-tokens.json](design-tokens.json) | Colours (light and dark), text, space, corners, shadows and motion, in the W3C design token format |
 | [tokens.css](tokens.css) | The same tokens as CSS variables |
 | [component-descriptions.md](component-descriptions.md) | 46 components: parts, variants, states, accessibility, screen sizes, do and don't |
-| [Figma file](https://www.figma.com/design/ejBnf2rayRfhBBkUEqPTq5/SLIIT-Gavel-Website) | A small copy for trying out screens: the tokens, the main components and the front page |
+| [Figma file](https://www.figma.com/design/ejBnf2rayRfhBBkUEqPTq5/SLIIT-Gavel-Website) | A small copy for trying out screens: the tokens, the main components, the public pages, log in and register, and the sign-up questions |
 
 **These files win.** If Figma and this folder differ, change it here first, then update Figma.
 

@@ -52,7 +52,7 @@ Reference point for all project information. Updated as work progresses.
 ## Key domain rules
 - Everyone identifies with their university ID (SLIIT student ID for students)
 - Attendance: meeting link + student ID + per-meeting code shown at the venue
-- Becoming a member: prospect submits extra member details + bank receipt; Treasurer acknowledges and accepts. No prerequisites, no Membership Committee approval
+- Becoming a member: answer the sign-up questions when registering (decision 79, fields managed by the Membership team), pick "official member" and upload the bank receipt (Rs. 1,200 a year), or do it later; Treasurer acknowledges and accepts. No prerequisites, no Membership Committee approval
 - Renewals use the same receipt + Treasurer acceptance flow
 - CC tracker = classic 10-project Competent Communicator manual
 - Member "marks" = Gavelier of the Month points
