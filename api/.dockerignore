@@ -1,5 +1,4 @@
-*.exe
-*.test
-*.out
+node_modules
+coverage
 .env
-tmp/
+**/*.test.ts

@@ -1,12 +1,12 @@
 # Dependency scanning and update PRs (plan §7.1).
 version: 2
 updates:
-  - package-ecosystem: gomod
+  - package-ecosystem: npm
     directory: /api
     schedule:
       interval: weekly
     groups:
-      go-deps:
+      api-deps:
         patterns: ["*"]
 
   - package-ecosystem: npm
