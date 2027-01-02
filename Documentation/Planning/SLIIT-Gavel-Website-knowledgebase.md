@@ -39,6 +39,8 @@ Reference point for all project information. Updated as work progresses.
 - Hierarchical teams: Lead/VP → Assistant VP → Standing Committee. Lead tier required; AVP and Standing Committee optional per team, configurable per term
 - Teams: Membership, Education, PR, Sergeant-at-Arms, Secretary, Treasurer, Additional Roles, President, Immediate Past President (IPP)
 - IPP: read-only access to the President view
+- Every team's leader and assistant can look up a member: name, phone, faculty, year, attendance, and club activity. Other personal details are for Membership only (plan §3.4)
+- Every team can see all meetings and their details, view only (plan §3.4)
 - One ExCo position per person per term
 - Permissions attach at team, tier and position level; Super Admin edits them
 - Super Admin also creates roles, assigns them to users, and builds permission sets down to create/read/update/delete (decision 68)
