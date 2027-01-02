@@ -119,10 +119,10 @@ The backend is **Node.js + TypeScript** (decision 60).
 | Principal | Who | How they get it |
 |---|---|---|
 | **Public** | Anyone on the internet | No login |
-| **Prospect** | Registered, not (yet) a paid member | Self-registers with student ID + email |
+| **Prospect** | Registered, not (yet) a paid member | Self-registers with university ID + email |
 | **Member** | Paid, active membership period | Membership approved + payment verified |
-| **ExCo** | Member holding an ExCo **position** for the current term (always also a Member; see §3.6) | Assigned by Super Admin or the President |
-| **Super Admin** | A **member** with Super Admin rights on the same account (not a separate login). Today: the project lead and Sawanya; maximum 4 (configurable cap) | Granted by another Super Admin only; independent of ExCo positions and terms |
+| **ExCo** | Member holding an ExCo **position** for the current term (the same person also has a Member user; see §3.6) | Assigned by Super Admin or the President |
+| **Super Admin** | A **member** with a Super Admin user under the same login. Today: the project lead and Sawanya; maximum 4 (configurable cap) | Granted by another Super Admin only; independent of ExCo positions and terms |
 
 Membership status is a state machine: `Prospect → Pending verification → Active → Grace → Expired` (plus `Rejected → back to Prospect` if the Treasurer rejects the receipt). There are **no prerequisites** to become a member: a prospect only submits the extra member details, pays, and uploads the receipt. An expired member keeps the account and history but drops back to prospect-level access (configurable).
 
@@ -188,7 +188,7 @@ Which optional tiers exist in a term is configured by the Super Admin in the org
 - **Base role permission sets**: Prospect, Member.
 - **Tier and position permission sets**: permissions are attached at three levels, from general to specific: **team** (everyone in the team), **tier** (e.g. all VPs, all Standing Committee members of that team) and **individual position** (overrides). **Super Admin can edit these mappings** in the Control Center, so if the Secretary should also create meetings next year, nobody has to change code.
 - **Effective permissions** = base role (Member) ∪ team set ∪ tier set ∪ position overrides, for the current term. The frontend reads `/me/permissions` to build menus. **The backend enforces every permission**; the frontend only hides things.
-- **Super Admin** = a flag on a member's account giving wildcard `*` + Control Center + "View as" (read-only impersonation of any role, audit-logged). The Super Admin still has their normal My Gavel view and any ExCo position they hold, all in one login.
+- **Super Admin** = a user on a member's login giving wildcard `*` + Control Center + "View as" (read-only impersonation of any role, audit-logged). The same person keeps their Member user and any ExCo user, and switches between them (§3.6).
 
 ### 3.4 Access matrix (default for team leads, editable by Super Admin)
 
@@ -215,7 +215,7 @@ Columns are teams; AVP and Standing Committee rights inside each team follow the
 | Team dashboard (own team) | | | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ (all teams) | ✅ (all teams, read-only) | ✅ |
 | Control Center (config, users, audit) | | | | | | | | | | | | ✅ |
 
-Every ExCo member is also a Member, so they also get all Member features in the same login (§3.6).
+Every ExCo member is also a Member, so they also get all Member features by switching to their Member user (§3.6).
 
 ### 3.5 Super Admin "Control Center"
 
@@ -233,17 +233,21 @@ A dedicated area (`/control`) that grows with each feature. Its fixed parts (bui
 10. **Data tools**: CSV export for every module, soft-delete recovery ("trash"), backup status.
 11. **View as**: preview the site as any role or user (read-only).
 
-### 3.6 One login: Member view + ExCo view together
+### 3.6 One person, several users
 
-ExCo members are members. They have **one account and one login**, with no separate ExCo account and no role switching.
+A **person** is identified by their university ID and has one password. A **user** is what they log in as: Member, an ExCo position, an extra role or Super Admin. One person can have several users, and a person can be a member or not (decisions 65–67).
 
-- **Navigation** has two clearly separated areas in the same sidebar:
+- **Logging in**: university ID (or email) + password, then pick a user. The list appears only after the password is checked. Someone with one user goes straight in.
+- **Switching** user from the menu needs no password.
+
+- **Navigation** shows only the active user's area:
   - **"My Gavel"** (personal): my notices, my roles and briefs, my attendance, my CC tracker and evaluations, my mentor, my GotM points, my membership and renewal. Identical to what any member sees.
-  - **"ExCo workspace"** (only shown while holding a position): my team workspace (e.g. Membership), team task board, the module screens my tier allows, and, for the President/IPP, the President view.
-  - Super Admins additionally see **"Control Center"**.
-- **Home dashboard** combines both: personal items (e.g. "You're Timer on Friday – see the role artifacts") above team items (e.g. "3 payment slips waiting").
-- **Conflict of interest**: an ExCo member can't approve or verify their own records, e.g. a Treasurer can't verify their own payment slip, an Education member can't release an evaluation of their own speech, a Membership member can't award themselves manual GotM points. These go to another member of the team or to the lead (and, for leads, to the President). Enforced in the backend.
-- **When the term ends**, ExCo permissions drop automatically on the term end date; the member view is untouched. Past positions stay on the profile ("VP Membership 2026/27").
+  - **"ExCo workspace"** (ExCo user, only while holding a position): my team workspace (e.g. Membership), team task board, the module screens my tier allows, and, for the President/IPP, the President view.
+  - **Extra role screens** (extra role user): whatever its permission sets allow.
+  - **"Control Center"** (Super Admin user).
+- **Home dashboard** shows the active user's items. The user switcher shows how many things are waiting for each other user.
+- **Conflict of interest**: an ExCo member can't approve or verify their own records, e.g. a Treasurer can't verify their own payment slip, an Education member can't release an evaluation of their own speech, a Membership member can't award themselves manual GotM points. The check compares people, not users, so switching users can't get around it. These go to another member of the team or to the lead (and, for leads, to the President). Enforced in the backend.
+- **When the term ends**, the ExCo user ends automatically on the term end date; the Member user is untouched. Past positions stay on the profile ("VP Membership 2026/27").
 - **If an ExCo member's membership lapses**: ExCo access continues for the term, with no warning (D24).
 
 ### 3.7 Team dashboards
@@ -811,10 +815,7 @@ Answered items are now in §1 and the decision log. Still open (also tracked in 
 
 1. **Additional Roles**: which additional roles exist and what each one does (not decided yet).
 2. **Domain**: you have one; its details (name, registrar, renewal date) are to be defined later. Needed for Phase 0 deployment and as the first recurring payment.
-3. **Evaluations**: who can write them: only the assigned evaluator, or the Education team on their behalf?
-4. **Own GotM points during the month**: should members see their own running points (current plan), or only after the winner is announced?
-5. **Wall of Glory editors**: which positions besides Super Admin should be allowed to add entries?
-6. **Spreadsheets**: copies (or anonymised samples) of the current spreadsheets, to define the import mappings.
+3. **Spreadsheets**: copies (or anonymised samples) of the current spreadsheets, to define the import mappings.
 
 ---
 

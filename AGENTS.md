@@ -170,9 +170,10 @@ async function verifyPayment(deps: Deps, actor: User, paymentId: string): Promis
 
 ## Domain rules that code must respect
 
-- Everyone is identified by their **SLIIT student ID** (unique), including prospects.
-- **One ExCo position per person per term.** ExCo members are also members: one account, one login.
-- **Conflict of interest:** no one approves or verifies their own records (payments, evaluations, manual points…).
+- Every person is identified by their **university ID** (unique; the SLIIT student ID for students), including prospects.
+- **One ExCo position per person per term.** Extra roles (e.g. Webmaster) can be held as well (decision 67).
+- **One person, one or more users** (decisions 65–66): a person logs in once, then picks the user to act as (Member, an ExCo position, an extra role). Permissions come from the active user only and never carry over between users.
+- **Conflict of interest:** no one approves or verifies their own records (payments, evaluations, manual points…). Compare the **person**, not the user, so switching users can't get around it.
 - ExCo permissions come from team + tier + position for the **current term** and drop when the term ends.
 - The attendance **passcode is visible only to the Membership team** (and Super Admins).
 - **Gavelier of the Month** results are hidden from everyone except the Membership team until they send it out. The Wall of Glory is never updated automatically.

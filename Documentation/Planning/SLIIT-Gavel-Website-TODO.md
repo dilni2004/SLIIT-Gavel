@@ -6,11 +6,12 @@ Open items to resolve. Tick them off and move the answer into the plan and the d
 - [ ] **Define the domain**: name, registrar, renewal date and cost. Needed for Phase 0 deployment, and it becomes the Treasurer's first recurring payment.
 - [ ] **Decide the Additional Roles**: which ones exist and what each one does.
 - [ ] **Share the existing spreadsheets** (members, attendance, roles, CC progress, GotM history), or anonymised samples, so the import mappings can be defined before Phase 2.
+- [ ] **Design the club logo and any brand artwork.** Until then the site uses the general Gavel Clubs badge.
 
 ## Questions still open (plan §12)
-- [ ] Evaluations: written only by the assigned evaluator, or by the Education team on their behalf?
-- [ ] Should members see their own running GotM points during the month, or only after the winner is announced?
-- [ ] Which positions besides Super Admin can add Wall of Glory entries?
+- [x] Evaluations: the assigned evaluator, or the Education team if the evaluator doesn't (decision 70)
+- [x] Members see their own running GotM points during the month (decision 69)
+- [x] The PR team can edit the Wall of Glory as well as Super Admin (decision 71)
 - [x] AI-docs filename: `AGENTS.md` (decision 52)
 
 ## Phase 0 setup
