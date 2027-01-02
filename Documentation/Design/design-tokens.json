@@ -1,0 +1,1124 @@
+{
+  "$description": "SLIIT Gavel Club design tokens, W3C Design Tokens format. Generated with tokens.css from one source.",
+  "palette": {
+    "neutral": {
+      "50": {
+        "$value": "#F7F7F5",
+        "$type": "color"
+      },
+      "100": {
+        "$value": "#EBEBE8",
+        "$type": "color"
+      },
+      "200": {
+        "$value": "#DEDEDA",
+        "$type": "color"
+      },
+      "300": {
+        "$value": "#BFBFBB",
+        "$type": "color"
+      },
+      "400": {
+        "$value": "#8C8C8C",
+        "$type": "color"
+      },
+      "500": {
+        "$value": "#767676",
+        "$type": "color"
+      },
+      "600": {
+        "$value": "#5F5F5F",
+        "$type": "color"
+      },
+      "700": {
+        "$value": "#3A3A3A",
+        "$type": "color"
+      },
+      "800": {
+        "$value": "#262626",
+        "$type": "color"
+      },
+      "900": {
+        "$value": "#141414",
+        "$type": "color"
+      }
+    },
+    "violet": {
+      "50": {
+        "$value": "#F2EFFE",
+        "$type": "color"
+      },
+      "100": {
+        "$value": "#E5E0FD",
+        "$type": "color"
+      },
+      "200": {
+        "$value": "#C7BDFC",
+        "$type": "color"
+      },
+      "300": {
+        "$value": "#A392F9",
+        "$type": "color"
+      },
+      "400": {
+        "$value": "#7F68F7",
+        "$type": "color"
+      },
+      "500": {
+        "$value": "#5B3DF5",
+        "$type": "color"
+      },
+      "600": {
+        "$value": "#5036D1",
+        "$type": "color"
+      },
+      "700": {
+        "$value": "#432FA9",
+        "$type": "color"
+      },
+      "800": {
+        "$value": "#35277B",
+        "$type": "color"
+      },
+      "900": {
+        "$value": "#261F4F",
+        "$type": "color"
+      }
+    },
+    "marigold": {
+      "50": {
+        "$value": "#FFFAEF",
+        "$type": "color"
+      },
+      "100": {
+        "$value": "#FFF6E0",
+        "$type": "color"
+      },
+      "200": {
+        "$value": "#FFEBBD",
+        "$type": "color"
+      },
+      "300": {
+        "$value": "#FFDF92",
+        "$type": "color"
+      },
+      "400": {
+        "$value": "#FFD268",
+        "$type": "color"
+      },
+      "500": {
+        "$value": "#FFC53D",
+        "$type": "color"
+      },
+      "600": {
+        "$value": "#D9A936",
+        "$type": "color"
+      },
+      "700": {
+        "$value": "#AF892F",
+        "$type": "color"
+      },
+      "800": {
+        "$value": "#806527",
+        "$type": "color"
+      },
+      "900": {
+        "$value": "#51421F",
+        "$type": "color"
+      }
+    },
+    "coral": {
+      "50": {
+        "$value": "#FEF1F2",
+        "$type": "color"
+      },
+      "100": {
+        "$value": "#FDE4E5",
+        "$type": "color"
+      },
+      "200": {
+        "$value": "#FBC5C7",
+        "$type": "color"
+      },
+      "300": {
+        "$value": "#F89FA3",
+        "$type": "color"
+      },
+      "400": {
+        "$value": "#F57A7F",
+        "$type": "color"
+      },
+      "500": {
+        "$value": "#F2545B",
+        "$type": "color"
+      },
+      "600": {
+        "$value": "#CE4A50",
+        "$type": "color"
+      },
+      "700": {
+        "$value": "#A73E43",
+        "$type": "color"
+      },
+      "800": {
+        "$value": "#7A3135",
+        "$type": "color"
+      },
+      "900": {
+        "$value": "#4E2526",
+        "$type": "color"
+      }
+    }
+  },
+  "color": {
+    "light": {
+      "bg": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "Page background."
+      },
+      "surface": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "Cards, menus, dialogs and fields."
+      },
+      "surface-muted": {
+        "$value": "#F5F5F3",
+        "$type": "color",
+        "$description": "Quiet panels, table headers, hover rows."
+      },
+      "ink": {
+        "$value": "#141414",
+        "$type": "color",
+        "$description": "Main text and icons on bg, surface and surface-muted."
+      },
+      "ink-muted": {
+        "$value": "#5F5F5F",
+        "$type": "color",
+        "$description": "Help text and captions on bg, surface and surface-muted."
+      },
+      "line": {
+        "$value": "#DEDEDA",
+        "$type": "color",
+        "$description": "Decorative dividers only. Never the only edge of a control."
+      },
+      "control-line": {
+        "$value": "#767676",
+        "$type": "color",
+        "$description": "Borders of fields, checkboxes and other controls."
+      },
+      "outline": {
+        "$value": "#141414",
+        "$type": "color",
+        "$description": "Thick 2px outline on public cards and drawings."
+      },
+      "primary": {
+        "$value": "#141414",
+        "$type": "color",
+        "$description": "Main action fill. One per view."
+      },
+      "primary-hover": {
+        "$value": "#333333",
+        "$type": "color",
+        "$description": "Main action, hover."
+      },
+      "primary-active": {
+        "$value": "#4A4A4A",
+        "$type": "color",
+        "$description": "Main action, pressed."
+      },
+      "on-primary": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "Text and icons on primary, primary-hover and primary-active."
+      },
+      "secondary": {
+        "$value": "#5B3DF5",
+        "$type": "color",
+        "$description": "Links, selected items, switches. Text-safe on bg, surface and surface-muted."
+      },
+      "secondary-hover": {
+        "$value": "#4A2ED6",
+        "$type": "color",
+        "$description": "Secondary, hover."
+      },
+      "secondary-active": {
+        "$value": "#3A22B0",
+        "$type": "color",
+        "$description": "Secondary, pressed."
+      },
+      "on-secondary": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "Text and icons on secondary, secondary-hover and secondary-active."
+      },
+      "secondary-soft": {
+        "$value": "#ECE8FF",
+        "$type": "color",
+        "$description": "Selected row, active nav item, soft badge."
+      },
+      "on-secondary-soft": {
+        "$value": "#3A22B0",
+        "$type": "color",
+        "$description": "Text on secondary-soft."
+      },
+      "marigold": {
+        "$value": "#FFC53D",
+        "$type": "color",
+        "$description": "Spotlight and celebration. Never text on a light ground."
+      },
+      "marigold-soft": {
+        "$value": "#FFF3D1",
+        "$type": "color",
+        "$description": "Quiet highlight panels. Text on it is ink."
+      },
+      "coral": {
+        "$value": "#F2545B",
+        "$type": "color",
+        "$description": "Curtain and public artwork. Never used for errors."
+      },
+      "coral-deep": {
+        "$value": "#C93A43",
+        "$type": "color",
+        "$description": "Curtain folds and shade. Artwork only."
+      },
+      "coral-soft": {
+        "$value": "#FFE4E5",
+        "$type": "color",
+        "$description": "Quiet public panels. Text on it is ink."
+      },
+      "on-accent": {
+        "$value": "#141414",
+        "$type": "color",
+        "$description": "Text and icons on marigold and coral."
+      },
+      "success": {
+        "$value": "#0F7B6C",
+        "$type": "color",
+        "$description": "Saved, paid, verified."
+      },
+      "success-soft": {
+        "$value": "#DDF3EF",
+        "$type": "color",
+        "$description": "Success badge and banner fill."
+      },
+      "on-success-soft": {
+        "$value": "#0A5A4F",
+        "$type": "color",
+        "$description": "Text on success-soft."
+      },
+      "warning": {
+        "$value": "#8A5A00",
+        "$type": "color",
+        "$description": "Due soon, needs attention."
+      },
+      "warning-soft": {
+        "$value": "#FFF0CC",
+        "$type": "color",
+        "$description": "Warning badge and banner fill."
+      },
+      "on-warning-soft": {
+        "$value": "#6B4500",
+        "$type": "color",
+        "$description": "Text on warning-soft."
+      },
+      "danger": {
+        "$value": "#C2352B",
+        "$type": "color",
+        "$description": "Errors, reject, delete. Always with a word or icon."
+      },
+      "danger-hover": {
+        "$value": "#A62A21",
+        "$type": "color",
+        "$description": "Danger button, hover."
+      },
+      "danger-soft": {
+        "$value": "#FCE5E3",
+        "$type": "color",
+        "$description": "Error badge and banner fill."
+      },
+      "on-danger-soft": {
+        "$value": "#96231B",
+        "$type": "color",
+        "$description": "Text on danger-soft."
+      },
+      "info": {
+        "$value": "#0B63B8",
+        "$type": "color",
+        "$description": "Neutral system information."
+      },
+      "info-soft": {
+        "$value": "#E0EEFB",
+        "$type": "color",
+        "$description": "Info badge and banner fill."
+      },
+      "on-info-soft": {
+        "$value": "#084A8A",
+        "$type": "color",
+        "$description": "Text on info-soft."
+      },
+      "on-status": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "Text and icons on success, warning, danger, danger-hover and info."
+      },
+      "focus": {
+        "$value": "#5B3DF5",
+        "$type": "color",
+        "$description": "3px focus ring with a 2px gap, on bg, surface and surface-muted."
+      },
+      "disabled": {
+        "$value": "#EBEBE8",
+        "$type": "color",
+        "$description": "Fill of a disabled control."
+      },
+      "on-disabled": {
+        "$value": "#8C8C8C",
+        "$type": "color",
+        "$description": "Text on disabled. Exempt from contrast rules, so never the only place a reason is given."
+      },
+      "scrim": {
+        "$value": "rgba(20, 20, 20, 0.6)",
+        "$type": "color",
+        "$description": "Behind dialogs and drawers."
+      }
+    },
+    "dark": {
+      "bg": {
+        "$value": "#121212",
+        "$type": "color",
+        "$description": "Page background."
+      },
+      "surface": {
+        "$value": "#1C1C1C",
+        "$type": "color",
+        "$description": "Cards, menus, dialogs and fields."
+      },
+      "surface-muted": {
+        "$value": "#262626",
+        "$type": "color",
+        "$description": "Quiet panels, table headers, hover rows."
+      },
+      "ink": {
+        "$value": "#F7F7F5",
+        "$type": "color",
+        "$description": "Main text and icons on bg, surface and surface-muted."
+      },
+      "ink-muted": {
+        "$value": "#B3B3B0",
+        "$type": "color",
+        "$description": "Help text and captions on bg, surface and surface-muted."
+      },
+      "line": {
+        "$value": "#3A3A3A",
+        "$type": "color",
+        "$description": "Decorative dividers only. Never the only edge of a control."
+      },
+      "control-line": {
+        "$value": "#8C8C8C",
+        "$type": "color",
+        "$description": "Borders of fields, checkboxes and other controls."
+      },
+      "outline": {
+        "$value": "#F7F7F5",
+        "$type": "color",
+        "$description": "Thick 2px outline on public cards and drawings."
+      },
+      "primary": {
+        "$value": "#F7F7F5",
+        "$type": "color",
+        "$description": "Main action fill. One per view."
+      },
+      "primary-hover": {
+        "$value": "#DADAD6",
+        "$type": "color",
+        "$description": "Main action, hover."
+      },
+      "primary-active": {
+        "$value": "#BFBFBB",
+        "$type": "color",
+        "$description": "Main action, pressed."
+      },
+      "on-primary": {
+        "$value": "#141414",
+        "$type": "color",
+        "$description": "Text and icons on primary, primary-hover and primary-active."
+      },
+      "secondary": {
+        "$value": "#A898FF",
+        "$type": "color",
+        "$description": "Links, selected items, switches. Text-safe on bg, surface and surface-muted."
+      },
+      "secondary-hover": {
+        "$value": "#BDB1FF",
+        "$type": "color",
+        "$description": "Secondary, hover."
+      },
+      "secondary-active": {
+        "$value": "#D0C7FF",
+        "$type": "color",
+        "$description": "Secondary, pressed."
+      },
+      "on-secondary": {
+        "$value": "#141414",
+        "$type": "color",
+        "$description": "Text and icons on secondary, secondary-hover and secondary-active."
+      },
+      "secondary-soft": {
+        "$value": "#2B2452",
+        "$type": "color",
+        "$description": "Selected row, active nav item, soft badge."
+      },
+      "on-secondary-soft": {
+        "$value": "#D0C7FF",
+        "$type": "color",
+        "$description": "Text on secondary-soft."
+      },
+      "marigold": {
+        "$value": "#FFC53D",
+        "$type": "color",
+        "$description": "Spotlight and celebration. Never text on a light ground."
+      },
+      "marigold-soft": {
+        "$value": "#3D3010",
+        "$type": "color",
+        "$description": "Quiet highlight panels. Text on it is ink."
+      },
+      "coral": {
+        "$value": "#F2545B",
+        "$type": "color",
+        "$description": "Curtain and public artwork. Never used for errors."
+      },
+      "coral-deep": {
+        "$value": "#C93A43",
+        "$type": "color",
+        "$description": "Curtain folds and shade. Artwork only."
+      },
+      "coral-soft": {
+        "$value": "#421A1C",
+        "$type": "color",
+        "$description": "Quiet public panels. Text on it is ink."
+      },
+      "on-accent": {
+        "$value": "#141414",
+        "$type": "color",
+        "$description": "Text and icons on marigold and coral."
+      },
+      "success": {
+        "$value": "#4FD1BC",
+        "$type": "color",
+        "$description": "Saved, paid, verified."
+      },
+      "success-soft": {
+        "$value": "#12332E",
+        "$type": "color",
+        "$description": "Success badge and banner fill."
+      },
+      "on-success-soft": {
+        "$value": "#A5EBDD",
+        "$type": "color",
+        "$description": "Text on success-soft."
+      },
+      "warning": {
+        "$value": "#FFC53D",
+        "$type": "color",
+        "$description": "Due soon, needs attention."
+      },
+      "warning-soft": {
+        "$value": "#3A2D0A",
+        "$type": "color",
+        "$description": "Warning badge and banner fill."
+      },
+      "on-warning-soft": {
+        "$value": "#FFDD8A",
+        "$type": "color",
+        "$description": "Text on warning-soft."
+      },
+      "danger": {
+        "$value": "#FF8A80",
+        "$type": "color",
+        "$description": "Errors, reject, delete. Always with a word or icon."
+      },
+      "danger-hover": {
+        "$value": "#FFA69E",
+        "$type": "color",
+        "$description": "Danger button, hover."
+      },
+      "danger-soft": {
+        "$value": "#431B18",
+        "$type": "color",
+        "$description": "Error badge and banner fill."
+      },
+      "on-danger-soft": {
+        "$value": "#FFC2BC",
+        "$type": "color",
+        "$description": "Text on danger-soft."
+      },
+      "info": {
+        "$value": "#7DBBFF",
+        "$type": "color",
+        "$description": "Neutral system information."
+      },
+      "info-soft": {
+        "$value": "#14304B",
+        "$type": "color",
+        "$description": "Info badge and banner fill."
+      },
+      "on-info-soft": {
+        "$value": "#BFDDFF",
+        "$type": "color",
+        "$description": "Text on info-soft."
+      },
+      "on-status": {
+        "$value": "#141414",
+        "$type": "color",
+        "$description": "Text and icons on success, warning, danger, danger-hover and info."
+      },
+      "focus": {
+        "$value": "#FFC53D",
+        "$type": "color",
+        "$description": "3px focus ring with a 2px gap, on bg, surface and surface-muted."
+      },
+      "disabled": {
+        "$value": "#2C2C2C",
+        "$type": "color",
+        "$description": "Fill of a disabled control."
+      },
+      "on-disabled": {
+        "$value": "#7A7A7A",
+        "$type": "color",
+        "$description": "Text on disabled. Exempt from contrast rules, so never the only place a reason is given."
+      },
+      "scrim": {
+        "$value": "rgba(0, 0, 0, 0.72)",
+        "$type": "color",
+        "$description": "Behind dialogs and drawers."
+      }
+    }
+  },
+  "font": {
+    "display": {
+      "$value": [
+        "Bricolage Grotesque",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$type": "fontFamily",
+      "$description": "Headings."
+    },
+    "text": {
+      "$value": [
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$type": "fontFamily",
+      "$description": "Everything else."
+    }
+  },
+  "typography": {
+    "desktop": {
+      "display": {
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontSize": "72px",
+          "lineHeight": 1,
+          "fontWeight": 800,
+          "letterSpacing": "-2.16px"
+        },
+        "$type": "typography",
+        "$description": "Front page headline. Once per page."
+      },
+      "h1": {
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontSize": "48px",
+          "lineHeight": 1.1667,
+          "fontWeight": 800,
+          "letterSpacing": "-0.96px"
+        },
+        "$type": "typography",
+        "$description": "Public page title."
+      },
+      "h2": {
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontSize": "36px",
+          "lineHeight": 1.1111,
+          "fontWeight": 700,
+          "letterSpacing": "-0.72px"
+        },
+        "$type": "typography",
+        "$description": "Section title, and page title in the logged-in areas."
+      },
+      "h3": {
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontSize": "28px",
+          "lineHeight": 1.1429,
+          "fontWeight": 700,
+          "letterSpacing": "-0.28px"
+        },
+        "$type": "typography",
+        "$description": "Card group or panel title."
+      },
+      "h4": {
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontSize": "20px",
+          "lineHeight": 1.2,
+          "fontWeight": 700,
+          "letterSpacing": "0px"
+        },
+        "$type": "typography",
+        "$description": "Card, dialog and list title."
+      },
+      "body-lg": {
+        "$value": {
+          "fontFamily": "{font.text}",
+          "fontSize": "18px",
+          "lineHeight": 1.7778,
+          "fontWeight": 400,
+          "letterSpacing": "0px"
+        },
+        "$type": "typography",
+        "$description": "Intro paragraphs on public pages."
+      },
+      "body": {
+        "$value": {
+          "fontFamily": "{font.text}",
+          "fontSize": "16px",
+          "lineHeight": 1.5,
+          "fontWeight": 400,
+          "letterSpacing": "0px"
+        },
+        "$type": "typography",
+        "$description": "Default text. Every input is 16px so phones do not zoom."
+      },
+      "label": {
+        "$value": {
+          "fontFamily": "{font.text}",
+          "fontSize": "14px",
+          "lineHeight": 1.4286,
+          "fontWeight": 600,
+          "letterSpacing": "0px"
+        },
+        "$type": "typography",
+        "$description": "Buttons, field labels, tabs, table headers."
+      },
+      "caption": {
+        "$value": {
+          "fontFamily": "{font.text}",
+          "fontSize": "13px",
+          "lineHeight": 1.2308,
+          "fontWeight": 500,
+          "letterSpacing": "0px"
+        },
+        "$type": "typography",
+        "$description": "Help text, timestamps, badges. Smallest size allowed."
+      }
+    },
+    "mobile": {
+      "display": {
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontSize": "44px",
+          "lineHeight": 1.0909,
+          "fontWeight": 800,
+          "letterSpacing": "-1.32px"
+        },
+        "$type": "typography",
+        "$description": "Front page headline. Once per page."
+      },
+      "h1": {
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontSize": "36px",
+          "lineHeight": 1.1111,
+          "fontWeight": 800,
+          "letterSpacing": "-0.72px"
+        },
+        "$type": "typography",
+        "$description": "Public page title."
+      },
+      "h2": {
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontSize": "28px",
+          "lineHeight": 1.1429,
+          "fontWeight": 700,
+          "letterSpacing": "-0.56px"
+        },
+        "$type": "typography",
+        "$description": "Section title, and page title in the logged-in areas."
+      },
+      "h3": {
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontSize": "24px",
+          "lineHeight": 1.3333,
+          "fontWeight": 700,
+          "letterSpacing": "-0.24px"
+        },
+        "$type": "typography",
+        "$description": "Card group or panel title."
+      },
+      "h4": {
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontSize": "20px",
+          "lineHeight": 1.2,
+          "fontWeight": 700,
+          "letterSpacing": "0px"
+        },
+        "$type": "typography",
+        "$description": "Card, dialog and list title."
+      },
+      "body-lg": {
+        "$value": {
+          "fontFamily": "{font.text}",
+          "fontSize": "18px",
+          "lineHeight": 1.5556,
+          "fontWeight": 400,
+          "letterSpacing": "0px"
+        },
+        "$type": "typography",
+        "$description": "Intro paragraphs on public pages."
+      },
+      "body": {
+        "$value": {
+          "fontFamily": "{font.text}",
+          "fontSize": "16px",
+          "lineHeight": 1.5,
+          "fontWeight": 400,
+          "letterSpacing": "0px"
+        },
+        "$type": "typography",
+        "$description": "Default text. Every input is 16px so phones do not zoom."
+      },
+      "label": {
+        "$value": {
+          "fontFamily": "{font.text}",
+          "fontSize": "14px",
+          "lineHeight": 1.4286,
+          "fontWeight": 600,
+          "letterSpacing": "0px"
+        },
+        "$type": "typography",
+        "$description": "Buttons, field labels, tabs, table headers."
+      },
+      "caption": {
+        "$value": {
+          "fontFamily": "{font.text}",
+          "fontSize": "13px",
+          "lineHeight": 1.2308,
+          "fontWeight": 500,
+          "letterSpacing": "0px"
+        },
+        "$type": "typography",
+        "$description": "Help text, timestamps, badges. Smallest size allowed."
+      }
+    }
+  },
+  "space": {
+    "0": {
+      "$value": "0px",
+      "$type": "dimension",
+      "$description": "None."
+    },
+    "1": {
+      "$value": "8px",
+      "$type": "dimension",
+      "$description": "Between related items."
+    },
+    "2": {
+      "$value": "16px",
+      "$type": "dimension",
+      "$description": "Field gaps, phone card padding, phone page gutter."
+    },
+    "3": {
+      "$value": "24px",
+      "$type": "dimension",
+      "$description": "Card padding, tablet gutter."
+    },
+    "4": {
+      "$value": "32px",
+      "$type": "dimension",
+      "$description": "Between groups, desktop gutter."
+    },
+    "5": {
+      "$value": "40px",
+      "$type": "dimension",
+      "$description": "Dialog padding on desktop."
+    },
+    "6": {
+      "$value": "48px",
+      "$type": "dimension",
+      "$description": "Between blocks on phones."
+    },
+    "8": {
+      "$value": "64px",
+      "$type": "dimension",
+      "$description": "Section padding on phones."
+    },
+    "10": {
+      "$value": "80px",
+      "$type": "dimension",
+      "$description": "Section padding on tablets."
+    },
+    "12": {
+      "$value": "96px",
+      "$type": "dimension",
+      "$description": "Section padding on desktop."
+    },
+    "16": {
+      "$value": "128px",
+      "$type": "dimension",
+      "$description": "Around the front page stage."
+    },
+    "half": {
+      "$value": "4px",
+      "$type": "dimension",
+      "$description": "Half step. Only inside a control, such as icon to text."
+    }
+  },
+  "radius": {
+    "sm": {
+      "$value": "8px",
+      "$type": "dimension",
+      "$description": "Checkboxes, small tags, table corners."
+    },
+    "md": {
+      "$value": "16px",
+      "$type": "dimension",
+      "$description": "Fields, menus, toasts."
+    },
+    "lg": {
+      "$value": "24px",
+      "$type": "dimension",
+      "$description": "Cards, panels."
+    },
+    "xl": {
+      "$value": "32px",
+      "$type": "dimension",
+      "$description": "Dialogs, public feature cards."
+    },
+    "pill": {
+      "$value": "999px",
+      "$type": "dimension",
+      "$description": "Buttons, chips, badges, avatars."
+    }
+  },
+  "border": {
+    "hair": {
+      "$value": "1px",
+      "$type": "dimension",
+      "$description": "Dividers and fields."
+    },
+    "bold": {
+      "$value": "2px",
+      "$type": "dimension",
+      "$description": "Public cards, secondary button, drawings."
+    },
+    "ring": {
+      "$value": "3px",
+      "$type": "dimension",
+      "$description": "Focus ring."
+    }
+  },
+  "size": {
+    "sm": {
+      "$value": "32px",
+      "$type": "dimension",
+      "$description": "Dense table actions, with 8px of space around them."
+    },
+    "md": {
+      "$value": "48px",
+      "$type": "dimension",
+      "$description": "Default control height. Meets touch size."
+    },
+    "lg": {
+      "$value": "56px",
+      "$type": "dimension",
+      "$description": "Public call to action."
+    },
+    "target": {
+      "$value": "44px",
+      "$type": "dimension",
+      "$description": "Smallest touch area."
+    }
+  },
+  "shadow": {
+    "light": {
+      "raised": {
+        "$value": {
+          "offsetX": "0px",
+          "offsetY": "2px",
+          "blur": "8px",
+          "spread": "0px",
+          "color": "rgba(20, 20, 20, 0.08)"
+        },
+        "$type": "shadow",
+        "$description": "Cards on hover, sticky bars."
+      },
+      "overlay": {
+        "$value": {
+          "offsetX": "0px",
+          "offsetY": "16px",
+          "blur": "48px",
+          "spread": "0px",
+          "color": "rgba(20, 20, 20, 0.18)"
+        },
+        "$type": "shadow",
+        "$description": "Menus, dialogs, drawers, toasts."
+      }
+    },
+    "dark": {
+      "raised": {
+        "$value": {
+          "offsetX": "0px",
+          "offsetY": "2px",
+          "blur": "8px",
+          "spread": "0px",
+          "color": "rgba(0, 0, 0, 0.5)"
+        },
+        "$type": "shadow",
+        "$description": "Cards on hover, sticky bars."
+      },
+      "overlay": {
+        "$value": {
+          "offsetX": "0px",
+          "offsetY": "16px",
+          "blur": "48px",
+          "spread": "0px",
+          "color": "rgba(0, 0, 0, 0.7)"
+        },
+        "$type": "shadow",
+        "$description": "Menus, dialogs, drawers, toasts."
+      }
+    }
+  },
+  "breakpoint": {
+    "sm": {
+      "$value": "640px",
+      "$type": "dimension"
+    },
+    "md": {
+      "$value": "768px",
+      "$type": "dimension"
+    },
+    "lg": {
+      "$value": "1024px",
+      "$type": "dimension"
+    },
+    "xl": {
+      "$value": "1280px",
+      "$type": "dimension"
+    }
+  },
+  "duration": {
+    "instant": {
+      "$value": "80ms",
+      "$type": "duration",
+      "$description": "Press and colour feedback."
+    },
+    "fast": {
+      "$value": "160ms",
+      "$type": "duration",
+      "$description": "Hover, checkbox, switch, tooltip."
+    },
+    "base": {
+      "$value": "240ms",
+      "$type": "duration",
+      "$description": "Menus, tabs, accordion, toast."
+    },
+    "slow": {
+      "$value": "400ms",
+      "$type": "duration",
+      "$description": "Dialogs, drawers, page parts."
+    },
+    "scene": {
+      "$value": "1800ms",
+      "$type": "duration",
+      "$description": "Curtain opening. Front page only, once per visit."
+    }
+  },
+  "easing": {
+    "standard": {
+      "$value": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "$type": "cubicBezier",
+      "$description": "Moving from one place to another."
+    },
+    "enter": {
+      "$value": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "$type": "cubicBezier",
+      "$description": "Coming in."
+    },
+    "exit": {
+      "$value": [
+        0.4,
+        0,
+        1,
+        1
+      ],
+      "$type": "cubicBezier",
+      "$description": "Going away. Use one duration step shorter than enter."
+    },
+    "bounce": {
+      "$value": [
+        0.34,
+        1.56,
+        0.64,
+        1
+      ],
+      "$type": "cubicBezier",
+      "$description": "Playful pop. Public pages and success moments only."
+    },
+    "curtain": {
+      "$value": [
+        0.7,
+        0,
+        0.2,
+        1
+      ],
+      "$type": "cubicBezier",
+      "$description": "Curtain: slow start, soft stop."
+    }
+  },
+  "zIndex": {
+    "sticky": {
+      "$value": 100,
+      "$type": "number"
+    },
+    "nav": {
+      "$value": 200,
+      "$type": "number"
+    },
+    "menu": {
+      "$value": 300,
+      "$type": "number"
+    },
+    "drawer": {
+      "$value": 400,
+      "$type": "number"
+    },
+    "dialog": {
+      "$value": 500,
+      "$type": "number"
+    },
+    "toast": {
+      "$value": 600,
+      "$type": "number"
+    }
+  }
+}

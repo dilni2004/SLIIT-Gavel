@@ -12,6 +12,7 @@ Most of the team is new to backend development. Write code that a beginner can r
 | Decisions already made (do not re-open them in code) | [Documentation/Planning/SLIIT-Gavel-Website-Decision log.md](<Documentation/Planning/SLIIT-Gavel-Website-Decision log.md>) |
 | Quick facts | [Documentation/Planning/SLIIT-Gavel-Website-knowledgebase.md](Documentation/Planning/SLIIT-Gavel-Website-knowledgebase.md) |
 | Open questions | [Documentation/Planning/SLIIT-Gavel-Website-TODO.md](Documentation/Planning/SLIIT-Gavel-Website-TODO.md) |
+| Design system (colours, text, components) | [Documentation/Design/README.md](Documentation/Design/README.md) |
 | Setup & commands | [README.md](README.md) |
 | Human workflow, PRs, reviewing AI code | [CONTRIBUTING.md](CONTRIBUTING.md) |
 
