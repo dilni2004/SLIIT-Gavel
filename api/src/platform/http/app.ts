@@ -1,6 +1,6 @@
 // Builds the Fastify app: shared settings, error handling and all routes.
 import { randomUUID } from 'node:crypto'
-import Fastify, { type FastifyInstance, type FastifyServerOptions } from 'fastify'
+import Fastify, { type FastifyError, type FastifyInstance, type FastifyServerOptions } from 'fastify'
 import type { Pinger } from '../db.ts'
 import { PROBLEM_CONTENT_TYPE, problem } from './problem.ts'
 import { requireProxy } from './proxy.ts'
@@ -44,7 +44,10 @@ export function buildApp(options: AppOptions): FastifyInstance {
     reply.header('x-request-id', request.id)
   })
 
-  app.setErrorHandler((error, request, reply) => {
+  // Fastify types `error` as `unknown` (JavaScript can throw anything). The generic
+  // tells TypeScript to treat it as a FastifyError, which has the optional
+  // `statusCode` that Fastify sets for its own errors (e.g. 400 for a bad body).
+  app.setErrorHandler<FastifyError>((error, request, reply) => {
     const status = error.statusCode !== undefined && error.statusCode >= 400 ? error.statusCode : 500
     if (status >= 500) {
       request.log.error({ err: error }, 'request failed')

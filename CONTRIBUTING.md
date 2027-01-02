@@ -31,17 +31,19 @@ Recommended editor: VS Code with the **oxc** (oxlint) extension. TypeScript supp
 ## 3. Branching
 
 ```
-feature/<your-name>/GV-<number>   →  PR into dev  →  (release PR) dev → main
+<type>/<your-name>/GV-<number>-<short-description>   →  PR into dev  →  (release PR) dev → main
 ```
 
-- Branch names: `feature/<your-name>/GV-<number>`, optionally with a short description: `feature/dilni/GV-10-ai-docs`. Use `fix/...` for bug fixes.
+- Branch names: `<type>/<your-name>/GV-<number>-<short-description>`, e.g. `feature/dilni/GV-10-ai-docs`. No Jira card? Use `<type>/<your-name>/<short-description>`, e.g. `chore/dilni/branch-cleanup`. `<type>` is `feature`, `fix`, `chore`, `docs`, `refactor`, `test` or `ci`. Full rule: [AGENTS.md](AGENTS.md#branch-names).
+- Only `main` and `dev` live long. Delete your branch after it is merged.
+- AI agents must ask you before creating a branch, and you choose its name.
 - `main` is what gets deployed. `dev` is the integration branch. **Nobody pushes directly to either**; everything goes through a pull request.
 - Keep branches short-lived (a few days). Big feature? Split it into several PRs.
 
 ```powershell
 git switch dev
 git pull
-git switch -c feature/<your-name>/GV-<number>
+git switch -c feature/<your-name>/GV-<number>-<short-description>
 ```
 
 Keep your branch current while you work:

@@ -111,4 +111,4 @@ To meet "PRs need 1 approval and green CI to merge", in GitHub go to **Settings 
 
 ## Workflow
 
-Short-lived branches `feature/<your-name>/GV-<number>` off `dev`, conventional commit messages, PR into `dev` with one approval and green CI. Full details in [CONTRIBUTING.md](CONTRIBUTING.md); Definition of Done in [AGENTS.md](AGENTS.md#definition-of-done).
+Short-lived branches `<type>/<your-name>/GV-<number>-<short-description>` off `dev`, conventional commit messages, PR into `dev` with one approval and green CI. Full details in [CONTRIBUTING.md](CONTRIBUTING.md); Definition of Done in [AGENTS.md](AGENTS.md#definition-of-done).

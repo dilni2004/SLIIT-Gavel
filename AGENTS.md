@@ -216,3 +216,15 @@ A feature is done only when all of these hold (plan §10.2):
 3. Follow existing patterns in the codebase over anything you'd do by default.
 4. Run the checks for the part you changed; report honestly what passed, what failed and what you didn't run.
 5. Explain in the PR description what you generated, so the human reviewer knows where to look hardest.
+6. **Never create a branch without asking first.** The human names every branch: propose a name in the format below and wait for them to confirm or rename it.
+
+### Branch names
+
+```
+<type>/<your-name>/<JIRA-KEY>-<short-description>   e.g. feature/dilni/GV-12-login-page
+<type>/<your-name>/<short-description>              when there is no Jira card, e.g. chore/dilni/branch-cleanup
+```
+
+- `<type>` is the kind of work, matching conventional commits: `feature`, `fix`, `chore`, `docs`, `refactor`, `test`, `ci`.
+- `<short-description>` is a few lowercase words joined by hyphens.
+- Only `main` and `dev` are long-lived. Branch from `dev`, PR into `dev`, and delete the branch once it is merged.
